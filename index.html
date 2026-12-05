@@ -143,6 +143,22 @@ dialog.is-ready[open] .dialog-ornament {animation:heart-pop .65s .15s ease both}
 .letter-message .letter-signoff{font:italic 1.25rem Georgia,serif;color:#812840;margin-top:22px}
 @media(max-width:480px){.letter-photo{width:38%;margin-left:12px;padding:5px 5px 10px}.letter-message{font-size:1rem;line-height:1.62}}
 @media(max-width:620px){.cover{grid-template-columns:1fr;gap:24px;padding-inline:22px}.cover-gallery{width:min(72%,230px)}.cover .s1{left:3%}.cover .s2{right:3%}}
+.memory-dialog{width:min(650px,94vw);max-height:calc(100dvh - 24px);overflow:auto;padding:clamp(20px,5vw,36px)}
+.memory-game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:center;margin-bottom:22px}
+.memory-photo{margin:0;padding:6px;background:#fffaf0;border:1px solid #e2ba9c;border-radius:8px;box-shadow:0 5px 13px #6d25332c}
+.memory-photo-window{display:grid;place-items:center;overflow:hidden;background:#442534;border-radius:4px}
+.memory-photo img{display:block;width:100%;height:min(33dvh,300px);object-fit:contain;filter:blur(16px);transition:filter .4s}
+.memory-game.is-solved img{filter:none}
+.memory-round{font-size:.78rem;font-weight:bold;letter-spacing:.08em;text-transform:uppercase}
+.memory-clues{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0 0 12px}
+.memory-clues li{background:#f6d9dc;border-radius:16px;padding:5px 9px;font-size:.83rem}
+.memory-options{display:grid;gap:7px}
+.memory-options button{padding:8px 12px;min-height:42px;background:#f5e1ce;border:1px solid #dcae9b;color:#612638}
+.memory-options button:disabled{cursor:default}
+.memory-options .memory-correct{background:#dbe9d6;color:#25483d;border-color:#90b298}
+.memory-game button:focus-visible{outline-color:#812840}
+.memory-game p[role="status"]{margin:8px 0;min-height:1.5em}
+@media(max-width:530px){.memory-game{grid-template-columns:1fr;gap:10px}.memory-photo{width:min(220px,100%);justify-self:center}}
 </style>
 <div class="snow" aria-hidden="true"><span style="--x:11%;--size:9px;--time:11s;--delay:-0s">✧</span><span style="--x:54%;--size:10px;--time:12s;--delay:-7s">•</span><span style="--x:97%;--size:11px;--time:13s;--delay:-14s">•</span><span style="--x:40%;--size:12px;--time:14s;--delay:-2s">•</span><span style="--x:83%;--size:13px;--time:15s;--delay:-9s">✧</span><span style="--x:26%;--size:14px;--time:16s;--delay:-16s">•</span><span style="--x:69%;--size:15px;--time:17s;--delay:-4s">•</span><span style="--x:12%;--size:9px;--time:18s;--delay:-11s">•</span><span style="--x:55%;--size:10px;--time:11s;--delay:-18s">✧</span><span style="--x:98%;--size:11px;--time:12s;--delay:-6s">•</span><span style="--x:41%;--size:12px;--time:13s;--delay:-13s">•</span><span style="--x:84%;--size:13px;--time:14s;--delay:-1s">•</span><span style="--x:27%;--size:14px;--time:15s;--delay:-8s">✧</span><span style="--x:70%;--size:15px;--time:16s;--delay:-15s">•</span><span style="--x:13%;--size:9px;--time:17s;--delay:-3s">•</span><span style="--x:56%;--size:10px;--time:18s;--delay:-10s">•</span><span style="--x:99%;--size:11px;--time:11s;--delay:-17s">✧</span></div>
 <main><div class="mast"><span>Calendario de adviento</span><span>Diciembre · 2026</span></div>
@@ -200,11 +216,101 @@ dialog.is-ready[open] .dialog-ornament {animation:heart-pop .65s .15s ease both}
     <p class="letter-signoff">La amo demasiado. 💞</p>
   </article>
 </template>
+<template id="second-gift-memory">
+  <section class="memory-game" aria-label="Juego de recuerdos">
+    <figure class="memory-photo"><div class="memory-photo-window"><img alt="Foto borrosa del recuerdo"></div></figure>
+    <div>
+      <p class="memory-round" tabindex="-1"></p>
+      <p class="memory-question"></p>
+      <ul class="memory-clues" aria-label="Pistas"></ul>
+      <div class="memory-options" role="group" aria-label="Opciones"></div>
+      <p role="status"></p>
+      <button class="memory-next" type="button" hidden>Siguiente recuerdo →</button>
+    </div>
+  </section>
+</template>
 <script>
 const grid=document.querySelector('.grid'), modal=document.querySelector('dialog');
 const giftTitle = modal.querySelector('#title');
 const giftStatus = modal.querySelector('#status');
 const firstGiftLetter = document.querySelector('#first-gift-letter');
+const memoryTemplate = document.querySelector('#second-gift-memory');
+const memoryRounds = [
+  {
+    image: 'fotos/recuerdo-puente.jpg',
+    description: 'Un corazón con nuestras iniciales dibujado en el puente',
+    question: '¿Qué recuerdo es este?',
+    clues: ['C', 'M', 'Dibujito'],
+    options: ['Un dibujo en un cuaderno', 'El corazón del puente', 'Nuestras iniciales en la arena'],
+    correct: 'El corazón del puente',
+    message: '¡Sí, mi amor! Nuestro dibujito del puente ♡'
+  },
+  {
+    image: 'fotos/recuerdo-sillas.jpg',
+    description: 'Los dos en las sillas vibradoras',
+    question: '¿Dónde estábamos, mi amor?',
+    clues: ['Vibrador', 'Cómodo', 'Afuera de Curiyork'],
+    options: ['El cine', 'La sala de espera del terminal', 'Las sillas vibradoras'],
+    correct: 'Las sillas vibradoras',
+    message: '¡Esooo, las sillas vibradoras! Adivinó los dos recuerdos, mi amor ♡'
+  }
+];
+
+function createMemoryGame() {
+  const game = memoryTemplate.content.firstElementChild.cloneNode(true);
+  const photo = game.querySelector('img');
+  const progress = game.querySelector('.memory-round');
+  const question = game.querySelector('.memory-question');
+  const clues = game.querySelector('.memory-clues');
+  const options = game.querySelector('.memory-options');
+  const feedback = game.querySelector('[role="status"]');
+  const next = game.querySelector('.memory-next');
+  let roundIndex = 0;
+
+  function showRound() {
+    const round = memoryRounds[roundIndex];
+    game.classList.remove('is-solved');
+    photo.alt = 'Foto borrosa del recuerdo';
+    photo.src = round.image;
+    progress.textContent = 'Recuerdo ' + (roundIndex + 1) + ' de ' + memoryRounds.length;
+    question.textContent = round.question;
+    clues.replaceChildren(...round.clues.map((clue) => {
+      const item = document.createElement('li');
+      item.textContent = clue;
+      return item;
+    }));
+    feedback.textContent = '';
+    next.hidden = true;
+    options.replaceChildren(...round.options.map((answer) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = answer;
+      button.addEventListener('click', () => {
+        if (answer !== round.correct) {
+          feedback.textContent = 'Casi, mi amor. Pruebe otra opción ♡';
+          return;
+        }
+        game.classList.add('is-solved');
+        photo.alt = round.description;
+        button.classList.add('memory-correct');
+        for (const choice of options.children) choice.disabled = true;
+        feedback.textContent = round.message;
+        next.hidden = roundIndex === memoryRounds.length - 1;
+        (next.hidden ? modal.querySelector('form button') : next).focus();
+      });
+      return button;
+    }));
+  }
+
+  next.addEventListener('click', () => {
+    roundIndex++;
+    showRound();
+    progress.focus();
+    modal.scrollTop = 0;
+  });
+  showRound();
+  return game;
+}
 modal.addEventListener('error', (event) => {
   const frame = event.target.closest('.letter-photo');
   if (frame) frame.hidden = true;
@@ -241,22 +347,36 @@ function update(){
     const ready=now>=selected.opens;
     modal.classList.toggle('is-ready',ready);
     const showLetter = selected.day === 4 && ready;
+    const showMemory = selected.day === 5 && ready;
     const letter = modal.querySelector('.letter-message');
+    const memory = modal.querySelector('.memory-game');
     modal.classList.toggle('letter-dialog', showLetter);
+    modal.classList.toggle('memory-dialog', showMemory);
     const title = showLetter ? 'Para la mujer más bella' :
+      showMemory ? 'Adivine el recuerdo' :
       selected.day === 23 ? '6 meses juntos' : selected.day + ' de diciembre';
     if (giftTitle.textContent !== title) giftTitle.textContent = title;
-    giftStatus.hidden = showLetter;
+    giftStatus.hidden = showLetter || showMemory;
     if (showLetter) {
       if (!letter) giftStatus.after(firstGiftLetter.content.cloneNode(true));
     } else {
       letter?.remove();
+    }
+    if (showMemory) {
+      if (!memory) giftStatus.after(createMemoryGame());
+    } else {
+      memory?.remove();
+    }
+    if (!giftStatus.hidden) {
       giftStatus.textContent = ready ? 'El contenido de este día está pendiente.' :
         'Faltan ' + remaining(selected.opens - now) + ' para abrir este regalito.';
     }
   }
 }
-modal.addEventListener('close',()=>{selected=null});
+modal.addEventListener('close',()=>{
+  selected=null;
+  modal.querySelector('.memory-game')?.remove();
+});
 update();setInterval(update,1000);
 
 const photos = [...document.querySelectorAll('.cover-photos img')];
