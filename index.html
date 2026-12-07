@@ -161,6 +161,7 @@ dialog.is-ready[open] .dialog-ornament {animation:heart-pop .65s .15s ease both}
 @media(max-width:530px){.memory-game{grid-template-columns:1fr;gap:10px}.memory-photo{width:min(220px,100%);justify-self:center}}
 </style>
 <link rel="stylesheet" href="regalo-06.css">
+<link rel="stylesheet" href="regalo-07.css">
 <div class="snow" aria-hidden="true"><span style="--x:11%;--size:9px;--time:11s;--delay:-0s">✧</span><span style="--x:54%;--size:10px;--time:12s;--delay:-7s">•</span><span style="--x:97%;--size:11px;--time:13s;--delay:-14s">•</span><span style="--x:40%;--size:12px;--time:14s;--delay:-2s">•</span><span style="--x:83%;--size:13px;--time:15s;--delay:-9s">✧</span><span style="--x:26%;--size:14px;--time:16s;--delay:-16s">•</span><span style="--x:69%;--size:15px;--time:17s;--delay:-4s">•</span><span style="--x:12%;--size:9px;--time:18s;--delay:-11s">•</span><span style="--x:55%;--size:10px;--time:11s;--delay:-18s">✧</span><span style="--x:98%;--size:11px;--time:12s;--delay:-6s">•</span><span style="--x:41%;--size:12px;--time:13s;--delay:-13s">•</span><span style="--x:84%;--size:13px;--time:14s;--delay:-1s">•</span><span style="--x:27%;--size:14px;--time:15s;--delay:-8s">✧</span><span style="--x:70%;--size:15px;--time:16s;--delay:-15s">•</span><span style="--x:13%;--size:9px;--time:17s;--delay:-3s">•</span><span style="--x:56%;--size:10px;--time:18s;--delay:-10s">•</span><span style="--x:99%;--size:11px;--time:11s;--delay:-17s">✧</span></div>
 <main><div class="mast"><span>Calendario de adviento</span><span>Diciembre · 2026</span></div>
 <header class="cover"><div class="cover-note"><span class="spark s1" aria-hidden="true">✧</span><span class="spark s2" aria-hidden="true">✧</span><svg class="bow" viewBox="0 0 100 52" aria-hidden="true"><path d="M46 23C31 7 7 0 8 14c0 15 26 17 38 10M54 23C69 7 93 0 92 14c0 15-26 17-38 10M47 26C40 29 40 40 27 46l8-1 2 4c5-7 10-16 12-22m4-1c7 4 8 16 21 19l-8 1-1 4c-7-6-12-18-14-23"/><ellipse cx="50" cy="24" rx="5" ry="4"/></svg><p class="eyebrow">Un diciembre para</p><h1>Catalina</h1><p class="dedication">Con amor, Matías</p>
@@ -238,6 +239,7 @@ dialog.is-ready[open] .dialog-ornament {animation:heart-pop .65s .15s ease both}
   </section>
 </template>
 <script src="regalo-06.js"></script>
+<script src="regalo-07.js"></script>
 <script>
 const grid=document.querySelector('.grid'), modal=document.querySelector('dialog');
 const giftTitle = modal.querySelector('#title');
@@ -358,6 +360,11 @@ function update(){
     const showLetter = selected.day === 4 && ready;
     const showMemory = selected.day === 5 && ready;
     const showQuiz = selected.day === 6 && ready;
+    const showSky = selected.day === 7 && ready;
+    modal.classList.toggle('sky-dialog', showSky);
+    const sky = modal.querySelector('.sky');
+    if (showSky && !sky) giftStatus.after(createSky());
+    if (!showSky) sky?.remove();
     const letter = modal.querySelector('.letter-message');
     const memory = modal.querySelector('.memory-game');
     const quiz = modal.querySelector('.gift-quiz');
@@ -367,9 +374,10 @@ function update(){
     const title = showLetter ? 'Para la mujer más bella' :
       showMemory ? 'Adivine el recuerdo' :
       showQuiz ? '¿Cuánto conoce a su pololo?' :
+      showSky ? 'Un cielo para usted' :
       selected.day === 23 ? '6 meses juntos' : selected.day + ' de diciembre';
     if (giftTitle.textContent !== title) giftTitle.textContent = title;
-    giftStatus.hidden = showLetter || showMemory || showQuiz;
+    giftStatus.hidden = showLetter || showMemory || showQuiz || showSky;
     if (showLetter) {
       if (!letter) giftStatus.after(firstGiftLetter.content.cloneNode(true));
     } else {
@@ -393,6 +401,7 @@ function update(){
 }
 modal.addEventListener('close',()=>{
   selected=null;
+  modal.querySelector('.sky')?.remove();
   modal.querySelector('.memory-game')?.remove();
   modal.querySelector('.gift-quiz')?.remove();
 });
