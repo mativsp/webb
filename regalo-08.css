@@ -1,0 +1,46 @@
+.puzzle-dialog {
+  width:min(94vw,490px);
+  max-height:94dvh;
+  overflow:auto;
+  padding:20px clamp(14px,4vw,26px);
+  background:radial-gradient(#ffe7a826 1px,transparent 1.5px) 0 0/21px 21px,
+    linear-gradient(145deg,#87213c,#54132c 70%);
+  color:#fff3dc;
+  box-shadow:inset 0 0 0 5px #65182c,inset 0 0 0 6px #dfb671,0 14px 55px #23041191;
+}
+.puzzle-dialog .dialog-ornament {font-size:0}
+.puzzle-dialog .dialog-ornament::before {content:"✦  ❄  ♥  ❄  ✦";font-size:15px;color:#ffda89;letter-spacing:5px}
+.puzzle-dialog h2 {font-size:clamp(1.55rem,7vw,2.15rem);margin:7px 0 14px}
+.photo-puzzle [hidden] {display:none}
+.puzzle-info {display:flex;justify-content:space-between;align-items:center;color:#ffdf9d;font-size:.84rem}
+.puzzle-tip {font-size:.87rem;line-height:1.4;margin:10px auto;max-width:365px}
+.puzzle-frame {
+  width:min(100%,360px,max(218px,42dvh));
+  margin:14px auto;
+  border:4px solid #fff1d4;
+  outline:1px solid #cf984f;
+  border-radius:5px;
+  box-shadow:0 6px 20px #24051370;
+  background:#fff1d4;
+}
+.puzzle-board,.puzzle-photo {aspect-ratio:3/4;position:relative}
+.puzzle-board {display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);touch-action:none;user-select:none;-webkit-user-select:none}
+.puzzle-board button,.puzzle-photo {overflow:hidden;border-radius:0;padding:0;background:#fff1d4;position:relative}
+.puzzle-board button {cursor:grab;touch-action:none}
+.puzzle-board button::after {content:"";position:absolute;inset:0;border:1px solid #fff3ddc9}
+.puzzle-board button:disabled {cursor:default;opacity:1}
+.puzzle-board button:disabled::after {content:"✓";inset:3px 3px auto auto;background:#16574b;color:white;font:bold 12px/18px Arial;width:18px;border-radius:50%;border:none}
+.puzzle-board button[aria-pressed=true]::after,.puzzle-board button:focus-visible::after {border:4px solid #ffdc66;box-shadow:inset 0 0 12px #6c3500}
+.puzzle-board .moving {z-index:3;box-shadow:0 6px 16px #200a16aa;pointer-events:none;cursor:grabbing}
+.puzzle-frame img {position:absolute;inset:0 auto auto 0;width:100%;height:100%;max-width:none;pointer-events:none}
+.puzzle-board img {width:400%;height:400%}
+.photo-puzzle[data-round="1"] img {transform:scale(1.29) rotate(-1.5deg) translate(-.8%,-1%)}
+.puzzle-photo {animation:puzzle-in .5s ease-out}
+.puzzle-photo i {position:absolute;top:-24px;color:#ffc96c;font:22px Georgia;text-shadow:0 1px 5px #982e59}
+.puzzle-photo i:nth-child(even) {color:#ff799a}
+.puzzle-dialog button:not(.puzzle-board button) {background:#185649;border:1px solid #cba060;color:#fff4de;min-height:44px;font-weight:bold}
+.puzzle-dialog form button {margin-top:8px;background:transparent!important;border:none!important;text-decoration:underline;text-underline-offset:4px}
+.photo-puzzle article {background:#fff2da;color:#70233b;padding:18px;border-radius:10px;font:1.04rem/1.55 Georgia;animation:puzzle-in .65s both;outline:none}
+.photo-puzzle h3 {font:italic 1.75rem Georgia;margin:0}
+.photo-puzzle em {display:block;margin-bottom:16px}
+@keyframes puzzle-in {from{opacity:.4;transform:scale(.96)}to{opacity:1;transform:none}}
