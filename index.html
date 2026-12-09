@@ -332,7 +332,8 @@ const days=[];
 let selected=null;
 for(const button of grid.querySelectorAll('[data-day]')){
   const day=Number(button.dataset.day);
-  const opens=Date.UTC(2026,11,day,3,day === 6 ? 10 : 0);
+  const openingMinute = ({6: 10, 9: 30})[day] ?? 0;
+  const opens = Date.UTC(2026, 11, day, 3, openingMinute);
   const item={day,opens,button,timer:button.querySelector('.timer')};
   days.push(item);
   button.onclick = () => {
