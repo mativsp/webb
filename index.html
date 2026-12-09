@@ -163,6 +163,31 @@ dialog.is-ready[open] .dialog-ornament {animation:heart-pop .65s .15s ease both}
 <link rel="stylesheet" href="regalo-06.css">
 <link rel="stylesheet" href="regalo-07.css">
 <link rel="stylesheet" href="regalo-08.css">
+<style>
+.tree-dialog{width:min(94vw,460px);max-height:92dvh;overflow:auto;background:radial-gradient(ellipse at 50% 22%,#366357,#142c29 65%);color:#fff2d7;box-shadow:inset 0 0 0 5px #c29a574d}
+.tree-stage{position:relative;isolation:isolate;width:245px;max-width:100%;height:254px;margin:0 auto 12px}
+.tree-stage::before{content:"";position:absolute;inset:25px 0 18px;background:linear-gradient(125deg,#4f9065,#153f33 78%);clip-path:polygon(50% 0,76% 36%,65% 36%,87% 64%,75% 64%,100% 100%,0 100%,25% 64%,13% 64%,35% 36%,24% 36%)}
+.tree-stage::after{content:"";position:absolute;bottom:0;left:44%;width:12%;height:20px;background:#8d583c;z-index:-1;border-radius:0 0 4px 4px}
+.tree-top{position:absolute;left:50%;top:0;translate:-50% 0;color:#ffe09b;font-size:36px;text-shadow:0 0 18px #ffca64}
+.tree-lights{position:absolute;inset:72px 29% auto;color:#ffe09b;line-height:2.8;letter-spacing:.35em;text-shadow:0 0 9px #ffd477;pointer-events:none;animation:tree-glow 2s infinite alternate}
+.tree-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px auto 16px}
+.tree-options button{min-height:48px;padding:5px;background:#fff0cb;color:#592337;border-radius:9px;border:1px solid #d8b475;font:bold .82rem Georgia}
+.tree-options button span{display:block;font-size:20px;margin-bottom:3px}
+.tree-options button:disabled{background:#284e43;color:#fff0cb;border-style:dashed}
+.tree-ornament{position:absolute;left:49%;top:38%;translate:-50% -50%;font-size:34px;line-height:1;filter:drop-shadow(0 2px 3px #112d21);animation:tree-hang .55s ease-out}
+.tree-branch:nth-child(2) .tree-ornament{left:34%;top:62%}
+.tree-branch:nth-child(3) .tree-ornament{left:67%;top:75%}
+.tree-ornament::before{content:"";position:absolute;bottom:100%;left:50%;height:15px;border-left:1px solid #ffe09b}
+.tree-reveal{animation:tree-hang .55s ease-out;outline:none}
+.tree-photos{display:grid;width:min(100%,225px);aspect-ratio:3/4;margin:12px auto;overflow:hidden;border:4px solid #ffdfa5;border-radius:8px;background:#17372f}
+.tree-photos img{grid-area:1/1;width:100%;height:100%;min-height:0;object-fit:contain}
+.tree-reveal:not([hidden]) .tree-photos img:last-child{background:#17372f;animation:tree-photo-cycle 10s linear infinite}
+@keyframes tree-photo-cycle{0%,45%,100%{opacity:0}50%,95%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.tree-photos{aspect-ratio:auto;gap:4px}.tree-photos img{grid-area:auto;height:auto}}
+.tree-gift [hidden]{display:none}
+@keyframes tree-glow{from{opacity:.45}to{opacity:1}}
+@keyframes tree-hang{from{opacity:0;transform:translateY(-12px) scale(.9)}to{opacity:1;transform:none}}
+</style>
 <div class="snow" aria-hidden="true"><span style="--x:11%;--size:9px;--time:11s;--delay:-0s">✧</span><span style="--x:54%;--size:10px;--time:12s;--delay:-7s">•</span><span style="--x:97%;--size:11px;--time:13s;--delay:-14s">•</span><span style="--x:40%;--size:12px;--time:14s;--delay:-2s">•</span><span style="--x:83%;--size:13px;--time:15s;--delay:-9s">✧</span><span style="--x:26%;--size:14px;--time:16s;--delay:-16s">•</span><span style="--x:69%;--size:15px;--time:17s;--delay:-4s">•</span><span style="--x:12%;--size:9px;--time:18s;--delay:-11s">•</span><span style="--x:55%;--size:10px;--time:11s;--delay:-18s">✧</span><span style="--x:98%;--size:11px;--time:12s;--delay:-6s">•</span><span style="--x:41%;--size:12px;--time:13s;--delay:-13s">•</span><span style="--x:84%;--size:13px;--time:14s;--delay:-1s">•</span><span style="--x:27%;--size:14px;--time:15s;--delay:-8s">✧</span><span style="--x:70%;--size:15px;--time:16s;--delay:-15s">•</span><span style="--x:13%;--size:9px;--time:17s;--delay:-3s">•</span><span style="--x:56%;--size:10px;--time:18s;--delay:-10s">•</span><span style="--x:99%;--size:11px;--time:11s;--delay:-17s">✧</span></div>
 <main><div class="mast"><span>Calendario de adviento</span><span>Diciembre · 2026</span></div>
 <header class="cover"><div class="cover-note"><span class="spark s1" aria-hidden="true">✧</span><span class="spark s2" aria-hidden="true">✧</span><svg class="bow" viewBox="0 0 100 52" aria-hidden="true"><path d="M46 23C31 7 7 0 8 14c0 15 26 17 38 10M54 23C69 7 93 0 92 14c0 15-26 17-38 10M47 26C40 29 40 40 27 46l8-1 2 4c5-7 10-16 12-22m4-1c7 4 8 16 21 19l-8 1-1 4c-7-6-12-18-14-23"/><ellipse cx="50" cy="24" rx="5" ry="4"/></svg><p class="eyebrow">Un diciembre para</p><h1>Catalina</h1><p class="dedication">Con amor, Matías</p>
@@ -170,7 +195,7 @@ dialog.is-ready[open] .dialog-ornament {animation:heart-pop .65s .15s ease both}
   <img class="music-cover" src="fotos/m01.jpg" alt="Portada de 0.1 flaws and all. de wave to earth" width="68" height="68">
   <div class="music-info"><h2 class="music-title">Love.</h2><p class="music-artist">wave to earth</p><p class="music-status" id="music-status" role="status">Preparando nuestra canción…</p></div>
   <button class="music-toggle" type="button" aria-label="Reproducir Love." aria-pressed="false" aria-describedby="music-status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
-  <audio id="love-song" src="fotos/wave%20to%20earth%20-%20love.%20(Official%20Lyric%20Video).mp3" autoplay loop preload="auto"></audio>
+  <audio id="love-song" preload="auto"></audio>
 </section></div><figure class="cover-gallery" aria-label="Fotos de Matías y Catalina">
 <div class="cover-photos"><img src="fotos/01.jpg" alt="Matías y Catalina, foto 1" class="is-current">
 <img src="fotos/02.jpg" alt="Matías y Catalina, foto 2" aria-hidden="true">
@@ -243,6 +268,64 @@ dialog.is-ready[open] .dialog-ornament {animation:heart-pop .65s .15s ease both}
 <script src="regalo-07.js"></script>
 <script src="regalo-08.js"></script>
 <script>
+function createTreeGift() {
+  const gift = document.createElement('section');
+  gift.className = 'tree-gift';
+  gift.innerHTML = `
+    <div class="tree-stage">
+      <span class="tree-top" aria-hidden="true">✦</span>
+      <span class="tree-lights" aria-hidden="true">· ✦ ·<br>✦ · ✦<br>· ✦ ·</span>
+      <div class="tree-branches" aria-hidden="true"></div>
+    </div>
+    <p class="tree-instruction" role="status">Elija tres adornitos para nuestro árbol, mi vida.</p>
+    <div class="tree-options" role="group" aria-label="Adornos para el árbol"></div>
+    <div class="tree-reveal" tabindex="-1" hidden>
+      <div class="tree-photos">
+        <img src="fotos/02.jpg" alt="Catalina y Matías juntos al aire libre">
+        <img src="fotos/01.jpg" alt="Selfi con Catalina en primer plano con lentes y Matías detrás">
+      </div>
+      <p>Amé ese día en la gira con usted, mi vida. Usted es el mejor regalo para Navidad que podría pedir. La amo muchísimo.</p>
+    </div>`;
+  const branches = gift.querySelector('.tree-branches');
+  const instruction = gift.querySelector('.tree-instruction');
+  const options = gift.querySelector('.tree-options');
+  const reveal = gift.querySelector('.tree-reveal');
+
+  const decorations = [
+    ['❤️','Corazón'], ['⭐','Estrella'], ['❄️','Copito'],
+    ['🎀','Lacito'], ['🔔','Campana'], ['🧸','Osito'],
+    ['🎁','Regalito'], ['🕯️','Velita'], ['🍬','Dulce']
+  ];
+  for (const [symbol, name] of decorations) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.innerHTML = '<span aria-hidden="true"></span>';
+    button.firstChild.textContent = symbol;
+    button.append(name);
+    options.append(button);
+    button.onclick = () => {
+      if (button.disabled || branches.childElementCount >= 3) return;
+      button.disabled = true;
+      const branch = document.createElement('div');
+      branch.className = 'tree-branch';
+      const ornament = document.createElement('span');
+      ornament.className = 'tree-ornament';
+      ornament.textContent = symbol;
+      branch.append(ornament);
+      branches.append(branch);
+      const count = branches.childElementCount;
+      instruction.textContent = count + ' de 3 adornitos colgados.';
+      if (count === 3) {
+        options.hidden = true;
+        reveal.hidden = false;
+        reveal.focus({preventScroll: true});
+        reveal.scrollIntoView({block: 'nearest'});
+      }
+    };
+  }
+  return gift;
+}
+
 const grid=document.querySelector('.grid'), modal=document.querySelector('dialog');
 const giftTitle = modal.querySelector('#title');
 const giftStatus = modal.querySelector('#status');
@@ -365,6 +448,11 @@ function update(){
     const showQuiz = selected.day === 6 && ready;
     const showSky = selected.day === 7 && ready;
     const showPuzzle = selected.day === 8 && ready;
+    const showTree = selected.day === 9 && ready;
+    modal.classList.toggle('tree-dialog', showTree);
+    const tree = modal.querySelector('.tree-gift');
+    if (showTree && !tree) giftStatus.after(createTreeGift());
+    if (!showTree) tree?.remove();
     modal.classList.toggle('puzzle-dialog', showPuzzle);
     const puzzle = modal.querySelector('.photo-puzzle');
     if (showPuzzle && !puzzle) giftStatus.after(createPhotoPuzzle());
@@ -384,9 +472,10 @@ function update(){
       showQuiz ? '¿Cuánto conoce a su pololo?' :
       showSky ? 'Un cielo para usted' :
       showPuzzle ? 'Pedacitos de nosotros' :
+      showTree ? 'Un adornito para nuestro árbol' :
       selected.day === 23 ? '6 meses juntos' : selected.day + ' de diciembre';
     if (giftTitle.textContent !== title) giftTitle.textContent = title;
-    giftStatus.hidden = showLetter || showMemory || showQuiz || showSky || showPuzzle;
+    giftStatus.hidden = showLetter || showMemory || showQuiz || showSky || showPuzzle || showTree;
     if (showLetter) {
       if (!letter) giftStatus.after(firstGiftLetter.content.cloneNode(true));
     } else {
@@ -410,6 +499,7 @@ function update(){
 }
 modal.addEventListener('close',()=>{
   selected=null;
+  modal.querySelector('.tree-gift')?.remove();
   modal.querySelector('.photo-puzzle')?.remove();
   modal.querySelector('.sky')?.remove();
   modal.querySelector('.memory-game')?.remove();
@@ -444,11 +534,33 @@ const song = document.querySelector('#love-song');
 const musicToggle = document.querySelector('.music-toggle');
 const musicStatus = document.querySelector('#music-status');
 const musicIcon = musicToggle.querySelector('path');
+const tracks = [
+  {title: 'Love.', artist: 'wave to earth', src: 'fotos/wave to earth - love. (Official Lyric Video).mp3', cover: 'fotos/m01.jpg', alt: 'Portada de 0.1 flaws and all.'},
+  {title: 'Mi Buen Amor', artist: 'Mon Laferte con Enrique Bunbury', src: 'fotos/mi-buen-amor.mp3', cover: 'fotos/02.jpg', alt: 'Matías y Catalina juntos'}
+];
+let trackIndex = Math.floor(Math.random() * tracks.length);
+try {
+  const previous = localStorage.getItem('calendario-catalina-inicio-musical');
+  trackIndex = previous === tracks[1].title ? 0 : 1;
+  localStorage.setItem('calendario-catalina-inicio-musical', tracks[trackIndex].title);
+} catch {
+  // Sin almacenamiento, la primera canción se elige al azar.
+}
+function loadTrack() {
+  const track = tracks[trackIndex];
+  const cover = document.querySelector('.music-cover');
+  cover.src = track.cover;
+  cover.alt = track.alt;
+  document.querySelector('.music-title').textContent = track.title;
+  document.querySelector('.music-artist').textContent = track.artist;
+  song.src = track.src;
+  updateMusicControl(false);
+}
 song.volume = 0.45;
 let waitingForMusicGesture = true;
 function updateMusicControl(playing) {
   musicToggle.setAttribute('aria-pressed', String(playing));
-  musicToggle.setAttribute('aria-label', playing ? 'Pausar Love.' : 'Reproducir Love.');
+  musicToggle.setAttribute('aria-label', (playing ? 'Pausar ' : 'Reproducir ') + tracks[trackIndex].title);
   musicIcon.setAttribute('d', playing ? 'M6 5h4v14H6zM14 5h4v14h-4z' : 'M8 5v14l11-7z');
 }
 function removeMusicGestureListeners() {
@@ -497,5 +609,11 @@ musicToggle.addEventListener('click', () => {
 });
 document.addEventListener('click', startMusicOnGesture);
 document.addEventListener('keydown', startMusicOnGesture);
+song.addEventListener('ended', () => {
+  trackIndex = (trackIndex + 1) % tracks.length;
+  loadTrack();
+  playMusic();
+});
+loadTrack();
 playMusic();
 </script></html>
