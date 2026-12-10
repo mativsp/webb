@@ -267,6 +267,57 @@ dialog.is-ready[open] .dialog-ornament {animation:heart-pop .65s .15s ease both}
 <script src="regalo-06.js"></script>
 <script src="regalo-07.js"></script>
 <script src="regalo-08.js"></script>
+<style>
+.envelope-dialog{
+  width:min(94vw,590px);max-height:91dvh;overflow:auto;
+  padding:clamp(16px,4vw,32px);color:#62283c;background:#f6e9d6;
+}
+.envelope-dialog .dialog-ornament{display:none}
+.envelope-dialog h2{margin:2px 0 18px;font:italic clamp(1.6rem,6vw,2.45rem) Georgia,serif}
+.envelope-gift{margin:0 auto 18px}
+.envelope-gift summary{
+  display:grid;position:relative;isolation:isolate;justify-items:center;align-content:end;
+  width:100%;min-height:clamp(156px,34vw,198px);padding:16px 12px;gap:12px;
+  background:linear-gradient(32deg,#80344b 49.6%,transparent 50%) bottom left/51% 85% no-repeat,
+    linear-gradient(-32deg,#742c43 49.6%,transparent 50%) bottom right/51% 85% no-repeat,#65243a;
+  color:#fff2d7;border:1px solid #ac8059;border-radius:5px;
+  box-shadow:0 5px 12px #50223532;cursor:pointer;list-style:none;
+  font:italic clamp(1rem,4vw,1.22rem) Georgia,serif;
+}
+.envelope-gift summary::before{
+  content:"";position:absolute;inset:0 0 32%;z-index:-1;transform-origin:top;
+  clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(155deg,#b96171,#84344e 70%);
+  transition:transform .4s ease;
+}
+.envelope-gift[open] summary::before{transform:perspective(480px) rotateX(58deg)}
+.envelope-gift summary::-webkit-details-marker{display:none}
+.envelope-gift summary:focus-visible{outline:3px solid #812840;outline-offset:3px}
+.envelope-gift summary span{
+  display:grid;place-items:center;width:48px;height:46px;border-radius:48% 53% 45% 49%;
+  color:#ffdf9b;background:radial-gradient(at 35% 20%,#bf6173,#842342 65%);
+  border:3px double #d99394;box-shadow:1px 3px 5px #43162580;font:24px Georgia;
+}
+.envelope-gift article{
+  position:relative;margin:12px auto 0;text-align:left;padding:clamp(17px,5vw,35px);
+  border:1px solid #d6b98d;border-radius:3px;color:#522a34;background:#fff9ed;
+  box-shadow:inset 0 0 0 5px #fff9ed,inset 0 0 0 6px #e9d9bf,0 4px 9px #54213118;
+  font:1.07rem/1.65 Georgia,serif;animation:tree-hang .45s ease-out;
+}
+.envelope-gift article p{line-height:inherit;margin:0 0 1em}
+.envelope-gift article p:last-child{margin-bottom:0;text-align:right;color:#842e4e;font:italic 1.32rem Georgia,serif}
+</style>
+<template id="envelope-gift">
+  <details class="envelope-gift">
+    <summary><span aria-hidden="true">♥</span>Ábralo cuando me extrañe, mi vida</summary>
+    <article>
+      <p>¿Sabe qué extraño cuando no estoy con usted, mi amor? Extraño cómo me hace sentir. Con usted hasta cualquier cosita termina haciéndome feliz al final, y después, cuando estoy solito, me acuerdo y pienso en todas las cosas que pude haber hecho con usted, todos los abrazos que le pude haber dado o todas las cositas lindas que no le pude decir.</p>
+      <p>Me dan puras ganas de tenerla cerquita y decirle lo mucho que la amo y la extraño. Esta noche que escribo esto me muero de ganas de estar junto a usted, de conversar un ratito, aunque sea teniéndola enfrente un minuto. Me haría la persona más feliz.</p>
+      <p>Extraño verla sonreír y las tonteritas que conversamos. Siento que no es lo mismo conversar por chat o en llamada que conversar teniéndola enfrente. Espero que con esta cartita pueda recordarle lo mucho que la extraño yo también y que ojalá pueda sacarle alguna sonrisita en algún día pesado.</p>
+      <p>Quizá no sea el mejor escribiendo cositas, pero lo intento por usted, mi vida. Ahora shi me despido. Buenas noches, amor de mi vida. Ojalá tenga la más bonita de las noches, que sueñe conmigo, que nos casamos, salimos mucho, tenemos hijitos y varios perritos. No olvide que yo la amo con todo mi corazón, mi chica kpoper.</p>
+      <p>Me encantas...&lt;3</p>
+    </article>
+  </details>
+</template>
 <script>
 function createTreeGift() {
   const gift = document.createElement('section');
@@ -449,6 +500,13 @@ function update(){
     const showSky = selected.day === 7 && ready;
     const showPuzzle = selected.day === 8 && ready;
     const showTree = selected.day === 9 && ready;
+    const showEnvelope = selected.day === 10 && ready;
+    modal.classList.toggle('envelope-dialog', showEnvelope);
+    const envelope = modal.querySelector('.envelope-gift');
+    if (showEnvelope && !envelope) {
+      giftStatus.after(document.querySelector('#envelope-gift').content.cloneNode(true));
+    }
+    if (!showEnvelope) envelope?.remove();
     modal.classList.toggle('tree-dialog', showTree);
     const tree = modal.querySelector('.tree-gift');
     if (showTree && !tree) giftStatus.after(createTreeGift());
@@ -473,9 +531,10 @@ function update(){
       showSky ? 'Un cielo para usted' :
       showPuzzle ? 'Pedacitos de nosotros' :
       showTree ? 'Un adornito para nuestro árbol' :
+      showEnvelope ? 'Una cartita para usted' :
       selected.day === 23 ? '6 meses juntos' : selected.day + ' de diciembre';
     if (giftTitle.textContent !== title) giftTitle.textContent = title;
-    giftStatus.hidden = showLetter || showMemory || showQuiz || showSky || showPuzzle || showTree;
+    giftStatus.hidden = showLetter || showMemory || showQuiz || showSky || showPuzzle || showTree || showEnvelope;
     if (showLetter) {
       if (!letter) giftStatus.after(firstGiftLetter.content.cloneNode(true));
     } else {
@@ -499,6 +558,7 @@ function update(){
 }
 modal.addEventListener('close',()=>{
   selected=null;
+  modal.querySelector('.envelope-gift')?.remove();
   modal.querySelector('.tree-gift')?.remove();
   modal.querySelector('.photo-puzzle')?.remove();
   modal.querySelector('.sky')?.remove();
