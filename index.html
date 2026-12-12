@@ -164,6 +164,220 @@ dialog.is-ready[open] .dialog-ornament {animation:heart-pop .65s .15s ease both}
 <link rel="stylesheet" href="regalo-07.css">
 <link rel="stylesheet" href="regalo-08.css">
 <style>
+.gift-records {
+  --wrap:repeating-radial-gradient(ellipse at 8% 100%, #153b35 0 6px, #31554a 7px, #153b35 8px 14px);
+  border-color:#e6c58a;
+}
+.gift-records .motif {color:#6b253a;background:#ffe3ab}
+.gift-records .seal {outline-color:#bb9159}
+.gift-cassette {
+  --wrap:repeating-linear-gradient(0deg,#67283d 0 5px,#74334a 5px 7px);
+  border-color:#e6c58a;
+}
+.gift-cassette .seal {
+  position:relative;
+  width:min(76%,154px);
+  height:49px;
+  border-radius:7px;
+  background:linear-gradient(175deg,#fff0d3 62%,#ebb7a5 63% 72%,#b95867 73% 82%,#fff0d3 83%);
+  outline-color:#bd956b;
+  font-size:1.7rem;
+}
+.gift-cassette .seal::before,.gift-cassette .seal::after {
+  content:"";
+  position:absolute;
+  top:50%;
+  width:15px;height:15px;
+  border:3px dashed #795445;
+  border-radius:50%;
+  background:#ead6b2;
+  transform:translateY(-50%);
+}
+.gift-cassette .seal::before {left:10%}
+.gift-cassette .seal::after {right:10%}
+.record-dialog {
+  width:min(820px,calc(100vw - 22px));
+  max-height:calc(100vh - 28px);
+  max-height:calc(100dvh - 28px);
+  overflow:auto;
+  overscroll-behavior:contain;
+  padding:24px clamp(16px,4vw,38px) 30px;
+  border:1px solid #c5a16c;
+  border-radius:15px;
+  color:#fff0d8;
+  background:
+    radial-gradient(ellipse at 50% 0%,#40645788,transparent 62%),
+    radial-gradient(#ba9b6722 .8px,transparent 1px) 0 0/12px 12px,
+    #18332f;
+  box-shadow:0 16px 70px #230f1ab0,inset 0 0 0 5px #18332f,inset 0 0 0 6px #b79c6d63;
+}
+.record-dialog::backdrop {background:#210f1be0}
+.record-dialog .dialog-ornament {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  height:24px;
+  color:#edc78d;
+  font-size:.91rem;
+}
+.record-dialog .dialog-ornament::before,.record-dialog .dialog-ornament::after {
+  content:"";
+  width:38px;
+  height:1px;
+  background:#d2ae7180;
+}
+.record-dialog h2 {
+  max-width:21em;
+  margin:8px auto;
+  color:#fff3dc;
+  font:italic clamp(1.65rem,4.4vw,2.7rem)/1.1 Georgia,serif;
+  text-wrap:balance;
+}
+.record-dialog form {position:absolute;top:12px;right:14px}
+.record-dialog form button,.record-back {
+  min-height:42px;
+  padding:6px 12px;
+  border:0;
+  background:none;
+  color:#f5dcb9;
+  font:600 .83rem Arial,sans-serif;
+}
+.record-dialog button:focus-visible {outline:3px solid #ffd192;outline-offset:3px}
+.record-gift[hidden],.record-gift [hidden] {display:none}
+.record-hint {margin:0 0 20px;color:#e3cfb0;font:italic 1.04rem/1.5 Georgia,serif}
+.record-shelf {
+  --gap:clamp(10px,2.2vw,20px);
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:20px var(--gap);
+}
+.record-tile {
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  width:calc((100% - 3 * var(--gap))/4);
+  min-width:0;
+  padding:0 0 7px;
+  color:#fff2d9;
+  background:none;
+  border-radius:4px;
+  text-align:left;
+}
+.record-art {display:block;position:relative;isolation:isolate;aspect-ratio:1.22}
+.record-jacket {
+  display:block;
+  position:absolute;
+  inset:0 auto 0 0;
+  aspect-ratio:1;
+  z-index:1;
+  background:#452e2c;
+  box-shadow:2px 3px 6px #09141399;
+  border:1px solid #decfa970;
+  transform-origin:left;
+  transition:transform .24s ease;
+}
+.record-jacket img {display:block;width:100%;height:100%;object-fit:contain}
+.record-jacket::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(90deg,#fff3d359,transparent 2%,#13101528 3%,transparent 5%);
+}
+.record-vinyl {
+  display:block;
+  position:absolute;
+  top:2%;
+  right:2%;
+  height:96%;
+  aspect-ratio:1;
+  transition:transform .25s ease;
+}
+.record-disc {
+  display:block;
+  position:absolute;
+  inset:0;
+  border:1px solid #837b68;
+  border-radius:50%;
+  box-shadow:1px 3px 6px #08121080;
+  background:
+    repeating-radial-gradient(circle,transparent 0 2px,#f9ecdb1c 2.5px,transparent 3.3px),
+    conic-gradient(from 28deg,#151819,#535554 11%,#121415 23%,#242527 45%,#67665e 61%,#141516 75%,#262724 90%,#151819);
+}
+.record-disc::before,.record-disc::after {
+  content:"";
+  position:absolute;
+  border-radius:50%;
+}
+.record-disc::before {inset:32%;background:var(--record-label,#aa4f61);border:2px double #ffe6b897}
+.record-disc::after {inset:48%;background:#172623;box-shadow:0 0 0 1px #e8cfab}
+.record-tile::before {
+  content:"";
+  order:1;
+  height:5px;
+  border-radius:2px;
+  background:linear-gradient(#ba9970,#8c6a49 55%,#5c4333 60%);
+  box-shadow:0 3px 6px #0b211d;
+}
+.record-tile .record-art {margin:0 6% -1px}
+.record-caption {order:2;display:grid;gap:3px;padding:10px 6% 0}
+.record-caption strong {font:600 1.06rem/1.15 Georgia,serif}
+.record-caption small {color:#e0cfb6;font:.79rem/1.35 Arial,sans-serif}
+@media(hover:hover) {
+  .record-tile:hover .record-jacket {transform:translateY(-3px) rotate(-3deg)}
+  .record-tile:hover .record-vinyl {transform:translateX(5%)}
+  .record-back:hover,.record-dialog form button:hover {text-decoration:underline}
+}
+.record-back {display:block;margin:0 0 6px;padding-inline:2px}
+.record-spread {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);
+  align-items:center;
+  gap:clamp(14px,3.3vw,30px);
+}
+.record-stage {min-width:0;padding:12px 2px}
+.record-stage .record-art {aspect-ratio:1.43}
+.record-stage .record-vinyl {animation:draw-record .6s cubic-bezier(.19,.85,.32,1) both}
+.record-stage .record-jacket {animation:open-sleeve .6s ease both}
+.record-stage .record-disc {animation:turn-record 8s linear infinite;animation-play-state:paused}
+.record-stage.is-playing .record-disc {animation-play-state:running}
+.record-liner {
+  min-width:0;
+  padding:clamp(15px,2.6vw,24px);
+  text-align:left;
+  color:#53283a;
+  border:1px solid #bca581;
+  border-radius:4px;
+  background:#fff5e3;
+  box-shadow:0 5px 14px #071c1a55,inset 0 0 0 5px #fff5e3,inset 0 0 0 6px #e6d4b4;
+}
+.record-liner h3 {margin:0;color:#792e46;font:italic clamp(1.65rem,4vw,2.25rem)/1.15 Georgia,serif}
+.record-artist {margin:4px 0 12px;color:#775649;font:.85rem/1.4 Arial,sans-serif}
+.record-note {margin:15px 0;border-top:1px solid #d4bc98;padding-top:13px;font:1.04rem/1.5 Georgia,serif}
+.record-liner audio {display:block;width:100%;min-width:0;height:44px;margin-top:10px;color-scheme:light}
+.record-feedback:empty {display:none}
+.record-feedback {margin:9px 0 0;color:#79354b;font:.83rem/1.4 Arial,sans-serif}
+.record-nav {display:flex;justify-content:space-between;gap:8px;margin-top:6px}
+.record-nav button {min-height:42px;padding:5px 1px;background:none;color:#742940;font:600 .82rem Arial,sans-serif}
+.record-nav button:disabled {opacity:.5;cursor:default}
+.record-liner button:focus-visible {outline-color:#842e49}
+@keyframes draw-record {from{transform:translateX(-43%)}to{transform:translateX(0)}}
+@keyframes open-sleeve {from{transform:perspective(500px) rotateY(0)}to{transform:perspective(500px) rotateY(-9deg) rotate(-2deg)}}
+@keyframes turn-record {to{transform:rotate(1turn)}}
+@media(max-width:600px) {
+  .record-dialog {padding:22px 16px 24px}
+  .record-dialog form {right:9px;top:7px}
+  .record-dialog h2 {max-width:15em}
+  .record-hint {margin-bottom:16px}
+  .record-tile {width:calc((100% - var(--gap))/2)}
+  .record-spread {grid-template-columns:minmax(0,1fr);gap:6px}
+  .record-stage {width:min(74%,245px);margin:0 auto}
+  .record-back {margin-bottom:0}
+}
+</style>
+<style>
 .tree-dialog{width:min(94vw,460px);max-height:92dvh;overflow:auto;background:radial-gradient(ellipse at 50% 22%,#366357,#142c29 65%);color:#fff2d7;box-shadow:inset 0 0 0 5px #c29a574d}
 .tree-stage{position:relative;isolation:isolate;width:245px;max-width:100%;height:254px;margin:0 auto 12px}
 .tree-stage::before{content:"";position:absolute;inset:25px 0 18px;background:linear-gradient(125deg,#4f9065,#153f33 78%);clip-path:polygon(50% 0,76% 36%,65% 36%,87% 64%,75% 64%,100% 100%,0 100%,25% 64%,13% 64%,35% 36%,24% 36%)}
@@ -219,8 +433,8 @@ dialog.is-ready[open] .dialog-ornament {animation:heart-pop .65s .15s ease both}
 <button type="button" data-day="8" class="gift p4" aria-label="8 de diciembre"><span class="motif" aria-hidden="true">✦</span><span class="seal">8</span><span class="timer">Desde el 8 dic.</span></button>
 <button type="button" data-day="9" class="gift p0 tall" aria-label="9 de diciembre"><span class="motif" aria-hidden="true">♡</span><span class="seal">9</span><span class="timer">Desde el 9 dic.</span></button>
 <button type="button" data-day="10" class="gift p1" aria-label="10 de diciembre"><span class="motif" aria-hidden="true">✧</span><span class="seal">10</span><span class="timer">Desde el 10 dic.</span></button>
-<button type="button" data-day="11" class="gift p2" aria-label="11 de diciembre"><span class="motif" aria-hidden="true">❄</span><span class="seal">11</span><span class="timer">Desde el 11 dic.</span></button>
-<button type="button" data-day="12" class="gift p3 wide" aria-label="12 de diciembre"><span class="motif" aria-hidden="true">✿</span><span class="seal">12</span><span class="timer">Desde el 12 dic.</span></button>
+<button type="button" data-day="11" class="gift p2 gift-records" aria-label="11 de diciembre"><span class="motif" aria-hidden="true">♫</span><span class="seal">11</span><span class="name">Nuestros discos</span><span class="timer">Desde el 11 dic.</span></button>
+<button type="button" data-day="12" class="gift gift-cassette wide" aria-label="12 de diciembre"><span class="motif" aria-hidden="true">♫</span><span class="seal">12</span><span class="name">La amo en cuatro idiomas</span><span class="timer">Desde el 12 dic.</span></button>
 <button type="button" data-day="13" class="gift p4" aria-label="13 de diciembre"><span class="motif" aria-hidden="true">✦</span><span class="seal">13</span><span class="timer">Desde el 13 dic.</span></button>
 <button type="button" data-day="14" class="gift p0" aria-label="14 de diciembre"><span class="motif" aria-hidden="true">♡</span><span class="seal">14</span><span class="timer">Desde el 14 dic.</span></button>
 <button type="button" data-day="15" class="gift p1" aria-label="15 de diciembre"><span class="motif" aria-hidden="true">✧</span><span class="seal">15</span><span class="timer">Desde el 15 dic.</span></button>
@@ -241,7 +455,39 @@ dialog.is-ready[open] .dialog-ornament {animation:heart-pop .65s .15s ease both}
 <button type="button" data-day="30" class="gift p1" aria-label="30 de diciembre"><span class="motif" aria-hidden="true">✧</span><span class="seal">30</span><span class="timer">Desde el 30 dic.</span></button>
 <button type="button" data-day="31" class="gift p0" aria-label="31 de diciembre"><span class="motif" aria-hidden="true">❄</span><span class="seal">31</span><span class="name">Fin de año</span><span class="timer">Desde el 31 dic.</span></button>
 </section><footer><span>Matías <span class="heart">♥</span> Catalina</span><span>Diciembre 2026</span></footer></main>
-<dialog aria-labelledby="title"><span class="dialog-ornament" aria-hidden="true">✧ ♥ ✧</span><h2 id="title"></h2><p id="status"></p><form method="dialog"><button>Cerrar</button></form></dialog>
+<dialog aria-labelledby="title">
+  <span class="dialog-ornament" aria-hidden="true">✧ ♥ ✧</span><h2 id="title"></h2><p id="status"></p>
+  <section id="record-gift" class="record-gift" aria-label="Discos para Catalina" hidden>
+    <div class="record-collection">
+      <p class="record-hint">Abra un disco, mi amor. ♡</p>
+      <div class="record-shelf"></div>
+    </div>
+    <div class="record-detail" hidden>
+      <button type="button" class="record-back">‹ Volver a los discos</button>
+      <div class="record-spread">
+        <div class="record-stage" aria-hidden="true"></div>
+        <div class="record-liner">
+          <h3 id="record-title" tabindex="-1" aria-live="polite" aria-atomic="true"></h3>
+          <p class="record-artist"></p>
+          <p class="record-note" hidden></p>
+          <audio controls preload="none" aria-labelledby="record-title"></audio>
+          <p class="record-feedback" role="status"></p>
+          <div class="record-nav">
+            <button type="button" class="record-previous">← Anterior</button>
+            <button type="button" class="record-next">Siguiente →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <form method="dialog"><button>Cerrar</button></form>
+</dialog>
+<template id="record-art">
+  <span class="record-art" aria-hidden="true">
+    <span class="record-vinyl"><span class="record-disc"></span></span>
+    <span class="record-jacket"><img alt="" width="300" height="300"></span>
+  </span>
+</template>
 <template id="first-gift-letter">
   <article class="letter-message">
     <figure class="letter-photo"><img src="fotos/regalo-04-retocada.png" width="1254" height="1254" alt="Matías junto a su gatita"></figure>
@@ -501,6 +747,8 @@ function update(){
     const showPuzzle = selected.day === 8 && ready;
     const showTree = selected.day === 9 && ready;
     const showEnvelope = selected.day === 10 && ready;
+    const showRecords = selected.day === 11 && ready;
+    setRecordGiftOpen(showRecords);
     modal.classList.toggle('envelope-dialog', showEnvelope);
     const envelope = modal.querySelector('.envelope-gift');
     if (showEnvelope && !envelope) {
@@ -532,9 +780,10 @@ function update(){
       showPuzzle ? 'Pedacitos de nosotros' :
       showTree ? 'Un adornito para nuestro árbol' :
       showEnvelope ? 'Una cartita para usted' :
+      showRecords ? 'Canciones que me recuerdan a usted' :
       selected.day === 23 ? '6 meses juntos' : selected.day + ' de diciembre';
     if (giftTitle.textContent !== title) giftTitle.textContent = title;
-    giftStatus.hidden = showLetter || showMemory || showQuiz || showSky || showPuzzle || showTree || showEnvelope;
+    giftStatus.hidden = showLetter || showMemory || showQuiz || showSky || showPuzzle || showTree || showEnvelope || showRecords;
     if (showLetter) {
       if (!letter) giftStatus.after(firstGiftLetter.content.cloneNode(true));
     } else {
@@ -558,6 +807,7 @@ function update(){
 }
 modal.addEventListener('close',()=>{
   selected=null;
+  setRecordGiftOpen(false);
   modal.querySelector('.envelope-gift')?.remove();
   modal.querySelector('.tree-gift')?.remove();
   modal.querySelector('.photo-puzzle')?.remove();
@@ -598,6 +848,148 @@ const tracks = [
   {title: 'Love.', artist: 'wave to earth', src: 'fotos/wave to earth - love. (Official Lyric Video).mp3', cover: 'fotos/m01.jpg', alt: 'Portada de 0.1 flaws and all.'},
   {title: 'Mi Buen Amor', artist: 'Mon Laferte con Enrique Bunbury', src: 'fotos/mi-buen-amor.mp3', cover: 'fotos/monlaferte.jpg', alt: 'Portada de Mi Buen Amor'}
 ];
+const records = [
+  {
+    ...tracks[0], title: 'love.', label: '#588e9c',
+    note: 'Esta canción jamás se me olvidó que le gustaba desde que me lo dijo, mi amorcito.'
+  },
+  {
+    title: 'San Lucas', artist: 'Kevin Kaarl', src: 'fotos/san-lucas.mp3', cover: 'fotos/san-lucas.webp', label: '#6a875a',
+    note: 'Esta fue la primera canción que me hizo recordarla a usted, mi amor. Desde que me la aprendí en la guitarra cuando nos conocimos, siempre que la escucho me recuerda a usted.'
+  },
+  { ...tracks[1], label: '#ac7162' },
+  {
+    title: 'Destello', artist: 'Kidd Voodoo', src: 'fotos/destello.mp3', cover: 'fotos/destello.jpg', label: '#839eaf',
+    note: 'Destello dura 4 minutos, pero yo se la dedicaría toda la vida.'
+  },
+  { title: 'Angel', artist: 'Damiano David', src: 'fotos/angel.mp3', cover: 'fotos/angel.webp', label: '#b88188' },
+  {
+    title: 'Amor completo', artist: 'Mon Laferte', src: 'fotos/amor-completo.mp3', cover: 'fotos/amor-completo.jpg', label: '#8c946f',
+    note: 'Esta la empecé a escuchar cuando ya nos habíamos conocido y nos habíamos besado, yia, mi amorcito.'
+  },
+  { title: 'FOR YOUR LOVE', artist: 'Måneskin', src: 'fotos/for-your-love.mp3', cover: 'fotos/for-your-love.jpg', label: '#b57548' }
+];
+const recordGift = document.querySelector('#record-gift');
+const recordShelf = recordGift.querySelector('.record-shelf');
+const recordCollection = recordGift.querySelector('.record-collection');
+const recordDetail = recordGift.querySelector('.record-detail');
+const recordStage = recordGift.querySelector('.record-stage');
+const recordTitle = recordGift.querySelector('#record-title');
+const recordArtist = recordGift.querySelector('.record-artist');
+const recordNote = recordGift.querySelector('.record-note');
+const recordFeedback = recordGift.querySelector('.record-feedback');
+const recordPlayer = recordGift.querySelector('audio');
+const previousRecord = recordGift.querySelector('.record-previous');
+const nextRecord = recordGift.querySelector('.record-next');
+const recordArt = document.querySelector('#record-art');
+let currentRecord = -1;
+let shelfScroll = 0;
+let resumeCoverSong = false;
+
+function makeRecordArt(track) {
+  const art = recordArt.content.firstElementChild.cloneNode(true);
+  art.style.setProperty('--record-label', track.label);
+  art.querySelector('img').src = track.cover;
+  return art;
+}
+
+function fillRecordShelf() {
+  records.forEach((track, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'record-tile';
+    button.setAttribute('aria-label', 'Abrir ' + track.title + ' de ' + track.artist);
+    const caption = document.createElement('span');
+    caption.className = 'record-caption';
+    const title = document.createElement('strong');
+    const artist = document.createElement('small');
+    title.textContent = track.title;
+    artist.textContent = track.artist;
+    caption.append(title, artist);
+    button.append(makeRecordArt(track), caption);
+    button.addEventListener('click', () => {
+      shelfScroll = modal.scrollTop;
+      playRecord(index);
+      modal.scrollTop = 0;
+      recordTitle.focus({preventScroll:true});
+    });
+    recordShelf.append(button);
+  });
+}
+
+function playRecord(index) {
+  const track = records[index];
+  currentRecord = index;
+  recordCollection.hidden = true;
+  recordDetail.hidden = false;
+  recordTitle.textContent = track.title;
+  recordArtist.textContent = track.artist;
+  recordNote.hidden = !track.note;
+  recordNote.textContent = track.note || '';
+  recordFeedback.textContent = '';
+  recordStage.classList.remove('is-playing');
+  recordStage.replaceChildren(makeRecordArt(track));
+  previousRecord.disabled = index === 0;
+  nextRecord.disabled = index === records.length - 1;
+  recordPlayer.src = track.src;
+  recordPlayer.play().catch(error => {
+    if (currentRecord !== index || error.name === 'AbortError') return;
+    recordFeedback.textContent = error.name === 'NotAllowedError'
+      ? 'Toque reproducir para escucharla, mi amor.'
+      : 'No se pudo reproducir la canción. Vuelva a abrir el disco para intentarlo otra vez.';
+  });
+}
+
+function showRecordShelf() {
+  currentRecord = -1;
+  if (recordPlayer.hasAttribute('src')) {
+    recordPlayer.pause();
+    recordPlayer.removeAttribute('src');
+    recordPlayer.load();
+  }
+  recordStage.classList.remove('is-playing');
+  recordFeedback.textContent = '';
+  recordDetail.hidden = true;
+  recordCollection.hidden = false;
+}
+
+function setRecordGiftOpen(open) {
+  if (open === !recordGift.hidden) return;
+  recordGift.hidden = !open;
+  modal.classList.toggle('record-dialog', open);
+  if (open) {
+    resumeCoverSong = !song.paused && !song.ended;
+    song.pause();
+    if (!recordShelf.childElementCount) fillRecordShelf();
+  } else {
+    showRecordShelf();
+    if (resumeCoverSong) playMusic();
+    resumeCoverSong = false;
+  }
+}
+
+recordGift.querySelector('.record-back').addEventListener('click', () => {
+  const lastButton = recordShelf.children[currentRecord];
+  showRecordShelf();
+  modal.scrollTop = shelfScroll;
+  lastButton.focus({preventScroll:true});
+});
+previousRecord.addEventListener('click', () => playRecord(currentRecord - 1));
+nextRecord.addEventListener('click', () => playRecord(currentRecord + 1));
+recordPlayer.addEventListener('playing', () => {
+  recordFeedback.textContent = '';
+  recordStage.classList.add('is-playing');
+});
+for (const eventName of ['pause', 'waiting', 'ended']) {
+  recordPlayer.addEventListener(eventName, () => recordStage.classList.remove('is-playing'));
+}
+recordPlayer.addEventListener('ended', () => {
+  if (currentRecord >= 0 && currentRecord < records.length - 1) playRecord(currentRecord + 1);
+});
+recordPlayer.addEventListener('error', () => {
+  if (currentRecord >= 0) recordFeedback.textContent = 'No se pudo cargar esta canción. Vuelva a abrir el disco.';
+});
+
 let trackIndex = Math.floor(Math.random() * tracks.length);
 try {
   const previous = localStorage.getItem('calendario-catalina-inicio-musical');
@@ -629,11 +1021,12 @@ function removeMusicGestureListeners() {
   document.removeEventListener('keydown', startMusicOnGesture);
 }
 async function playMusic() {
+  if (!recordGift.hidden) return;
   try {
     await song.play();
   } catch (error) {
     if (error.name === 'NotAllowedError' && song.paused) {
-      musicStatus.textContent = 'Toca el calendario para escuchar ♡';
+      musicStatus.textContent = waitingForMusicGesture ? 'Toca el calendario para escuchar ♡' : 'Toca reproducir para escuchar ♡';
     } else if (error.name !== 'AbortError' && !song.error) {
       musicStatus.textContent = 'Toca reproducir para volver a intentarlo';
     }
@@ -670,6 +1063,7 @@ musicToggle.addEventListener('click', () => {
 document.addEventListener('click', startMusicOnGesture);
 document.addEventListener('keydown', startMusicOnGesture);
 song.addEventListener('ended', () => {
+  if (!recordGift.hidden) return;
   trackIndex = (trackIndex + 1) % tracks.length;
   loadTrack();
   playMusic();
