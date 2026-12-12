@@ -363,6 +363,62 @@ dialog.is-ready[open] .dialog-ornament {animation:heart-pop .65s .15s ease both}
 .record-nav button {min-height:42px;padding:5px 1px;background:none;color:#742940;font:600 .82rem Arial,sans-serif}
 .record-nav button:disabled {opacity:.5;cursor:default}
 .record-liner button:focus-visible {outline-color:#842e49}
+.cassette-dialog {
+  width:min(690px,calc(100vw - 22px));
+  background:radial-gradient(ellipse at top,#763940,transparent 65%),
+    repeating-linear-gradient(0deg,transparent 0 3px,#ffe2b904 3px 4px),#3f1d2b;
+  border-color:#d8ae7e;
+  box-shadow:0 20px 70px #21101abe,inset 0 0 0 5px #46212e,inset 0 0 0 6px #c39b7266;
+}
+.cassette-dialog .record-shelf {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,24px)}
+.cassette-dialog .record-tile {width:100%;border:0;padding:0;color:#fff2dc}
+.cassette-dialog .record-tile::before {display:none}
+.cassette-dialog .record-caption {padding:8px 2px 0}
+.cassette-dialog .record-hint {color:#f4d9bf;text-wrap:balance}
+.cassette-dialog .dialog-ornament {width:max-content;max-width:100%;margin-inline:auto}
+.tape {
+  position:relative;display:block;width:100%;aspect-ratio:1.64;
+  border:1px solid #231921;border-radius:7% / 10%;
+  background:
+    radial-gradient(circle at 3% 5%,#6b584fc7 .8%,#201e1c 1%,transparent 1.7%),
+    radial-gradient(circle at 97% 5%,#6b584fc7 .8%,#201e1c 1%,transparent 1.7%),
+    radial-gradient(circle at 3% 94%,#6b584f .8%,#201e1c 1%,transparent 1.7%),
+    radial-gradient(circle at 97% 94%,#6b584f .8%,#201e1c 1%,transparent 1.7%),
+    repeating-linear-gradient(0deg,#ffffff08 0 1px,transparent 1px 3px),
+    linear-gradient(155deg,#45413c,#2a2929 65%,#48423b);
+  box-shadow:inset 0 1px 0 1px #a39072,0 4px 7px #1c101680;
+  transition:transform .22s;
+}
+.tape-label {
+  position:absolute;inset:8% 5% 24%;border-radius:5% / 8%;
+  background:linear-gradient(to top,var(--tape-ink) 0 12%,#e5c396 12% 16%,var(--tape-ink) 16% 19%,#fff0d4 19% 100%);
+  box-shadow:inset 0 0 0 1px #0005;
+}
+.tape-thumb {position:absolute;left:4%;top:9%;height:49%;aspect-ratio:1;border:1px solid #a58e77;transform:rotate(-3deg);box-shadow:0 2px 3px #3e2d3033}
+.tape-thumb img {width:100%;height:100%;display:block;object-fit:cover}
+.tape-lettering {position:absolute;inset:7% 4% auto 29%;color:#3e2831;text-align:left}
+.tape-language {display:block;font:700 clamp(.57rem,1.5vw,.75rem)/1.3 Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--tape-ink)}
+.tape-phrase {display:block;font:italic clamp(1.06rem,3.7vw,2rem)/1.22 Georgia,serif;white-space:nowrap}
+.tape-phrase:lang(ko) {font-style:normal}
+.tape-window {
+  position:absolute;left:21%;right:21%;top:51%;height:22%;display:flex;justify-content:space-between;align-items:center;
+  border:2px solid #473e37;border-radius:3em;background:#302727;box-shadow:0 0 0 1px #ecd8b7;
+}
+.tape-window i {height:89%;aspect-ratio:1;border-radius:50%;border:1px solid #665c55;
+  background:radial-gradient(circle,#342c30 0 28%,transparent 30%),repeating-conic-gradient(#e9d9b7 0deg 42deg,#6d6256 43deg 60deg);}
+.tape-window b {width:42%;height:44%;border:1px solid #9c8c74;border-radius:2px;
+  background:linear-gradient(100deg,#716655,#d2c4a9 45%,#c5b395 68%,#685744);}
+.tape-base {position:absolute;bottom:0;left:22%;width:56%;height:16%;clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);
+  background:radial-gradient(circle at 16% 62%,#221e1c 4%,transparent 5%),radial-gradient(circle at 84% 62%,#221e1c 4%,transparent 5%),linear-gradient(#786b5b 0 5%,#4b433b 6%,#35322e);}
+.cassette-dialog .record-stage {padding:14px 3px}
+.cassette-dialog .record-stage .tape {animation:seat-cassette .32s ease-out}
+.cassette-dialog .record-stage.is-playing .tape-window i {animation:turn-record 3s linear infinite}
+@keyframes seat-cassette {from{opacity:.3;transform:translateY(-9px) rotate(-3deg)}}
+@media (hover:hover) {.cassette-dialog .record-tile:hover .tape {transform:translateY(-3px) rotate(-1deg)}}
+@media (prefers-reduced-motion:reduce) {
+  .cassette-dialog .record-stage .tape,.cassette-dialog .record-stage.is-playing .tape-window i {animation:none}
+  .tape {transition:none}
+}
 @keyframes draw-record {from{transform:translateX(-43%)}to{transform:translateX(0)}}
 @keyframes open-sleeve {from{transform:perspective(500px) rotateY(0)}to{transform:perspective(500px) rotateY(-9deg) rotate(-2deg)}}
 @keyframes turn-record {to{transform:rotate(1turn)}}
@@ -482,6 +538,16 @@ dialog.is-ready[open] .dialog-ornament {animation:heart-pop .65s .15s ease both}
   </section>
   <form method="dialog"><button>Cerrar</button></form>
 </dialog>
+<template id="cassette-art">
+  <span class="tape" aria-hidden="true">
+    <span class="tape-label">
+      <span class="tape-thumb"><img alt="" width="120" height="120"></span>
+      <span class="tape-lettering"><span class="tape-language"></span><span class="tape-phrase"></span></span>
+    </span>
+    <span class="tape-window"><i></i><b></b><i></i></span>
+    <span class="tape-base"></span>
+  </span>
+</template>
 <template id="record-art">
   <span class="record-art" aria-hidden="true">
     <span class="record-vinyl"><span class="record-disc"></span></span>
@@ -748,7 +814,8 @@ function update(){
     const showTree = selected.day === 9 && ready;
     const showEnvelope = selected.day === 10 && ready;
     const showRecords = selected.day === 11 && ready;
-    setRecordGiftOpen(showRecords);
+    const showCassettes = selected.day === 12 && ready;
+    setRecordGiftOpen(showRecords || showCassettes, showCassettes);
     modal.classList.toggle('envelope-dialog', showEnvelope);
     const envelope = modal.querySelector('.envelope-gift');
     if (showEnvelope && !envelope) {
@@ -781,9 +848,10 @@ function update(){
       showTree ? 'Un adornito para nuestro árbol' :
       showEnvelope ? 'Una cartita para usted' :
       showRecords ? 'Canciones que me recuerdan a usted' :
+      showCassettes ? 'La amo en cuatro idiomas' :
       selected.day === 23 ? '6 meses juntos' : selected.day + ' de diciembre';
     if (giftTitle.textContent !== title) giftTitle.textContent = title;
-    giftStatus.hidden = showLetter || showMemory || showQuiz || showSky || showPuzzle || showTree || showEnvelope || showRecords;
+    giftStatus.hidden = showLetter || showMemory || showQuiz || showSky || showPuzzle || showTree || showEnvelope || showRecords || showCassettes;
     if (showLetter) {
       if (!letter) giftStatus.after(firstGiftLetter.content.cloneNode(true));
     } else {
@@ -848,7 +916,7 @@ const tracks = [
   {title: 'Love.', artist: 'wave to earth', src: 'fotos/wave to earth - love. (Official Lyric Video).mp3', cover: 'fotos/m01.jpg', alt: 'Portada de 0.1 flaws and all.'},
   {title: 'Mi Buen Amor', artist: 'Mon Laferte con Enrique Bunbury', src: 'fotos/mi-buen-amor.mp3', cover: 'fotos/monlaferte.jpg', alt: 'Portada de Mi Buen Amor'}
 ];
-const records = [
+const december11Records = [
   {
     ...tracks[0], title: 'love.', label: '#588e9c',
     note: 'Esta canción jamás se me olvidó que le gustaba desde que me lo dijo, mi amorcito.'
@@ -869,6 +937,33 @@ const records = [
   },
   { title: 'FOR YOUR LOVE', artist: 'Måneskin', src: 'fotos/for-your-love.mp3', cover: 'fotos/for-your-love.jpg', label: '#b57548' }
 ];
+const december12Tapes = [
+  {
+    title: 'La Verdad', artist: 'Kidd Voodoo y Resonancia Etérea', lang: 'es', language: 'Español',
+    phrase: 'La amo', label: '#a34855', src: 'fotos/dia-12/la-verdad.mp3',
+    cover: 'fotos/dia-12/la-verdad.jpg',
+    note: 'La amo, mi vida. Se lo diría cada vez que me mira con esos ojitos cafés.'
+  },
+  {
+    title: 'From The Start', artist: 'Laufey', lang: 'en', language: 'Inglés',
+    phrase: 'I love you', label: '#a65e24', src: 'fotos/dia-12/from-the-start.mp3',
+    cover: 'fotos/dia-12/from-the-start.jpg',
+    note: 'Esta es para escucharla cerquita de usted, mi amorcito.'
+  },
+  {
+    title: 'Morirò da Re', artist: 'Måneskin', lang: 'it', language: 'Italiano',
+    phrase: 'Ti amo', label: '#486955', src: 'fotos/dia-12/moriro-da-re.mp3',
+    cover: 'fotos/dia-12/moriro-da-re.jpg',
+    note: 'Si estuviera aquí conmigo, mi amor, le tomaría sus manitos y escucharíamos juntitos esta bonita canción y le diría mil y una veces Ti amo.'
+  },
+  {
+    title: 'babo', artist: 'wave to earth', lang: 'ko', language: 'Coreano',
+    phrase: '사랑해', label: '#476784', src: 'fotos/dia-12/babo.m4a',
+    cover: 'fotos/dia-12/babo.jpg',
+    note: 'Se dice saranghae, mi chica kpoper. Y se lo digo con todo mi corazón. ♡'
+  }
+];
+let records = december11Records;
 const recordGift = document.querySelector('#record-gift');
 const recordShelf = recordGift.querySelector('.record-shelf');
 const recordCollection = recordGift.querySelector('.record-collection');
@@ -887,6 +982,16 @@ let shelfScroll = 0;
 let resumeCoverSong = false;
 
 function makeRecordArt(track) {
+  if (track.language) {
+    const tape = document.querySelector('#cassette-art').content.firstElementChild.cloneNode(true);
+    tape.style.setProperty('--tape-ink', track.label);
+    tape.querySelector('.tape-language').textContent = track.language;
+    const phrase = tape.querySelector('.tape-phrase');
+    phrase.lang = track.lang;
+    phrase.textContent = track.phrase;
+    tape.querySelector('img').src = track.cover;
+    return tape;
+  }
   const art = recordArt.content.firstElementChild.cloneNode(true);
   art.style.setProperty('--record-label', track.label);
   art.querySelector('img').src = track.cover;
@@ -898,7 +1003,7 @@ function fillRecordShelf() {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'record-tile';
-    button.setAttribute('aria-label', 'Abrir ' + track.title + ' de ' + track.artist);
+    button.setAttribute('aria-label', 'Abrir ' + track.title + ' de ' + track.artist + (track.language ? ', en ' + track.language.toLowerCase() : ''));
     const caption = document.createElement('span');
     caption.className = 'record-caption';
     const title = document.createElement('strong');
@@ -936,7 +1041,7 @@ function playRecord(index) {
     if (currentRecord !== index || error.name === 'AbortError') return;
     recordFeedback.textContent = error.name === 'NotAllowedError'
       ? 'Toque reproducir para escucharla, mi amor.'
-      : 'No se pudo reproducir la canción. Vuelva a abrir el disco para intentarlo otra vez.';
+      : 'No se pudo reproducir la canción. Vuelva a abrirla para intentarlo otra vez.';
   });
 }
 
@@ -953,14 +1058,22 @@ function showRecordShelf() {
   recordCollection.hidden = false;
 }
 
-function setRecordGiftOpen(open) {
+function setRecordGiftOpen(open, cassetteMode = false) {
   if (open === !recordGift.hidden) return;
   recordGift.hidden = !open;
   modal.classList.toggle('record-dialog', open);
+  modal.classList.toggle('cassette-dialog', open && cassetteMode);
   if (open) {
+    records = cassetteMode ? december12Tapes : december11Records;
+    recordGift.setAttribute('aria-label', cassetteMode ? 'Casetes para Catalina' : 'Discos para Catalina');
+    recordGift.querySelector('.record-hint').textContent = cassetteMode
+      ? 'Elija un casete, mi amor. En los cuatro le quiero decir lo mismo. ♡'
+      : 'Abra un disco, mi amor. ♡';
+    recordGift.querySelector('.record-back').textContent = cassetteMode ? '‹ Volver a los casetes' : '‹ Volver a los discos';
     resumeCoverSong = !song.paused && !song.ended;
     song.pause();
-    if (!recordShelf.childElementCount) fillRecordShelf();
+    recordShelf.replaceChildren();
+    fillRecordShelf();
   } else {
     showRecordShelf();
     if (resumeCoverSong) playMusic();
@@ -987,7 +1100,7 @@ recordPlayer.addEventListener('ended', () => {
   if (currentRecord >= 0 && currentRecord < records.length - 1) playRecord(currentRecord + 1);
 });
 recordPlayer.addEventListener('error', () => {
-  if (currentRecord >= 0) recordFeedback.textContent = 'No se pudo cargar esta canción. Vuelva a abrir el disco.';
+  if (currentRecord >= 0) recordFeedback.textContent = 'No se pudo cargar esta canción. Vuelva a abrirla.';
 });
 
 let trackIndex = Math.floor(Math.random() * tracks.length);
