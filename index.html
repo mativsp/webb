@@ -526,7 +526,7 @@ dialog.is-ready[open] .dialog-ornament {animation:heart-pop .65s .15s ease both}
 <button type="button" data-day="10" class="gift p1" aria-label="10 de diciembre"><span class="motif" aria-hidden="true">✧</span><span class="seal">10</span><span class="timer">Desde el 10 dic.</span></button>
 <button type="button" data-day="11" class="gift p2 gift-records" aria-label="11 de diciembre"><span class="motif" aria-hidden="true">♫</span><span class="seal">11</span><span class="name">Nuestros discos</span><span class="timer">Desde el 11 dic.</span></button>
 <button type="button" data-day="12" class="gift gift-cassette wide" aria-label="12 de diciembre"><span class="motif" aria-hidden="true">♫</span><span class="seal">12</span><span class="name">La amo en cuatro idiomas</span><span class="timer">Desde el 12 dic.</span></button>
-<button type="button" data-day="13" class="gift gift-cinema p4" aria-label="13 de diciembre"><span class="seal">13</span><span class="name">Un estreno para usted</span><span class="timer">Desde el 13 dic.</span></button>
+<button type="button" data-day="13" class="gift gift-cinema p4" aria-label="13 de diciembre"><span class="seal">13</span><span class="name">Así nos conocimos, mi amor</span><span class="timer">Desde el 13 dic.</span></button>
 <button type="button" data-day="14" class="gift p0" aria-label="14 de diciembre"><span class="motif" aria-hidden="true">♡</span><span class="seal">14</span><span class="timer">Desde el 14 dic.</span></button>
 <button type="button" data-day="15" class="gift p1" aria-label="15 de diciembre"><span class="motif" aria-hidden="true">✧</span><span class="seal">15</span><span class="timer">Desde el 15 dic.</span></button>
 <button type="button" data-day="16" class="gift p2 tall" aria-label="16 de diciembre"><span class="motif" aria-hidden="true">❄</span><span class="seal">16</span><span class="timer">Desde el 16 dic.</span></button>
@@ -549,7 +549,7 @@ dialog.is-ready[open] .dialog-ornament {animation:heart-pop .65s .15s ease both}
 <dialog aria-labelledby="title">
   <span class="dialog-ornament" aria-hidden="true">✧ ♥ ✧</span><h2 id="title"></h2><p id="status"></p>
   <section id="cinema-gift" hidden>
-    <div class="cinema-screen"><span aria-hidden="true">♥</span><p>Función privada para Catalina</p></div>
+    <video id="cinema-video" controls playsinline preload="none" aria-label="Así nos conocimos, mi amor" style="width:100%;max-height:65vh;background:#171018;border-radius:6px" src="fotos/dia-13/asi-nos-conocimos.mp4"></video>
   </section>
   <section id="record-gift" class="record-gift" aria-label="Discos para Catalina" hidden>
     <div class="record-collection">
@@ -890,7 +890,7 @@ function update(){
       showEnvelope ? 'Una cartita para usted' :
       showRecords ? 'Canciones que me recuerdan a usted' :
       showCassettes ? 'La amo en cuatro idiomas' :
-      showCinema ? 'Un estreno para usted' :
+      showCinema ? 'Así nos conocimos, mi amor' :
       selected.day === 23 ? '6 meses juntos' : selected.day + ' de diciembre';
     if (giftTitle.textContent !== title) giftTitle.textContent = title;
     giftStatus.hidden = showLetter || showMemory || showQuiz || showSky || showPuzzle || showTree || showEnvelope || showRecords || showCassettes || showCinema;
@@ -917,6 +917,7 @@ function update(){
 }
 modal.addEventListener('close',()=>{
   selected=null;
+  document.querySelector("#cinema-video").pause();
   setRecordGiftOpen(false);
   modal.querySelector('.envelope-gift')?.remove();
   modal.querySelector('.tree-gift')?.remove();
@@ -1175,7 +1176,18 @@ function removeMusicGestureListeners() {
   document.removeEventListener('click', startMusicOnGesture);
   document.removeEventListener('keydown', startMusicOnGesture);
 }
+const cinemaVideo = document.querySelector('#cinema-video');
+let resumeAfterCinema = false;
+cinemaVideo.addEventListener('play', () => {
+  resumeAfterCinema = !song.paused;
+  song.pause();
+});
+cinemaVideo.addEventListener('pause', () => {
+  if (resumeAfterCinema) playMusic();
+  resumeAfterCinema = false;
+});
 async function playMusic() {
+  if (!cinemaVideo.paused) return;
   if (!recordGift.hidden) return;
   try {
     await song.play();
