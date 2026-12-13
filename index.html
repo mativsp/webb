@@ -458,6 +458,41 @@ dialog.is-ready[open] .dialog-ornament {animation:heart-pop .65s .15s ease both}
 @keyframes tree-glow{from{opacity:.45}to{opacity:1}}
 @keyframes tree-hang{from{opacity:0;transform:translateY(-12px) scale(.9)}to{opacity:1;transform:none}}
 </style>
+<style>
+.gift.gift-cinema {
+  background:repeating-linear-gradient(90deg,#482134 0 9%,#68283c 14%,#341925 21%);
+  border-color:#dfb779;
+}
+.gift-cinema .seal {
+  width:min(74%,98px);height:44px;border-radius:4px;
+  border-block:5px dashed #a77e5a;outline:none;background:#f8e7cc;
+}
+.cinema-dialog {
+  width:min(560px,calc(100% - 24px));max-height:90dvh;overflow:auto;
+  background:#28141f;color:#fff0db;border:1px solid #d3aa77;
+}
+.cinema-dialog .dialog-ornament {color:#e6b877}
+.cinema-dialog form {margin-top:20px}
+.cinema-screen {
+  display:grid;position:relative;place-content:center;gap:6px;overflow:hidden;
+  aspect-ratio:16/9;border:3px solid #c8a17a;border-radius:7px;color:#ffe8bc;
+  background:radial-gradient(ellipse at center,#714052,#281823 70%);
+  box-shadow:inset 0 0 0 5px #1a1018;
+}
+.cinema-screen::before,.cinema-screen::after {
+  content:"";position:absolute;inset:0 auto 0 0;width:11%;
+  background:repeating-linear-gradient(90deg,#4a1628,#792c43 35%,#4a1628 75%);
+}
+.cinema-screen::after {left:auto;right:0}
+.cinema-screen p {margin:0;font:italic clamp(.94rem,4vw,1.55rem) Georgia,serif}
+.cinema-screen span {font-size:clamp(1.55rem,6vw,3rem);text-shadow:0 0 18px #f8bd84}
+@media (prefers-reduced-motion:no-preference) {
+  .cinema-dialog[open] .cinema-screen::before {animation:cinema-curtain-left .8s ease-out both}
+  .cinema-dialog[open] .cinema-screen::after {animation:cinema-curtain-right .8s ease-out both}
+  @keyframes cinema-curtain-left {from {width:50%} to {width:11%}}
+  @keyframes cinema-curtain-right {from {width:50%} to {width:11%}}
+}
+</style>
 <div class="snow" aria-hidden="true"><span style="--x:11%;--size:9px;--time:11s;--delay:-0s">✧</span><span style="--x:54%;--size:10px;--time:12s;--delay:-7s">•</span><span style="--x:97%;--size:11px;--time:13s;--delay:-14s">•</span><span style="--x:40%;--size:12px;--time:14s;--delay:-2s">•</span><span style="--x:83%;--size:13px;--time:15s;--delay:-9s">✧</span><span style="--x:26%;--size:14px;--time:16s;--delay:-16s">•</span><span style="--x:69%;--size:15px;--time:17s;--delay:-4s">•</span><span style="--x:12%;--size:9px;--time:18s;--delay:-11s">•</span><span style="--x:55%;--size:10px;--time:11s;--delay:-18s">✧</span><span style="--x:98%;--size:11px;--time:12s;--delay:-6s">•</span><span style="--x:41%;--size:12px;--time:13s;--delay:-13s">•</span><span style="--x:84%;--size:13px;--time:14s;--delay:-1s">•</span><span style="--x:27%;--size:14px;--time:15s;--delay:-8s">✧</span><span style="--x:70%;--size:15px;--time:16s;--delay:-15s">•</span><span style="--x:13%;--size:9px;--time:17s;--delay:-3s">•</span><span style="--x:56%;--size:10px;--time:18s;--delay:-10s">•</span><span style="--x:99%;--size:11px;--time:11s;--delay:-17s">✧</span></div>
 <main><div class="mast"><span>Calendario de adviento</span><span>Diciembre · 2026</span></div>
 <header class="cover"><div class="cover-note"><span class="spark s1" aria-hidden="true">✧</span><span class="spark s2" aria-hidden="true">✧</span><svg class="bow" viewBox="0 0 100 52" aria-hidden="true"><path d="M46 23C31 7 7 0 8 14c0 15 26 17 38 10M54 23C69 7 93 0 92 14c0 15-26 17-38 10M47 26C40 29 40 40 27 46l8-1 2 4c5-7 10-16 12-22m4-1c7 4 8 16 21 19l-8 1-1 4c-7-6-12-18-14-23"/><ellipse cx="50" cy="24" rx="5" ry="4"/></svg><p class="eyebrow">Un diciembre para</p><h1>Catalina</h1><p class="dedication">Con amor, Matías</p>
@@ -491,7 +526,7 @@ dialog.is-ready[open] .dialog-ornament {animation:heart-pop .65s .15s ease both}
 <button type="button" data-day="10" class="gift p1" aria-label="10 de diciembre"><span class="motif" aria-hidden="true">✧</span><span class="seal">10</span><span class="timer">Desde el 10 dic.</span></button>
 <button type="button" data-day="11" class="gift p2 gift-records" aria-label="11 de diciembre"><span class="motif" aria-hidden="true">♫</span><span class="seal">11</span><span class="name">Nuestros discos</span><span class="timer">Desde el 11 dic.</span></button>
 <button type="button" data-day="12" class="gift gift-cassette wide" aria-label="12 de diciembre"><span class="motif" aria-hidden="true">♫</span><span class="seal">12</span><span class="name">La amo en cuatro idiomas</span><span class="timer">Desde el 12 dic.</span></button>
-<button type="button" data-day="13" class="gift p4" aria-label="13 de diciembre"><span class="motif" aria-hidden="true">✦</span><span class="seal">13</span><span class="timer">Desde el 13 dic.</span></button>
+<button type="button" data-day="13" class="gift gift-cinema p4" aria-label="13 de diciembre"><span class="seal">13</span><span class="name">Un estreno para usted</span><span class="timer">Desde el 13 dic.</span></button>
 <button type="button" data-day="14" class="gift p0" aria-label="14 de diciembre"><span class="motif" aria-hidden="true">♡</span><span class="seal">14</span><span class="timer">Desde el 14 dic.</span></button>
 <button type="button" data-day="15" class="gift p1" aria-label="15 de diciembre"><span class="motif" aria-hidden="true">✧</span><span class="seal">15</span><span class="timer">Desde el 15 dic.</span></button>
 <button type="button" data-day="16" class="gift p2 tall" aria-label="16 de diciembre"><span class="motif" aria-hidden="true">❄</span><span class="seal">16</span><span class="timer">Desde el 16 dic.</span></button>
@@ -513,6 +548,9 @@ dialog.is-ready[open] .dialog-ornament {animation:heart-pop .65s .15s ease both}
 </section><footer><span>Matías <span class="heart">♥</span> Catalina</span><span>Diciembre 2026</span></footer></main>
 <dialog aria-labelledby="title">
   <span class="dialog-ornament" aria-hidden="true">✧ ♥ ✧</span><h2 id="title"></h2><p id="status"></p>
+  <section id="cinema-gift" hidden>
+    <div class="cinema-screen"><span aria-hidden="true">♥</span><p>Función privada para Catalina</p></div>
+  </section>
   <section id="record-gift" class="record-gift" aria-label="Discos para Catalina" hidden>
     <div class="record-collection">
       <p class="record-hint">Abra un disco, mi amor. ♡</p>
@@ -778,7 +816,7 @@ const days=[];
 let selected=null;
 for(const button of grid.querySelectorAll('[data-day]')){
   const day=Number(button.dataset.day);
-  const openingMinute = ({6: 10, 9: 30, 12: 15})[day] ?? 0;
+  const openingMinute = ({6: 10, 9: 30, 12: 15, 13: 45})[day] ?? 0;
   const opens = Date.UTC(2026, 11, day, 3, openingMinute);
   const item={day,opens,button,timer:button.querySelector('.timer')};
   days.push(item);
@@ -815,6 +853,9 @@ function update(){
     const showEnvelope = selected.day === 10 && ready;
     const showRecords = selected.day === 11 && ready;
     const showCassettes = selected.day === 12 && ready;
+    const showCinema = selected.day === 13 && ready;
+    modal.classList.toggle('cinema-dialog', selected.day === 13);
+    modal.querySelector('#cinema-gift').hidden = !showCinema;
     setRecordGiftOpen(showRecords || showCassettes, showCassettes);
     modal.classList.toggle('envelope-dialog', showEnvelope);
     const envelope = modal.querySelector('.envelope-gift');
@@ -849,9 +890,10 @@ function update(){
       showEnvelope ? 'Una cartita para usted' :
       showRecords ? 'Canciones que me recuerdan a usted' :
       showCassettes ? 'La amo en cuatro idiomas' :
+      showCinema ? 'Un estreno para usted' :
       selected.day === 23 ? '6 meses juntos' : selected.day + ' de diciembre';
     if (giftTitle.textContent !== title) giftTitle.textContent = title;
-    giftStatus.hidden = showLetter || showMemory || showQuiz || showSky || showPuzzle || showTree || showEnvelope || showRecords || showCassettes;
+    giftStatus.hidden = showLetter || showMemory || showQuiz || showSky || showPuzzle || showTree || showEnvelope || showRecords || showCassettes || showCinema;
     if (showLetter) {
       if (!letter) giftStatus.after(firstGiftLetter.content.cloneNode(true));
     } else {
