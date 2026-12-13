@@ -955,20 +955,20 @@ const song = document.querySelector('#love-song');
 const musicToggle = document.querySelector('.music-toggle');
 const musicStatus = document.querySelector('#music-status');
 const musicIcon = musicToggle.querySelector('path');
-const tracks = [
+const originalTracks = [
   {title: 'Love.', artist: 'wave to earth', src: 'fotos/wave to earth - love. (Official Lyric Video).mp3', cover: 'fotos/m01.jpg', alt: 'Portada de 0.1 flaws and all.'},
   {title: 'Mi Buen Amor', artist: 'Mon Laferte con Enrique Bunbury', src: 'fotos/mi-buen-amor.mp3', cover: 'fotos/monlaferte.jpg', alt: 'Portada de Mi Buen Amor'}
 ];
 const december11Records = [
   {
-    ...tracks[0], title: 'love.', label: '#588e9c',
+    ...originalTracks[0], title: 'love.', label: '#588e9c',
     note: 'Esta canción jamás se me olvidó que le gustaba desde que me lo dijo, mi amorcito.'
   },
   {
     title: 'San Lucas', artist: 'Kevin Kaarl', src: 'fotos/san-lucas.mp3', cover: 'fotos/san-lucas.webp', label: '#6a875a',
     note: 'Esta fue la primera canción que me hizo recordarla a usted, mi amor. Desde que me la aprendí en la guitarra cuando nos conocimos, siempre que la escucho me recuerda a usted.'
   },
-  { ...tracks[1], label: '#ac7162' },
+  { ...originalTracks[1], label: '#ac7162' },
   {
     title: 'Destello', artist: 'Kidd Voodoo', src: 'fotos/destello.mp3', cover: 'fotos/destello.jpg', label: '#839eaf',
     note: 'Destello dura 4 minutos, pero yo se la dedicaría toda la vida.'
@@ -1146,19 +1146,22 @@ recordPlayer.addEventListener('error', () => {
   if (currentRecord >= 0) recordFeedback.textContent = 'No se pudo cargar esta canción. Vuelva a abrirla.';
 });
 
-let trackIndex = Math.floor(Math.random() * tracks.length);
+const tracks = [...december11Records, ...december12Tapes];
+const musicHistoryKey = 'calendario-catalina-inicio-musical';
+let previousTrack = '';
 try {
-  const previous = localStorage.getItem('calendario-catalina-inicio-musical');
-  trackIndex = previous === tracks[1].title ? 0 : 1;
-  localStorage.setItem('calendario-catalina-inicio-musical', tracks[trackIndex].title);
-} catch {
-  // Sin almacenamiento, la primera canción se elige al azar.
-}
+  previousTrack = (localStorage.getItem(musicHistoryKey) || '').toLowerCase();
+} catch {}
+const choices = tracks.filter(track => track.title.toLowerCase() !== previousTrack);
+let trackIndex = tracks.indexOf(choices[Math.floor(Math.random() * choices.length)]);
+try {
+  localStorage.setItem(musicHistoryKey, tracks[trackIndex].title);
+} catch {}
 function loadTrack() {
   const track = tracks[trackIndex];
   const cover = document.querySelector('.music-cover');
   cover.src = track.cover;
-  cover.alt = track.alt;
+  cover.alt = track.alt || ('Portada de ' + track.title);
   document.querySelector('.music-title').textContent = track.title;
   document.querySelector('.music-artist').textContent = track.artist;
   song.src = track.src;
