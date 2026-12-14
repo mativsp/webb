@@ -527,7 +527,7 @@ dialog.is-ready[open] .dialog-ornament {animation:heart-pop .65s .15s ease both}
 <button type="button" data-day="11" class="gift p2 gift-records" aria-label="11 de diciembre"><span class="motif" aria-hidden="true">♫</span><span class="seal">11</span><span class="name">Nuestros discos</span><span class="timer">Desde el 11 dic.</span></button>
 <button type="button" data-day="12" class="gift gift-cassette wide" aria-label="12 de diciembre"><span class="motif" aria-hidden="true">♫</span><span class="seal">12</span><span class="name">La amo en cuatro idiomas</span><span class="timer">Desde el 12 dic.</span></button>
 <button type="button" data-day="13" class="gift gift-cinema p4" aria-label="13 de diciembre"><span class="seal">13</span><span class="name">Así nos conocimos, mi amor</span><span class="timer">Desde el 13 dic.</span></button>
-<button type="button" data-day="14" class="gift p0" aria-label="14 de diciembre"><span class="motif" aria-hidden="true">♡</span><span class="seal">14</span><span class="timer">Desde el 14 dic.</span></button>
+<button type="button" data-day="14" class="gift p0" aria-label="14 de diciembre"><span class="motif" aria-hidden="true">♡</span><span class="seal">14</span><span class="name">Paseíto por la nieve</span><span class="timer">Desde el 14 dic.</span></button>
 <button type="button" data-day="15" class="gift p1" aria-label="15 de diciembre"><span class="motif" aria-hidden="true">✧</span><span class="seal">15</span><span class="timer">Desde el 15 dic.</span></button>
 <button type="button" data-day="16" class="gift p2 tall" aria-label="16 de diciembre"><span class="motif" aria-hidden="true">❄</span><span class="seal">16</span><span class="timer">Desde el 16 dic.</span></button>
 <button type="button" data-day="17" class="gift p3" aria-label="17 de diciembre"><span class="motif" aria-hidden="true">✿</span><span class="seal">17</span><span class="timer">Desde el 17 dic.</span></button>
@@ -616,7 +616,7 @@ dialog.is-ready[open] .dialog-ornament {animation:heart-pop .65s .15s ease both}
 </template>
 <script src="regalo-06.js"></script>
 <script src="regalo-07.js"></script>
-<script src="regalo-08.js"></script>
+<script src="regalo-14.js"></script><script src="regalo-08.js"></script>
 <style>
 .envelope-dialog{
   width:min(94vw,590px);max-height:91dvh;overflow:auto;
@@ -655,6 +655,13 @@ dialog.is-ready[open] .dialog-ornament {animation:heart-pop .65s .15s ease both}
 }
 .envelope-gift article p{line-height:inherit;margin:0 0 1em}
 .envelope-gift article p:last-child{margin-bottom:0;text-align:right;color:#842e4e;font:italic 1.32rem Georgia,serif}
+.gift[data-day="14"]{background:linear-gradient(145deg,#24476e,#196b71);color:#fff}
+dialog.snow-dialog{width:min(94vw,540px);max-height:94dvh;overflow:auto;text-align:center}
+.snow-dialog .dialog-ornament{display:none}
+.snow-walk{color:#52243a;font:600 16px/1.4 Georgia,serif;padding:6px}
+.snow-walk canvas{width:min(100%,55dvh);display:block;margin:auto;image-rendering:pixelated;border-radius:14px;box-shadow:0 0 0 3px #ceaa69;cursor:pointer;touch-action:manipulation}
+.snow-count{font-size:23px;color:#ad2545;margin:8px auto 2px}
+.snow-walk button{background:#79243e;color:#fff5dc;border:0;border-radius:24px;padding:12px 24px;margin:10px auto;cursor:pointer}
 </style>
 <template id="envelope-gift">
   <details class="envelope-gift">
@@ -853,6 +860,11 @@ function update(){
     const showEnvelope = selected.day === 10 && ready;
     const showRecords = selected.day === 11 && ready;
     const showCassettes = selected.day === 12 && ready;
+    const showSnow = selected.day === 14 && ready;
+    modal.classList.toggle('snow-dialog', showSnow);
+    const walk = modal.querySelector('.snow-walk');
+    if (showSnow && !walk) giftStatus.after(createSnowWalk());
+    if (!showSnow) walk?.remove();
     const showCinema = selected.day === 13 && ready;
     modal.classList.toggle('cinema-dialog', selected.day === 13);
     modal.querySelector('#cinema-gift').hidden = !showCinema;
@@ -890,10 +902,10 @@ function update(){
       showEnvelope ? 'Una cartita para usted' :
       showRecords ? 'Canciones que me recuerdan a usted' :
       showCassettes ? 'La amo en cuatro idiomas' :
-      showCinema ? 'Así nos conocimos, mi amor' :
+      showSnow ? 'Un paseíto por la nieve' : showCinema ? 'Así nos conocimos, mi amor' :
       selected.day === 23 ? '6 meses juntos' : selected.day + ' de diciembre';
     if (giftTitle.textContent !== title) giftTitle.textContent = title;
-    giftStatus.hidden = showLetter || showMemory || showQuiz || showSky || showPuzzle || showTree || showEnvelope || showRecords || showCassettes || showCinema;
+    giftStatus.hidden = showLetter || showMemory || showQuiz || showSky || showPuzzle || showTree || showEnvelope || showRecords || showCassettes || showCinema || showSnow;
     if (showLetter) {
       if (!letter) giftStatus.after(firstGiftLetter.content.cloneNode(true));
     } else {
@@ -917,6 +929,7 @@ function update(){
 }
 modal.addEventListener('close',()=>{
   selected=null;
+  modal.querySelector('.snow-walk')?.remove();
   document.querySelector("#cinema-video").pause();
   setRecordGiftOpen(false);
   modal.querySelector('.envelope-gift')?.remove();
