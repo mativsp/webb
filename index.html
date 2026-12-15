@@ -528,7 +528,7 @@ dialog.is-ready[open] .dialog-ornament {animation:heart-pop .65s .15s ease both}
 <button type="button" data-day="12" class="gift gift-cassette wide" aria-label="12 de diciembre"><span class="motif" aria-hidden="true">♫</span><span class="seal">12</span><span class="name">La amo en cuatro idiomas</span><span class="timer">Desde el 12 dic.</span></button>
 <button type="button" data-day="13" class="gift gift-cinema p4" aria-label="13 de diciembre"><span class="seal">13</span><span class="name">Así nos conocimos, mi amor</span><span class="timer">Desde el 13 dic.</span></button>
 <button type="button" data-day="14" class="gift p0" aria-label="14 de diciembre"><span class="motif" aria-hidden="true">♡</span><span class="seal">14</span><span class="name">Paseíto por la nieve</span><span class="timer">Desde el 14 dic.</span></button>
-<button type="button" data-day="15" class="gift p1" aria-label="15 de diciembre"><span class="motif" aria-hidden="true">✧</span><span class="seal">15</span><span class="timer">Desde el 15 dic.</span></button>
+<button type="button" data-day="15" class="gift p1 gift-call" aria-label="15 de diciembre"><span class="motif" aria-hidden="true">☏</span><span class="seal">15</span><span class="name">Una llamada de buenas noches</span><span class="timer">Desde el 15 dic.</span></button>
 <button type="button" data-day="16" class="gift p2 tall" aria-label="16 de diciembre"><span class="motif" aria-hidden="true">❄</span><span class="seal">16</span><span class="timer">Desde el 16 dic.</span></button>
 <button type="button" data-day="17" class="gift p3" aria-label="17 de diciembre"><span class="motif" aria-hidden="true">✿</span><span class="seal">17</span><span class="timer">Desde el 17 dic.</span></button>
 <button type="button" data-day="18" class="gift p4" aria-label="18 de diciembre"><span class="motif" aria-hidden="true">✦</span><span class="seal">18</span><span class="timer">Desde el 18 dic.</span></button>
@@ -616,7 +616,7 @@ dialog.is-ready[open] .dialog-ornament {animation:heart-pop .65s .15s ease both}
 </template>
 <script src="regalo-06.js"></script>
 <script src="regalo-07.js"></script>
-<script src="regalo-14.js"></script><script src="regalo-08.js"></script>
+<script src="regalo-14.js"></script><script src="regalo-15.js"></script><script src="regalo-08.js"></script>
 <style>
 .envelope-dialog{
   width:min(94vw,590px);max-height:91dvh;overflow:auto;
@@ -662,6 +662,51 @@ dialog.snow-dialog{width:min(94vw,540px);max-height:94dvh;overflow:auto;text-ali
 .snow-walk canvas{width:min(100%,55dvh);display:block;margin:auto;image-rendering:pixelated;border-radius:14px;box-shadow:0 0 0 3px #ceaa69;cursor:pointer;touch-action:manipulation}
 .snow-count{font-size:23px;color:#ad2545;margin:8px auto 2px}
 .snow-walk button{background:#79243e;color:#fff5dc;border:0;border-radius:24px;padding:12px 24px;margin:10px auto;cursor:pointer}
+
+.gift-call{background:linear-gradient(145deg,#342c54,#835269);color:#e9b87b}
+.gift-call .seal,.gift-call .name,.gift-call .timer{color:#592d45}
+.gift-call.ready .timer{color:#f1c987}
+.call-dialog>button{color:#f1c987}
+dialog.call-dialog{width:min(94vw,460px);max-height:94dvh;overflow:auto;padding:14px;border:1px solid #c7a17b88;border-radius:28px;background:#171b30;color:#fff3e4;box-shadow:0 28px 90px #0c1025c9}
+.call-dialog .dialog-ornament{display:none}
+.call-dialog h2{color:#e5c7ab;font-size:17px;letter-spacing:.02em;margin:8px 0 15px}
+.goodnight-call{position:relative;isolation:isolate;min-height:490px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;overflow:hidden;border:1px solid #ffffff15;border-radius:20px;background:radial-gradient(ellipse at 10% 90%,#75405c88,transparent 65%),radial-gradient(ellipse at 85% 15%,#49517a,transparent 65%),#20243f;padding:42px 24px 30px}
+.goodnight-call::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle,#fff5dc 1px,transparent 1.5px) 11px 17px/71px 93px,radial-gradient(circle,#ffeab288 .8px,transparent 1.5px) 25px 36px/103px 67px;animation:call-twinkle 4s ease-in-out infinite alternate}
+.goodnight-call::after{content:"";position:absolute;z-index:-1;width:410px;height:240px;border:1px solid #e8be9740;border-radius:50%;transform:rotate(-20deg);bottom:-180px;left:-65px;box-shadow:0 -18px 0 -17px #e8be9730,0 -38px 0 -37px #e8be9720}
+@keyframes call-twinkle{to{opacity:.35}}
+.call-moon{position:absolute;right:27px;top:26px;width:22px;height:22px;border-radius:50%;box-shadow:-6px 3px 0 1px #ffdc9b;transform:rotate(-20deg)}
+.call-avatar{position:relative;width:112px;height:112px;margin:7px 0 10px;border-radius:50%;border:2px solid #f8d3ac;box-shadow:0 0 0 7px #fff1d30c,0 0 0 16px #fff1d308}
+.call-avatar::before{content:"";position:absolute;inset:-15px;border:1px solid #f4cea378;border-radius:50%;animation:call-ring 2.5s ease-out infinite}
+@keyframes call-ring{to{transform:scale(1.3);opacity:0}}
+.call-avatar img{width:100%;height:100%;object-fit:cover;object-position:center 30%;border-radius:50%}
+.call-avatar span{position:absolute;bottom:-4px;right:-4px;background:#d69eac;border:3px solid #26263f;border-radius:50%;width:29px;height:29px;display:grid;place-items:center;font-size:23px;color:#41243e}
+.call-label,.goodnight-call h3,.call-subtitle,.call-controls{margin:0}
+.call-label{font:11px/1.4 sans-serif;letter-spacing:.19em;text-transform:uppercase;color:#e0b9a0}
+.goodnight-call h3{font:clamp(28px,7vw,35px)/1.15 Georgia,serif;color:#efc386;max-width:300px;text-wrap:balance}
+.call-subtitle{max-width:280px;min-height:44px;font:15px/1.55 Georgia,serif;color:#e6b5c4;text-wrap:balance}
+.call-wave{display:flex;align-items:center;gap:5px;height:30px;opacity:.35;margin-top:5px}
+.call-wave i{display:block;width:3px;height:5px;border-radius:8px;background:#eab6c0}
+.call-wave i:nth-child(2n){height:12px;animation-delay:-.3s}
+.call-wave i:nth-child(3n){height:20px;animation-delay:-.6s}
+.speaking .call-wave{opacity:1}
+.speaking .call-wave i{animation:call-voice .8s ease-in-out infinite alternate}
+.speaking .call-wave i:nth-child(2n){animation-delay:-.3s}
+.speaking .call-wave i:nth-child(3n){animation-delay:-.6s}
+@keyframes call-voice{to{height:28px}}
+.answered .call-avatar::before{animation:none;opacity:0}
+.call-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin-top:10px;width:100%}
+.call-controls button{min-height:48px;border:1px solid #fff3e52b;border-radius:30px;padding:13px 22px;color:#efc386;background:#ffffff0d;font:500 14px/1.3 sans-serif;cursor:pointer;transition:background .2s,transform .2s}
+.call-controls .call-answer{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:240px;background:#a9ccb2;color:#1b3e36;border-color:#d5e8cf;box-shadow:0 8px 25px #0003;font-size:18px}
+.call-controls .call-answer span{font-size:15px}
+.call-controls button:hover{background:#ffffff20;transform:translateY(-2px)}
+.call-controls .call-answer:hover{background:#c2ddc9}
+.call-controls button:focus-visible{outline:3px solid #ffe6ac;outline-offset:4px}
+
+.call-controls .call-hangup{display:grid;place-items:center;width:66px;height:66px;padding:0;border-radius:50%;background:#c43c53;color:#fff0df;border:1px solid #ef8490;box-shadow:0 6px 20px #be294644}
+.call-controls .call-hangup:hover{background:#df4860}
+.call-controls button[hidden]{display:none}
+@media(max-height:690px){.goodnight-call{min-height:0;padding:27px 18px 22px;gap:10px}.call-avatar{width:85px;height:85px}.call-wave{height:22px}}
+@media(prefers-reduced-motion:reduce){.goodnight-call::before,.call-avatar::before,.speaking .call-wave i{animation:none}.call-controls button{transition:none}}
 </style>
 <template id="envelope-gift">
   <details class="envelope-gift">
@@ -861,6 +906,14 @@ function update(){
     const showRecords = selected.day === 11 && ready;
     const showCassettes = selected.day === 12 && ready;
     const showSnow = selected.day === 14 && ready;
+    const showCall = selected.day === 15 && ready;
+    modal.classList.toggle('call-dialog', showCall);
+    const goodnightCall = modal.querySelector('.goodnight-call');
+    if (showCall && !goodnightCall) giftStatus.after(createGoodnightCall());
+    if (!showCall && goodnightCall) {
+      goodnightCall.remove();
+      goodnightCall.stopCall();
+    }
     modal.classList.toggle('snow-dialog', showSnow);
     const walk = modal.querySelector('.snow-walk');
     if (showSnow && !walk) giftStatus.after(createSnowWalk());
@@ -902,10 +955,11 @@ function update(){
       showEnvelope ? 'Una cartita para usted' :
       showRecords ? 'Canciones que me recuerdan a usted' :
       showCassettes ? 'La amo en cuatro idiomas' :
+      showCall ? 'Una llamada de buenas noches' :
       showSnow ? 'Un paseíto por la nieve' : showCinema ? 'Así nos conocimos, mi amor' :
       selected.day === 23 ? '6 meses juntos' : selected.day + ' de diciembre';
     if (giftTitle.textContent !== title) giftTitle.textContent = title;
-    giftStatus.hidden = showLetter || showMemory || showQuiz || showSky || showPuzzle || showTree || showEnvelope || showRecords || showCassettes || showCinema || showSnow;
+    giftStatus.hidden = showLetter || showMemory || showQuiz || showSky || showPuzzle || showTree || showEnvelope || showRecords || showCassettes || showCinema || showSnow || showCall;
     if (showLetter) {
       if (!letter) giftStatus.after(firstGiftLetter.content.cloneNode(true));
     } else {
@@ -929,6 +983,9 @@ function update(){
 }
 modal.addEventListener('close',()=>{
   selected=null;
+  const goodnightCall = modal.querySelector('.goodnight-call');
+  goodnightCall?.remove();
+  goodnightCall?.stopCall();
   modal.querySelector('.snow-walk')?.remove();
   document.querySelector("#cinema-video").pause();
   setRecordGiftOpen(false);
@@ -1203,6 +1260,7 @@ cinemaVideo.addEventListener('pause', () => {
   resumeAfterCinema = false;
 });
 async function playMusic() {
+  if (modal.querySelector('.goodnight-call')) return;
   if (!cinemaVideo.paused) return;
   if (!recordGift.hidden) return;
   try {
@@ -1222,6 +1280,10 @@ function startMusicOnGesture(event) {
   playMusic();
 }
 song.addEventListener('playing', () => {
+  if (modal.querySelector('.goodnight-call')) {
+    song.pause();
+    return;
+  }
   updateMusicControl(true);
   musicStatus.textContent = 'Sonando para ti ♡';
   removeMusicGestureListeners();
