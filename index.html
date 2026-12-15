@@ -529,7 +529,7 @@ dialog.is-ready[open] .dialog-ornament {animation:heart-pop .65s .15s ease both}
 <button type="button" data-day="13" class="gift gift-cinema p4" aria-label="13 de diciembre"><span class="seal">13</span><span class="name">Así nos conocimos, mi amor</span><span class="timer">Desde el 13 dic.</span></button>
 <button type="button" data-day="14" class="gift p0" aria-label="14 de diciembre"><span class="motif" aria-hidden="true">♡</span><span class="seal">14</span><span class="name">Paseíto por la nieve</span><span class="timer">Desde el 14 dic.</span></button>
 <button type="button" data-day="15" class="gift p1 gift-call" aria-label="15 de diciembre"><span class="motif" aria-hidden="true">☏</span><span class="seal">15</span><span class="name">Una llamada de buenas noches</span><span class="timer">Desde el 15 dic.</span></button>
-<button type="button" data-day="16" class="gift p2 tall" aria-label="16 de diciembre"><span class="motif" aria-hidden="true">❄</span><span class="seal">16</span><span class="timer">Desde el 16 dic.</span></button>
+<button type="button" data-day="16" class="gift gift-flower tall" aria-label="16 de diciembre"><span class="flower-decoration" aria-hidden="true"><i class="flower-stem"></i><i class="flower-leaf flower-leaf-left"></i><i class="flower-leaf flower-leaf-right"></i><i class="flower-bloom"></i></span><span class="seal">16</span><span class="name">Una flor que crece con cariño</span><span class="timer">Desde el 16 dic.</span></button>
 <button type="button" data-day="17" class="gift p3" aria-label="17 de diciembre"><span class="motif" aria-hidden="true">✿</span><span class="seal">17</span><span class="timer">Desde el 17 dic.</span></button>
 <button type="button" data-day="18" class="gift p4" aria-label="18 de diciembre"><span class="motif" aria-hidden="true">✦</span><span class="seal">18</span><span class="timer">Desde el 18 dic.</span></button>
 <button type="button" data-day="19" class="gift p0 wide" aria-label="19 de diciembre"><span class="motif" aria-hidden="true">♡</span><span class="seal">19</span><span class="timer">Desde el 19 dic.</span></button>
@@ -662,6 +662,21 @@ dialog.snow-dialog{width:min(94vw,540px);max-height:94dvh;overflow:auto;text-ali
 .snow-walk canvas{width:min(100%,55dvh);display:block;margin:auto;image-rendering:pixelated;border-radius:14px;box-shadow:0 0 0 3px #ceaa69;cursor:pointer;touch-action:manipulation}
 .snow-count{font-size:23px;color:#ad2545;margin:8px auto 2px}
 .snow-walk button{background:#79243e;color:#fff5dc;border:0;border-radius:24px;padding:12px 24px;margin:10px auto;cursor:pointer}
+
+
+.gift-flower{background:radial-gradient(ellipse at 50% 20%,#fff5dc,transparent 70%),linear-gradient(160deg,#f0dedb,#e3b8c8);--ink:#68354c;min-height:255px;padding-top:108px}
+.gift-flower:before{border-color:#a66d82}
+.gift-flower .name{max-width:90%;text-align:center;background:#fff3e0;color:#68354c}
+.flower-decoration{position:absolute;top:16px;left:50%;width:72px;height:92px;transform:translateX(-50%);pointer-events:none}
+.flower-stem{position:absolute;left:35px;top:30px;width:4px;height:60px;border-radius:5px;background:#54745b}
+.flower-leaf{position:absolute;top:58px;width:26px;height:14px;background:linear-gradient(145deg,#8da77c,#54745b)}
+.flower-leaf-left{left:11px;border-radius:0 100% 0 100%;transform:rotate(20deg)}
+.flower-leaf-right{left:38px;top:67px;border-radius:100% 0 100% 0;transform:rotate(-20deg)}
+.flower-bloom{position:absolute;left:16px;top:9px;width:42px;height:40px;border-radius:4px 4px 50% 50%;background:linear-gradient(110deg,#e79aaf,#bb506e);box-shadow:inset 9px 0 0 #efb3bd88,inset -9px 0 0 #ad426644;clip-path:polygon(0 0,27% 23%,50% 0,73% 23%,100% 0,100% 100%,0 100%)}
+.gift-flower:hover .flower-decoration{transform:translateX(-50%) rotate(-5deg)}
+.flower-decoration{transition:transform .3s ease;transform-origin:50% 100%}
+@media(max-width:550px){.gift-flower{min-height:230px;padding-top:101px}.gift-flower .name{font-size:.68rem}.flower-decoration{top:12px}}
+@media(prefers-reduced-motion:reduce){.flower-decoration{transition:none}}
 
 .gift-call{background:linear-gradient(145deg,#342c54,#835269);color:#e9b87b}
 .gift-call .seal,.gift-call .name,.gift-call .timer{color:#592d45}
