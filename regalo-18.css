@@ -1,0 +1,97 @@
+/* Regalo 18: una cocina de invierno, pensada también para pantallas pequeñas. */
+.gift.gift-kitchen{
+  --ink:#68394a;min-height:0;padding:6px 4px;gap:4px;
+  background:radial-gradient(ellipse at 50% 22%,#fff8df,transparent 68%),linear-gradient(145deg,#f7d1bb,#e0adb7)
+}
+.gift-kitchen:before{border-color:#ae7184}
+.gift-kitchen .name{background:#fff5df;color:#773c4e;text-align:center}
+.gift-kitchen .kitchen-icon{position:absolute;top:6px;right:6px;width:34px;height:29px;pointer-events:none;transition:transform .3s}
+.gift-kitchen:hover .kitchen-icon{transform:rotate(-8deg)}
+.kitchen-icon:before{content:"";position:absolute;left:1px;right:1px;top:11px;height:15px;border-radius:3px 3px 7px 7px;background:linear-gradient(#f5a1b7 0 35%,#e5b384 36% 56%,#fce2ba 57% 74%,#d59c6d 75%);box-shadow:0 2px 0 #c5947e}
+.kitchen-icon:after{content:"♥";position:absolute;top:0;left:0;right:0;text-align:center;font-size:14px;color:#b34b70;text-shadow:0 1px #f8d4d3}
+.kitchen-icon i{position:absolute;width:100%;height:4px;left:0;bottom:0;border-radius:50%;background:#fcf3db;box-shadow:0 2px 3px #7446533b}
+dialog.kitchen-dialog{
+  width:min(780px,96vw);max-height:94dvh;box-sizing:border-box;overflow:auto;padding:clamp(12px,3vw,24px);
+  color:#663b42;background:linear-gradient(145deg,#fff8e8,#fff0e3);border:3px solid #c08e7a;border-radius:26px;
+  box-shadow:0 18px 80px #35162094;text-align:center
+}
+.kitchen-dialog .dialog-ornament{display:none}
+.kitchen-dialog h2{font:italic clamp(23px,4.5vw,36px) Georgia,serif;margin:0 0 14px;color:#873b54;line-height:1.2}
+.kitchen-game{max-width:720px;margin-inline:auto}
+.kitchen-steps{display:flex;list-style:none;justify-content:center;gap:4px;align-items:center;padding:0;margin:0 0 13px;color:#9c736b;font:600 clamp(9px,2vw,12px)/1.25 Arial,sans-serif}
+.kitchen-steps li{display:flex;align-items:center;justify-content:center;flex:1;min-height:32px;padding:5px 3px;border:1px solid #dec3b3;border-radius:8px;background:#f7e7db}
+.kitchen-steps li.current{background:#a15b70;color:#fff8e7;border-color:#a15b70}
+.kitchen-steps li.complete{background:#cee0c9;color:#3f5f50;border-color:#a7c3b0}
+.kitchen-steps li.complete::before{content:"✓";margin-right:3px}
+.kitchen-stage{position:relative;isolation:isolate;overflow:hidden;border-radius:13px;border:1px solid #b98e78;background:#e9c7b4;box-shadow:0 6px 16px #88543d26}
+.kitchen-stage canvas{display:block;width:100%;height:auto;aspect-ratio:720 / 430;touch-action:none;user-select:none;cursor:pointer}
+.kitchen-stage .kitchen-label{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);max-width:95%;width:max-content;padding:5px 12px;font:italic clamp(10px,2vw,15px) Georgia,serif;background:#fff6e7ed;border:1px solid #c49c83;color:#7c514f;border-radius:20px;pointer-events:none}
+.kitchen-game[data-stage="1"] canvas{cursor:grab}
+.kitchen-game[data-stage="1"] canvas:active{cursor:grabbing}
+.kitchen-game[data-stage="3"] canvas{cursor:crosshair}
+.kitchen-game[data-stage="4"] canvas{cursor:default}
+.kitchen-instruction{color:#744d4b;font:500 clamp(13px,2.6vw,16px)/1.45 Arial,sans-serif;min-height:1.45em;margin:15px 0 11px}
+.kitchen-progress{width:min(100%,490px);height:12px;border-radius:8px;background:#ead5c5;overflow:hidden;margin:0 auto 13px;box-shadow:inset 0 1px 3px #a6786240}
+.kitchen-progress>div{height:100%;border-radius:8px;background:linear-gradient(90deg,#d68fa3,#a65c73);width:0;transition:width .15s linear}
+.kitchen-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center;justify-content:center}
+.kitchen-actions button{min-height:42px;display:inline-flex;justify-content:center;align-items:center;gap:7px;font:600 13px/1.2 Arial,sans-serif;padding:10px 14px;border:1px solid #d5b6a4;border-radius:10px;background:#fff9ef;color:#754b51;box-shadow:0 2px 0 #bc93834d;cursor:pointer;transition:background .15s,transform .15s}
+.kitchen-actions button:active:not(:disabled){transform:translateY(2px);box-shadow:none}
+.kitchen-actions button:focus-visible{outline:3px solid #b0748c;outline-offset:2px}
+.kitchen-actions button i{display:inline-block;width:15px;height:15px;flex:0 0 15px;border:1px solid #85625755;border-radius:50%;box-shadow:inset 0 2px 2px #ffffff9c}
+.kitchen-actions button[aria-pressed="true"]{color:#934961;background:#fbe0e2;border-color:#ba718a;box-shadow:0 0 0 1px #ba718a}
+.kitchen-actions button:disabled{opacity:.54;cursor:default}
+.kitchen-actions .kitchen-primary{color:#fff6e5;background:#934c62;border:1px solid #934c62;min-width:155px;border-radius:24px;padding-inline:20px;box-shadow:0 3px 0 #64344855}
+.kitchen-action-divider{flex-basis:100%;height:0}
+.kitchen-dedication{font:italic clamp(22px,4.5vw,29px)/1.35 Georgia,serif;color:#923b5a;margin:19px auto 6px;max-width:27ch;animation:kitchen-message-in .9s both}
+.kitchen-dialog>form{margin:14px 0 0}
+.kitchen-dialog>form button{background:none;color:#956b6b;border:0;padding:8px 18px;text-decoration:underline;box-shadow:none}
+@keyframes kitchen-message-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:520px){
+  .gift-kitchen .kitchen-icon{width:26px;right:3px;top:3px;scale:.85}
+  .gift-kitchen .name{font-size:.68rem;padding:3px 5px}
+  dialog.kitchen-dialog{border-radius:18px;padding:12px 9px}
+  .kitchen-dialog h2{margin-bottom:11px}
+  .kitchen-steps{gap:3px;margin-bottom:8px}
+  .kitchen-steps li{min-height:28px;padding-inline:1px}
+  .kitchen-actions{gap:5px}
+  .kitchen-actions button{padding:9px 10px;min-height:42px;font-size:12px}
+  .kitchen-actions button i{width:12px;height:12px;flex-basis:12px}
+  .kitchen-instruction{margin:11px 3px 9px}
+  .kitchen-stage .kitchen-label{bottom:5px;padding:3px 8px}
+  .kitchen-dialog>form{margin-top:8px}
+}
+@media(prefers-reduced-motion:reduce){.kitchen-game *,.gift-kitchen .kitchen-icon{animation:none!important;transition:none!important}}
+
+/* Pastelería de Navidad */
+dialog.kitchen-dialog{padding:clamp(12px,2vw,20px);border:1px solid #dfb39b;background:linear-gradient(90deg,#ad405710 50%,transparent 50%) 0 0/22px 22px,linear-gradient(#ad405710 50%,transparent 50%) 0 0/22px 22px,#fff6e7;box-shadow:inset 0 0 0 5px #fff8ec,0 24px 80px #260c1ca6}
+.kitchen-dialog h2{font-weight:600;letter-spacing:-.035em;color:#802945;text-shadow:0 2px #fff;margin:3px 0 12px}
+.kitchen-game{background:#fffaf1;border-radius:18px;padding:10px;box-shadow:0 3px 12px #95512826;border:1px solid #efd8c6}
+.kitchen-steps{gap:0;margin:0 0 10px;background:#f5e9da;border-radius:12px;overflow:hidden}
+.kitchen-steps li{background:transparent;border:0;border-radius:0;color:#79564e}
+.kitchen-steps li.current{background:#963857;color:white;border-radius:10px;box-shadow:0 2px 6px #7d1c3726}
+.kitchen-steps li.complete{background:#d0e4d8;color:#255744}
+.kitchen-stage{border:2px solid #ead0b9;box-shadow:0 3px 6px #8b482324}
+.kitchen-stage .kitchen-label{background:#386356;color:#fff5de;border:1px solid #f8e3ae;box-shadow:0 2px 6px #38281844}
+.kitchen-instruction{color:#643f39;font-weight:600}
+.kitchen-instruction.oops{color:#a32d43}
+.recipe18{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;width:100%;font:italic 16px Georgia;color:#775650;margin-bottom:5px}
+.recipe18 span{padding:5px 6px}
+.recipe18 .done{color:#28604b;text-decoration:line-through}
+.recipe18 .next{background:#f9e1b3;color:#653819;border-radius:7px}
+.kitchen-actions button{border-radius:16px;background:#ffefd9;border-color:#e4c4ab;box-shadow:0 3px #e9cbb8}
+.kitchen-actions button:hover:not(:disabled){filter:brightness(.96);transform:translateY(-1px)}
+.kitchen-actions .kitchen-primary{background:linear-gradient(#ad4464,#89334f);border-color:#812945}
+.kitchen-progress.bake-meter{height:18px;overflow:visible;position:relative;background:linear-gradient(to right,#e6bd76 0 var(--start),#40916c var(--start) 85%,#c45356 85%);margin:18px auto;width:91%;max-width:485px}
+.bake-meter>div{position:relative;background:none;transition:none}
+.bake-meter>div:after{content:'';position:absolute;right:-4px;top:-5px;width:6px;height:24px;background:#4a2731;box-shadow:0 2px 5px #23152266;border-radius:5px;border:2px solid white}
+.kitchen-dedication{margin:13px auto}
+.kitchen-dialog>form{margin:4px 0 0}
+.kitchen-dialog>form button{color:#763c45}
+@media(max-width:540px){
+.kitchen-game{padding:5px 4px 10px}
+.recipe18{font-size:13px;gap:2px}
+.recipe18 span{padding:4px 2px}
+.kitchen-steps li{font-size:clamp(8px,2.35vw,11px);min-width:0}
+.kitchen-steps li.complete:before{display:none}
+.kitchen-actions button{padding-inline:8px}
+}
