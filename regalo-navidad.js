@@ -36,7 +36,7 @@ function createChristmasCabin() {
   viewer.setAttribute('aria-label','Cerrar fotografía');
   cabin.append(viewer);
   let origin;
-  viewer.onclick=()=>{viewer.hidden=true;origin.focus()};
+  viewer.onclick=()=>{viewer.hidden=true;origin?.focus()};
   viewer.onkeydown=e=>{
     if(e.key==='Escape'){e.preventDefault();viewer.click()}
   };
@@ -50,11 +50,32 @@ function createChristmasCabin() {
     zoom.onclick=()=>{
       hideNote();
       origin=zoom;
+      viewer.classList.remove('cabin-art-viewer19');
       viewer.replaceChildren(photo.cloneNode());
       viewer.hidden=false;
       viewer.focus();
     };
   });
+  const painting19 = typeof getCabinPainting19 === 'function' ? getCabinPainting19() : null;
+  if (painting19) {
+    const painting = document.createElement('button');
+    painting.type='button';painting.className='cabin-art19';
+    painting.setAttribute('aria-label','Ampliar cuadro: '+painting19.title);
+    const image=document.createElement('img');
+    image.src=painting19.image;image.alt=painting19.title||'Cuadro pintado por Catalina';
+    const caption=document.createElement('small');caption.textContent=painting19.title||'Mi cuadrito';
+    painting.append(image,caption);
+    room.querySelector('.cabin-gallery').prepend(painting);
+    painting.onclick=()=>{
+      hideNote();origin=painting;
+      const figure=document.createElement('figure'), label=document.createElement('figcaption');
+      label.textContent=painting19.title||'Mi cuadrito';
+      if(painting19.signature){const author=document.createElement('small');author.textContent=painting19.signature;label.append(author)}
+      figure.append(image.cloneNode(),label);
+      viewer.classList.add('cabin-art-viewer19');viewer.replaceChildren(figure);
+      viewer.hidden=false;viewer.focus();
+    };
+  }
   const note = cabin.querySelector('.cabin-note');
   let selectedGift = null;
   let lastButton;
