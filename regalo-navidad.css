@@ -152,3 +152,55 @@ dialog.cabin-dialog{position:fixed;inset:0;margin:0;padding:0;width:100vw;height
 .cabin-packages .wrapped em{font-size:clamp(9px,2.7vw,13px);overflow-wrap:anywhere}
 }
 @media(prefers-reduced-motion:reduce){.cabin-room *,.cabin-viewer img{animation:none!important}}
+
+/* Un espacio propio en la pared para el cuadro del día 19.
+   Se mantiene separado de las fotos y por encima de los elementos interactivos. */
+.cabin-room .cabin-art19{
+  position:absolute;top:12%;left:46%;transform:translateX(-50%) rotate(-1deg);width:min(24vw,29vh,275px);
+  display:flex;flex-direction:column;align-items:center;gap:4px;z-index:10;min-width:0;
+  background:transparent;border:0;border-radius:0;padding:0;color:#fff4d8;box-shadow:none;cursor:pointer;
+}
+.cabin-room .cabin-art19 img{
+  position:static;inset:auto;display:block;width:100%;height:auto;max-height:19vh;max-height:19dvh;
+  object-fit:contain;object-position:center;filter:drop-shadow(3px 5px 5px #180b0bbb);
+}
+.cabin-room .cabin-art19 .cabin-art-caption19{
+  display:block;max-width:100%;margin:0;border:1px solid #a78155;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:3px 7px;
+  font:italic clamp(11px,1.6vw,16px)/1.2 Georgia,serif;background:#39251de8;color:#ffebc7;border-radius:3px;
+}
+.cabin-room .cabin-art19:focus-visible{outline:3px solid #ffe6a4;outline-offset:5px}
+.cabin-art-placeholder19{
+  display:grid;align-content:center;justify-items:center;gap:6px;
+  width:100%;aspect-ratio:3/2;padding:9px 5px;background:#f3e2bd;
+  border:clamp(4px,.65vw,10px) ridge #c89b5f;box-shadow:2px 5px 8px #1c1014aa;
+  color:#735039;text-align:center;
+}
+.cabin-art-placeholder19 strong{font:italic 600 clamp(12px,1.6vw,19px)/1.1 Georgia,serif}
+.cabin-room .cabin-art-placeholder19 small{
+  display:block;white-space:normal;overflow:visible;text-overflow:clip;margin:0;padding:0;
+  font:clamp(9px,1.1vw,13px)/1.25 Arial,sans-serif;color:#785846;background:none;
+}
+.has-cabin-art19 .cabin-gallery{top:38%;width:min(18vw,22vh,220px)}
+.cabin-viewer.cabin-art-viewer19 figure{margin:0;max-width:88vw;color:#fff0d0}
+.cabin-viewer.cabin-art-viewer19 img{display:block;max-width:86vw;max-height:73vh;max-height:73dvh;border:0;transform:none;object-fit:contain;margin:0 auto}
+.cabin-viewer.cabin-art-viewer19 figcaption{font:italic clamp(18px,4vw,30px)/1.2 Georgia,serif;padding-top:11px;overflow-wrap:anywhere}
+.cabin-viewer.cabin-art-viewer19 figcaption small{display:block;font:italic 14px Georgia,serif;margin-top:5px;color:#d4bd9b}
+@media(max-width:760px) and (orientation:portrait){
+  .cabin-room .cabin-art19{
+    top:max(62px,12%);left:auto;right:4%;width:51%;transform:rotate(-1deg);gap:3px;
+  }
+  .cabin-room .cabin-art19 img{max-height:min(18vh,32vw);max-height:min(18dvh,32vw)}
+  .cabin-art-placeholder19{max-height:min(18vh,32vw);max-height:min(18dvh,32vw);min-height:82px}
+  .has-cabin-art19 .cabin-gallery{
+    top:34%;left:auto;right:4%;width:51%;transform:none;
+    grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;
+  }
+  .has-cabin-art19 .cabin-gallery .cabin-picture{border-width:2px;aspect-ratio:4/5;transform:none}
+  .has-cabin-art19 .cabin-tree{height:42%;width:58%;right:1%;bottom:15%;transform:none}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .cabin-room .cabin-art19{top:15%;width:min(24vw,30vh)}
+  .cabin-room .cabin-art19 img{max-height:17vh}
+  .has-cabin-art19 .cabin-gallery{top:44%;width:min(22vw,42vh);grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+}
