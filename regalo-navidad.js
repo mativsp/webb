@@ -51,30 +51,65 @@ function createChristmasCabin() {
       hideNote();
       origin=zoom;
       viewer.classList.remove('cabin-art-viewer19');
+      viewer.setAttribute('aria-label','Cerrar fotografía');
       viewer.replaceChildren(photo.cloneNode());
       viewer.hidden=false;
       viewer.focus();
     };
   });
-  const painting19 = typeof getCabinPainting19 === 'function' ? getCabinPainting19() : null;
-  if (painting19) {
+  // El cuadro se lee directamente del mismo almacenamiento del taller.
+  // Así la cabaña también funciona si el navegador conserva una versión antigua del JS del 19.
+  function readCabinArt19() {
+    const valid = art => art && /^data:image\/(?:png|webp|jpe?g);base64,/i.test(art.image || '');
+    try {
+      const saved = JSON.parse(localStorage.getItem('catalina-calendario-2026-pintura19-cuadro-v1') || 'null');
+      if(valid(saved)) return saved;
+    } catch {}
+    try {
+      if(typeof getCabinPainting19 === 'function') {
+        const saved = getCabinPainting19();
+        if(valid(saved)) return saved;
+      }
+    } catch {}
+    return null;
+  }
+  const painting19 = readCabinArt19();
+  if (painting19 || Date.now() >= Date.UTC(2026, 11, 19, 3)) {
+    room.classList.add('has-cabin-art19');
     const painting = document.createElement('button');
     painting.type='button';painting.className='cabin-art19';
-    painting.setAttribute('aria-label','Ampliar cuadro: '+painting19.title);
-    const image=document.createElement('img');
-    image.src=painting19.image;image.alt=painting19.title||'Cuadro pintado por Catalina';
-    const caption=document.createElement('small');caption.textContent=painting19.title||'Mi cuadrito';
-    painting.append(image,caption);
-    room.querySelector('.cabin-gallery').prepend(painting);
-    painting.onclick=()=>{
-      hideNote();origin=painting;
-      const figure=document.createElement('figure'), label=document.createElement('figcaption');
-      label.textContent=painting19.title||'Mi cuadrito';
-      if(painting19.signature){const author=document.createElement('small');author.textContent=painting19.signature;label.append(author)}
-      figure.append(image.cloneNode(),label);
-      viewer.classList.add('cabin-art-viewer19');viewer.replaceChildren(figure);
-      viewer.hidden=false;viewer.focus();
-    };
+    room.append(painting);
+    function showEmptyFrame(message) {
+      painting.classList.add('cabin-art-empty19');
+      painting.setAttribute('aria-label',message + '. Abrir el taller del día 19');
+      const card=document.createElement('span'), title=document.createElement('strong'), hint=document.createElement('small');
+      card.className='cabin-art-placeholder19';
+      title.textContent='Nuestro cuadrito ♡';hint.textContent=message;
+      card.append(title,hint);painting.replaceChildren(card);
+      painting.onclick=()=>document.querySelector('[data-day="19"]')?.click();
+    }
+    if (!painting19) {
+      showEmptyFrame('Toque para pintar o colgar su cuadro');
+    } else {
+      const title=String(painting19.title||'Mi cuadrito');
+      painting.setAttribute('aria-label','Ampliar cuadro: '+title);
+      const image=document.createElement('img');
+      image.alt=title;image.loading='eager';
+      image.addEventListener('error',()=>showEmptyFrame('No se pudo abrir. Vuelva a colgarlo desde el taller.'),{once:true});
+      const caption=document.createElement('small');caption.className='cabin-art-caption19';caption.textContent=title;
+      painting.append(image,caption);
+      painting.onclick=()=>{
+        hideNote();origin=painting;
+        const figure=document.createElement('figure'), label=document.createElement('figcaption');
+        label.textContent=title;
+        if(painting19.signature){const author=document.createElement('small');author.textContent=painting19.signature;label.append(author)}
+        figure.append(image.cloneNode(),label);
+        viewer.setAttribute('aria-label','Cerrar cuadro');
+        viewer.classList.add('cabin-art-viewer19');viewer.replaceChildren(figure);
+        viewer.hidden=false;viewer.focus();
+      };
+      image.src=painting19.image;
+    }
   }
   const note = cabin.querySelector('.cabin-note');
   let selectedGift = null;
