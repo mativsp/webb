@@ -615,7 +615,7 @@ dialog.is-ready[open] .dialog-ornament {animation:heart-pop .65s .15s ease both}
 </template>
 <script src="regalo-06.js"></script>
 <script src="regalo-07.js"></script>
-<link rel="stylesheet" href="regalo-navidad.css"><script src="regalo-navidad.js"></script><script src="regalo-14.js"></script><script src="regalo-16.js"></script><script src="regalo-17.js"></script><link rel="stylesheet" href="regalo-18.css"><script src="regalo-18.js"></script><link rel="stylesheet" href="regalo-19.css"><script src="regalo-19.js"></script><script src="regalo-15.js"></script><script src="regalo-08.js"></script>
+<link rel="stylesheet" href="regalo-navidad.css?v=20261219b"><script src="regalo-navidad.js?v=20261219b"></script><script src="regalo-14.js"></script><script src="regalo-16.js"></script><script src="regalo-17.js"></script><link rel="stylesheet" href="regalo-18.css"><script src="regalo-18.js"></script><link rel="stylesheet" href="regalo-19.css"><script src="regalo-19.js?v=20261219b"></script><script src="regalo-15.js"></script><script src="regalo-08.js"></script>
 <style>
 .envelope-dialog{
   width:min(94vw,590px);max-height:91dvh;overflow:auto;
@@ -889,7 +889,7 @@ for(const button of grid.querySelectorAll('[data-day]')){
   button.onclick = () => {
     selected = item;
     update();
-    modal.showModal();
+    if (!modal.open) modal.showModal();
     modal.scrollTop = 0;
   };
 }
