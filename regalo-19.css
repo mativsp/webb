@@ -1,0 +1,146 @@
+/* Taller de pintura de Catalina */
+.gift.gift-paint19{
+  --ink:#633d59;
+  background:radial-gradient(ellipse at 14% 13%,#f9e5aa 0 9%,transparent 10%),radial-gradient(ellipse at 84% 24%,#df9eae 0 12%,transparent 13%),radial-gradient(ellipse at 15% 88%,#b3c4a2 0 11%,transparent 12%),radial-gradient(ellipse at 87% 86%,#c1b3d8 0 16%,transparent 17%),#fae6d5
+}
+.gift-paint19 .name{background:#fff9eb;color:#633d59}
+.gift-paint19 .paint19-gift-icon{position:absolute;top:9px;right:13px;display:flex;gap:2px;align-items:center;transform:rotate(12deg);background:#f7d5b0;border:1px solid #b68065;border-radius:48%;padding:4px 5px;text-shadow:none}
+.paint19-gift-icon i{width:7px;height:7px;background:#b75776;border-radius:50%}
+.paint19-gift-icon i:nth-child(2){background:#719786}
+.paint19-gift-icon i:nth-child(3){background:#be944e}
+dialog.paint19-dialog{
+  width:min(1060px,96vw);max-height:94dvh;padding:clamp(12px,2.4vw,25px);text-align:left;overflow:auto;
+  color:#493b37;background:#fbf3e5;border:2px solid #bca28a;border-radius:23px;box-shadow:0 24px 80px #27131f83;
+}
+.paint19-dialog .dialog-ornament{display:none}
+.paint19-dialog h2{font:italic 600 clamp(25px,4vw,38px)/1.12 Georgia,serif;color:#784056;text-align:center;letter-spacing:-.035em;margin:0 0 7px}
+.paint19-dialog>form{text-align:center;margin:13px 0 0}
+.paint19-dialog>form button{color:#765650;background:#f0e4d7;border:1px solid #d4bbab;padding:10px 24px;font:600 13px Arial,sans-serif}
+.paint19-studio{--paint-color:#bc5474;--ink:#493b37;--rose:#9c4966;font-family:Arial,sans-serif}
+.paint19-studio [hidden]{display:none!important}
+.paint19-intro{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 2px 13px}
+.paint19-intro p{font:italic 16px/1.45 Georgia,serif;color:#76504e;max-width:64ch;margin:0}
+.paint19-save{max-width:230px;font-size:12px;line-height:1.3;text-align:right;color:#48634d;background:#e3ebd9;padding:7px 11px;border:1px solid #cedec4;border-radius:18px}
+.paint19-save.failed{background:#f9dedb;color:#8c354b;border-color:#e2a9a4}
+.paint19-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,1fr);gap:16px;align-items:start}
+.paint19-workbench{min-width:0;padding:13px;background:#f1e3d3;border:1px solid #e1cbb7;border-radius:15px}
+.paint19-board{
+  position:relative;overflow:hidden;isolation:isolate;padding:clamp(13px,2.2vw,24px);border:1px solid #be9574;border-radius:10px;
+  background:radial-gradient(ellipse at 22% 0,#ffedc887,transparent 70%),repeating-linear-gradient(0deg,transparent 0 4px,#82532d0a 5px 6px,transparent 7px 12px),repeating-linear-gradient(2deg,#bc946d 0,#d3ae86 43px,#9b6d4c 45px,#c9a581 47px);
+  box-shadow:inset 0 0 20px #78563533
+}
+.paint19-frame{position:relative;margin:auto;max-width:100%;padding:clamp(8px,1.6vw,18px);border:4px ridge #d7b58b;background:linear-gradient(130deg,#f6d68a,#ae7339 38%,#f6d68a 70%,#ae7339);box-shadow:0 7px 12px #51352166,inset 0 0 0 2px #fff2cd;transition:background .2s,border-color .2s}
+.paint19-frame[data-frame="none"]{padding:0;border:0;background:transparent;box-shadow:0 5px 8px #6948296b}
+.paint19-frame[data-frame="wood"]{border-color:#b58a60;background:repeating-linear-gradient(2deg,#8c563c 0 5px,#c7986b 6px 7px,#a77450 8px 12px)}
+.paint19-frame[data-frame="rose"]{border-color:#e3a8b9;background:linear-gradient(130deg,#f4b8c5,#af6a80 38%,#f4b8c5 72%,#af6a80)}
+.paint19-frame[data-frame="sage"]{border-color:#b7c8a2;background:linear-gradient(130deg,#c5d7ad,#637d68 38%,#c5d7ad 72%,#637d68)}
+.paint19-frame[data-frame="cream"]{border-color:#e8daca;background:linear-gradient(130deg,#fff5dd,#c4aa86 38%,#fff5dd 72%,#c4aa86)}
+.paint19-frame:not([data-frame="none"]){outline:1px solid #76563a55}
+.paint19-frame[data-accent="hearts"]::before,.paint19-frame[data-accent="hearts"]::after,.paint19-frame[data-accent="stars"]::before,.paint19-frame[data-accent="stars"]::after{position:absolute;z-index:3;top:-.28em;color:#b54e70;font:bold clamp(15px,2.4vw,26px) Georgia,serif;pointer-events:none;text-shadow:0 1px #fff0d6,0 2px 2px #63364077}
+.paint19-frame[data-accent="hearts"]::before{content:"♥";left:0}
+.paint19-frame[data-accent="hearts"]::after{content:"♥";right:0}
+.paint19-frame[data-accent="stars"]::before{content:"✦";left:0;color:#fff1ad}
+.paint19-frame[data-accent="stars"]::after{content:"✦";right:0;color:#fff1ad}
+.paint19-paper{position:relative;isolation:isolate;background:#fffaf1;box-shadow:0 0 0 1px #765e3e55,inset 0 0 12px #aa895229;overflow:hidden}
+.paint19-paper canvas{width:100%;height:auto;aspect-ratio:3/2;display:block;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
+.paint19-paper canvas:focus-visible{outline:3px solid #a94a6c;outline-offset:-3px}
+.paint19-signature{position:absolute;bottom:2%;right:2%;max-width:95%;font:italic clamp(11px,2vw,18px) Georgia,serif;color:#664355;text-align:right;pointer-events:none;overflow:hidden;white-space:nowrap}
+.paint19-cursor{position:absolute;width:18px;height:18px;border:2px solid #7e3a59;border-radius:50%;outline:1px solid white;transform:translate(-50%,-50%);pointer-events:none}
+.paint19-caption{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:9px 1px;color:#745853}
+.paint19-work-title{font:italic 19px Georgia,serif;overflow-wrap:anywhere}
+.paint19-size-label{font-size:11px;white-space:nowrap}
+.paint19-history{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.paint19-studio button{font:600 13px/1.2 Arial,sans-serif;color:#66483f;background:#fffaf2;border:1px solid #dfcbb8;border-radius:9px;min-height:42px;padding:9px 8px;cursor:pointer;transition:background .16s,border-color .16s,transform .16s}
+.paint19-studio button:not(:disabled):active{transform:translateY(1px)}
+.paint19-studio button:disabled{opacity:.45;cursor:default}
+.paint19-studio button:focus-visible,.paint19-studio input:focus-visible{outline:3px solid #a7647b;outline-offset:2px}
+.paint19-studio button[aria-pressed="true"]{background:#fae4e7;border-color:#b36b83;color:#7c3a55;box-shadow:0 0 0 1px #b36b83}
+.paint19-inspiration{display:flex;gap:8px;align-items:center;margin-top:13px;border-top:1px dashed #c7ad97;padding:11px 0 0}
+.paint19-inspiration>span{color:#b07e42;font-size:25px}
+.paint19-inspiration p{font:italic 13px/1.4 Georgia,serif;margin:0;flex:1}
+.paint19-inspiration button{min-width:75px;background:none;border-color:#c7ad97;font-size:11px}
+.paint19-controls{min-width:0;border:1px solid #e6d3c0;border-radius:15px;padding:12px;background:#fffaf2;box-shadow:0 5px 11px #c39b7114}
+.paint19-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:11px;background:#f3e7db}
+.paint19-tabs button{border:0;background:transparent;min-height:38px;color:#73594e}
+.paint19-tabs button[aria-pressed="true"]{background:#88516a;color:#fff6e9;box-shadow:0 2px 5px #59334824}
+.paint19-panel h3{display:flex;justify-content:space-between;align-items:center;gap:6px;color:#67494c;font:600 14px/1.25 Arial,sans-serif;margin:13px 0 7px}
+.paint19-tools,.paint19-stamps,.paint19-frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.paint19-tools button,.paint19-stamps button,.paint19-frames button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;font-size:12px;padding:6px 3px}
+.paint19-mark{display:block;position:relative;width:32px;height:16px;--swatch:var(--paint-color)}
+.paint19-mark.brush{height:9px;margin:4px 0;background:var(--swatch);border-radius:7px;transform:rotate(-9deg)}
+.paint19-mark.pencil{height:3px;margin:7px 0;background:var(--swatch);border-radius:3px;transform:rotate(-9deg)}
+.paint19-mark.water{background:radial-gradient(ellipse,var(--swatch),transparent 71%);opacity:.62}
+.paint19-mark.rainbow{height:8px;margin:5px 0;border-radius:9px;background:linear-gradient(90deg,#fa6e7e,#f1c972,#8bc496,#88b5e0,#a78bc9);transform:rotate(-9deg)}
+.paint19-mark.sparkle{color:var(--swatch);font:24px/17px Georgia,serif;font-style:normal}
+.paint19-mark.eraser{height:13px;width:24px;margin:2px 0;background:linear-gradient(90deg,#df95aa 0 65%,#f4dec9 66%);border:1px solid #b88886;border-radius:4px;transform:rotate(-13deg)}
+.paint19-range{display:grid;grid-template-columns:1fr auto;gap:5px;text-align:left;font-size:12px;font-weight:600;color:#685049;margin:12px 0 0}
+.paint19-range output{font-variant-numeric:tabular-nums;color:#8c4b65}
+.paint19-range input{grid-column:1/-1;width:100%;margin:0;min-height:24px}
+.paint19-studio input[type="range"],.paint19-studio input[type="checkbox"]{accent-color:#a15b78}
+.paint19-switch{display:flex;align-items:center;gap:7px;margin:7px 0 2px;padding:5px 7px;border:1px dashed #e1c9bc;border-radius:8px;color:#674e53;font-size:12px;cursor:pointer}
+.paint19-switch input{width:17px;height:17px;margin:0}
+.paint19-switch span{color:#936578;margin-left:auto;font-size:17px}
+.paint19-custom{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:400;cursor:pointer}
+.paint19-custom input[type="color"]{appearance:none;width:30px;height:25px;border:1px solid #cca98e;padding:2px;border-radius:7px;background:#fff7e9;cursor:pointer}
+.paint19-studio input[type="color"]::-webkit-color-swatch-wrapper{padding:1px}
+.paint19-studio input[type="color"]::-webkit-color-swatch{border:0;border-radius:50%}
+.paint19-swatches,.paint19-backgrounds{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.paint19-swatches button,.paint19-backgrounds button{position:relative;min-height:36px;padding:0;border-radius:50%;aspect-ratio:1;background:var(--swatch);border:1px solid #78584d35;box-shadow:inset 0 2px 4px #ffffff60}
+.paint19-swatches button[aria-pressed="true"],.paint19-backgrounds button[aria-pressed="true"]{background:var(--swatch);border:2px solid #fff;outline:2px solid #a2647e;outline-offset:0}
+.paint19-mix{margin-top:12px;padding:10px;background:#f3ece1;border:1px solid #e5d4bf;border-radius:11px}
+.paint19-mix h3{margin:0 0 8px}
+.paint19-pots{display:flex;justify-content:space-between;align-items:center;gap:7px}
+.paint19-pots label,.paint19-mix-result{display:grid;place-items:center;width:37px;aspect-ratio:1;border-radius:50%;background:#fffcf4;border:3px double #bbaa98;box-shadow:0 3px 4px #927d6233}
+.paint19-pots input{appearance:none;display:block;width:100%;height:100%;border:0;background:none;padding:2px;border-radius:50%;cursor:pointer}
+.paint19-pots span{color:#927a6a;font-size:19px}
+.paint19-ratio-label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;margin:8px 0 3px;color:#69554f}
+.paint19-ratio-label input{width:66%;min-width:0}
+.paint19-use-mix{width:100%;min-height:34px!important;padding:6px!important}
+.paint19-help{color:#80665c;font:12px/1.5 Arial,sans-serif;margin:7px 0 10px}
+.paint19-stamps i{font:26px/1 Georgia,serif;color:var(--paint-color)}
+.paint19-frames i{width:34px;height:27px;border:5px ridge #b79561;background:#fffbf2;box-shadow:0 2px 3px #60453148}
+.paint19-frames i[data-preview="gold"]{border-color:#d6ae65}
+.paint19-frames i[data-preview="wood"]{border-color:#986445}
+.paint19-frames i[data-preview="rose"]{border-color:#d897ad}
+.paint19-frames i[data-preview="sage"]{border-color:#97b09a}
+.paint19-frames i[data-preview="cream"]{border-color:#e6d1ae}
+.paint19-frames i[data-preview="none"]{border:1px solid #d8c5b5}
+.paint19-accents{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.paint19-accents button{font-size:11px;padding:7px 3px}
+.paint19-field{display:grid;gap:5px;font-size:12px;font-weight:600;color:#765450;margin:13px 0}
+.paint19-field input{background:#fffef9;color:#5a3848;padding:11px 10px;border:1px solid #d9c1af;border-radius:9px;font:16px Arial,sans-serif;width:100%;min-width:0}
+.paint19-finish{display:grid;gap:7px;margin-top:12px;padding-top:12px;border-top:1px solid #e9d7c5}
+.paint19-studio .paint19-primary{background:#8b4a64;color:#fff8e8;border-color:#8b4a64;min-height:44px}
+.paint19-studio .paint19-primary:hover{background:#76374f}
+.paint19-studio .paint19-download{background:#fff7e9;color:#76574c}
+.paint19-celebration{display:flex;gap:13px;align-items:center;background:#e6eddf;color:#485a46;border:1px solid #becfb9;padding:13px 16px;border-radius:12px;margin-top:14px}
+.paint19-celebration>span{font-size:32px;color:#b96380}
+.paint19-celebration>div{flex:1}
+.paint19-celebration strong{font:italic 20px Georgia,serif}
+.paint19-celebration p{margin:4px 0 0;font-size:13px;line-height:1.35}
+.paint19-celebration button{background:#56745b;color:#fff9ec;border:0;white-space:nowrap}
+/* El cuadrito se cuelga arriba de las fotos, sin reemplazarlas. */
+.cabin-gallery .cabin-art19{grid-column:1/-1;grid-row:1;min-width:0;position:relative;background:none;border:0;border-radius:0;padding:0;transform:rotate(-2deg);color:#fff4d8;box-shadow:none;z-index:1}
+.cabin-art19 img{position:relative;inset:auto;display:block;width:100%;height:auto;max-height:19vh;object-fit:contain;filter:drop-shadow(3px 5px 4px #13070eb0);object-position:center}
+.cabin-art19 small{display:block;max-width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font:italic clamp(9px,1.5vw,15px) Georgia,serif;margin-top:3px;padding:2px 4px;background:#39241fba;border-radius:2px}
+.cabin-viewer.cabin-art-viewer19 figure{margin:0;max-width:88vw;color:#fff0d0}
+.cabin-viewer.cabin-art-viewer19 img{display:block;max-width:86vw;max-height:75dvh;border:0;transform:none;object-fit:contain}
+.cabin-viewer.cabin-art-viewer19 figcaption{font:italic clamp(18px,4vw,30px) Georgia,serif;padding-top:11px;overflow-wrap:anywhere}
+.cabin-viewer.cabin-art-viewer19 figcaption small{display:block;font:italic 14px Georgia,serif;margin-top:5px;color:#d4bd9b}
+@media(max-width:760px){
+  .paint19-layout{grid-template-columns:minmax(0,1fr);gap:11px}
+  dialog.paint19-dialog{width:96vw;max-height:95dvh;padding:12px 9px;border-radius:15px}
+  .paint19-intro{align-items:flex-start;padding:0 3px 10px;gap:7px}
+  .paint19-intro p{font-size:14px}
+  .paint19-save{font-size:10px;max-width:112px;padding:5px 8px}
+  .paint19-board{padding:13px}
+  .paint19-workbench{padding:8px}
+  .paint19-controls{padding:10px}
+  .paint19-tools,.paint19-stamps,.paint19-frames{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .paint19-swatches button,.paint19-backgrounds button{width:min(100%,43px);justify-self:center}
+  .paint19-celebration{flex-wrap:wrap;padding:10px}
+  .paint19-celebration button{width:100%}
+}
+@media(max-width:380px){.paint19-size-label{font-size:9px}.paint19-studio button{font-size:12px}.paint19-inspiration p{font-size:12px}.paint19-board{padding:8px}}
+@media(max-width:560px){.cabin-art19 img{max-height:13vh}}
+@media(prefers-reduced-motion:reduce){.paint19-studio *{transition:none!important;animation:none!important}}
