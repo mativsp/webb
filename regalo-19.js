@@ -372,8 +372,11 @@ function createPaintingGift() {
     if(!hasMarks&&!signInput.value.trim()){showSaved('Pinte algo primero, mi amor. ♡',true);tab('paint');return}
     if(frameName==='none'){frameName='gold';updateLook();saveDraft()}
     try {
-      const out=renderArtwork(), artwork={image:out.toDataURL('image/webp',.93),title:titleInput.value.trim()||'Mi cuadrito',signature:signInput.value.trim(),time:Date.now()};
+      // El cuadro final es opaco: JPEG de alta calidad resulta compatible con Safari
+      // y utiliza menos espacio que un PNG complejo. El borrador sigue siendo PNG.
+      const out=renderArtwork(), artwork={image:out.toDataURL('image/jpeg',.96),title:titleInput.value.trim()||'Mi cuadrito',signature:signInput.value.trim(),time:Date.now()};
       localStorage.setItem(PAINT19_CABIN,JSON.stringify(artwork));
+      if(!getCabinPainting19())throw new Error('No se pudo verificar el cuadro guardado');
       showSaved('✓ Cuadro en nuestra cabaña');const celebration=$('.paint19-celebration');celebration.hidden=false;
       if(!matchMedia('(prefers-reduced-motion: reduce)').matches)celebration.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'translateY(0)'}],{duration:400});
       celebration.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
