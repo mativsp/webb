@@ -533,8 +533,7 @@ dialog.is-ready[open] .dialog-ornament {animation:heart-pop .65s .15s ease both}
 <button type="button" data-day="17" class="gift p3" aria-label="17 de diciembre"><span class="motif" aria-hidden="true">✿</span><span class="seal">17</span><span class="name">Un frasco de razones</span><span class="timer">Desde el 17 dic.</span></button>
 <button type="button" data-day="18" class="gift gift-kitchen" aria-label="18 de diciembre"><span class="kitchen-icon" aria-hidden="true"><i></i></span><span class="seal">18</span><span class="name">Una cocina para mi amor</span><span class="timer">Desde el 18 dic.</span></button>
 <button type="button" data-day="19" class="gift gift-paint19 wide" aria-label="19 de diciembre"><span class="paint19-gift-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="seal">19</span><span class="name">Una tarde de pintura juntitos</span><span class="timer">Desde el 19 dic.</span></button>
-<button type="button" data-day="20" class="gift p1" aria-label="20 de diciembre"><span class="motif" aria-hidden="true">✧</span><span class="seal">20</span><span class="timer">Desde el 20 dic.</span></button>
-<button type="button" data-day="21" class="gift p2" aria-label="21 de diciembre"><span class="motif" aria-hidden="true">❄</span><span class="seal">21</span><span class="timer">Desde el 21 dic.</span></button>
+<button type="button" data-day="21" class="gift gift-fair20 wide" aria-label="Feria del 20 y 21 de diciembre"><span class="fair20-gift-star" aria-hidden="true">✧</span><span class="seal">20–21</span><span class="name">Una cita en la feria</span><span class="timer">Abre el 21 dic.</span></button>
 <button type="button" data-day="22" class="gift p3" aria-label="22 de diciembre"><span class="motif" aria-hidden="true">✿</span><span class="seal">22</span><span class="timer">Desde el 22 dic.</span></button>
 <button type="button" data-day="23" class="gift special wide" aria-label="23 de diciembre"><span class="motif" aria-hidden="true">✦</span><span class="seal">23</span><span class="name">6 meses juntos</span><span class="timer">Desde el 23 dic.</span></button>
 <button type="button" data-day="24" class="gift special wide tall" aria-label="Cabaña de Nochebuena y Navidad"><span class="seal">24–25</span><span class="name">Nuestra cabaña de Navidad</span><span class="timer"></span></button>
@@ -615,7 +614,7 @@ dialog.is-ready[open] .dialog-ornament {animation:heart-pop .65s .15s ease both}
 </template>
 <script src="regalo-06.js"></script>
 <script src="regalo-07.js"></script>
-<link rel="stylesheet" href="regalo-navidad.css?v=20261219b"><script src="regalo-navidad.js?v=20261219b"></script><script src="regalo-14.js"></script><script src="regalo-16.js"></script><script src="regalo-17.js"></script><link rel="stylesheet" href="regalo-18.css"><script src="regalo-18.js"></script><link rel="stylesheet" href="regalo-19.css"><script src="regalo-19.js?v=20261219b"></script><script src="regalo-15.js"></script><script src="regalo-08.js"></script>
+<link rel="stylesheet" href="regalo-navidad.css?v=20261219b"><script src="regalo-navidad.js?v=20261219b"></script><script src="regalo-14.js?v=20261220b"></script><script src="regalo-16.js"></script><script src="regalo-17.js"></script><link rel="stylesheet" href="regalo-18.css"><script src="regalo-18.js"></script><link rel="stylesheet" href="regalo-19.css"><script src="regalo-19.js?v=20261219b"></script><link rel="stylesheet" href="regalo-20.css?v=21c"><script src="regalo-20.js?v=21c"></script><script src="regalo-15.js"></script><script src="regalo-08.js"></script>
 <style>
 .envelope-dialog{
   width:min(94vw,590px);max-height:91dvh;overflow:auto;
@@ -940,6 +939,11 @@ function update(){
     const painting = modal.querySelector('.paint19-studio');
     if (showPainting && !painting) giftStatus.after(createPaintingGift());
     if (!showPainting && painting) { painting.stopPainting(); painting.remove(); }
+    const showFair = selected.day === 21 && ready;
+    modal.classList.toggle('fair20-dialog', showFair);
+    const fair = modal.querySelector('.fair20');
+    if (showFair && !fair) giftStatus.after(createFairGift20());
+    if (!showFair && fair) { fair.stopFair(); fair.remove(); }
     const showCabin = selected.day === 24 && ready;
     modal.classList.toggle('cabin-dialog', showCabin);
     const cabin = modal.querySelector('.christmas-cabin');
@@ -995,6 +999,7 @@ function update(){
       showEnvelope ? 'Una cartita para usted' :
       showRecords ? 'Canciones que me recuerdan a usted' :
       showCassettes ? 'La amo en cuatro idiomas' :
+      showFair ? 'Una cita en la feria' :
       showPainting ? 'Una tarde de pintura juntitos' :
       showKitchen ? 'Una cocina para mi amor' :
       showJar ? 'Un frasco de razones' :
@@ -1002,9 +1007,9 @@ function update(){
       showCabin ? 'Nuestra cabaña de Navidad' :
       showCall ? 'Una llamada de buenas noches' :
       showSnow ? 'Un paseíto por la nieve' : showCinema ? 'Así nos conocimos, mi amor' :
-      selected.day === 23 ? '6 meses juntos' : selected.day + ' de diciembre';
+      selected.day === 21 ? 'Una cita en la feria · 20 y 21' : selected.day === 23 ? '6 meses juntos' : selected.day + ' de diciembre';
     if (giftTitle.textContent !== title) giftTitle.textContent = title;
-    giftStatus.hidden = showLetter || showMemory || showQuiz || showSky || showPuzzle || showTree || showEnvelope || showRecords || showCassettes || showCinema || showSnow || showCall || showTulip || showCabin || showJar || showKitchen || showPainting;
+    giftStatus.hidden = showLetter || showMemory || showQuiz || showSky || showPuzzle || showTree || showEnvelope || showRecords || showCassettes || showCinema || showSnow || showCall || showTulip || showCabin || showJar || showKitchen || showPainting || showFair;
     if (showLetter) {
       if (!letter) giftStatus.after(firstGiftLetter.content.cloneNode(true));
     } else {
@@ -1036,6 +1041,9 @@ modal.addEventListener('close',()=>{
   const painting = modal.querySelector('.paint19-studio');
   painting?.stopPainting();
   painting?.remove();
+  const fair = modal.querySelector('.fair20');
+  fair?.stopFair();
+  fair?.remove();
   modal.querySelector('.christmas-cabin')?.remove();
   const goodnightCall = modal.querySelector('.goodnight-call');
   goodnightCall?.remove();
