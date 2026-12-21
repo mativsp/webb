@@ -1,0 +1,194 @@
+/* Una feria nocturna, construida para jugar con ratón o con el dedo. */
+.gift.gift-fair20{
+  --ink:#fff0ca;gap:5px;padding:8px 4px;
+  background:radial-gradient(circle at 15% 17%,#ffdc8b 0 2px,transparent 3px),radial-gradient(circle at 82% 23%,#ffdc8b 0 2px,transparent 3px),radial-gradient(circle at 42% 12%,#ffc9a9 0 1px,transparent 2px),linear-gradient(152deg,#293e57,#6d4767 76%,#a37770);
+}
+.gift-fair20:before{border-color:#f2c78c}
+.gift-fair20 .seal{color:#73475d;outline-color:#976667;background:#fff2db}
+.gift-fair20 .name{font-size:.71rem;color:#76455b;text-align:center;background:#fff0d6}
+.fair20-gift-star{position:absolute;right:6px;top:6px;color:#ffe9a3;font:bold 17px Georgia}
+dialog.fair20-dialog{width:min(1080px,97vw);max-height:96dvh;overflow:auto;padding:clamp(10px,2vw,21px);border:1px solid #b98a75;background:linear-gradient(150deg,#2c314c,#402d45 80%);color:#f9e6c7;text-align:left;border-radius:20px;box-shadow:0 23px 85px #160e22aa}
+.fair20-dialog .dialog-ornament{display:none}
+.fair20-dialog h2{font:italic 600 clamp(25px,4vw,38px)/1.16 Georgia,serif;text-align:center;letter-spacing:-.035em;margin:2px 0 12px;color:#ffe8bd}
+.fair20-dialog>form{text-align:center;margin:10px 0 0}
+.fair20-dialog>form button{padding:10px 23px;color:#f7dfc3;background:#ffffff12;border:1px solid #c9a78b66;font-weight:600}
+.fair20{--gold:#ffe1ab;--rose:#a75e78;--card:#202c43;font:14px/1.35 Arial,sans-serif}
+.fair20 [hidden]{display:none!important}
+.fair20 button{border:1px solid #b99a9055;color:#ffe9cc;background:#45445a;border-radius:9px;padding:10px 13px;min-height:42px;cursor:pointer;font:600 13px/1.15 Arial,sans-serif;transition:background .15s,transform .15s,border .15s;touch-action:manipulation}
+.fair20 button:not(:disabled):hover{background:#68506a;border-color:#dfb995}
+.fair20 button:not(:disabled):active{transform:translateY(2px)}
+.fair20 button:disabled{opacity:.54;cursor:default}
+.fair20 button:focus-visible,.fair20 canvas:focus-visible,.fair20 input:focus-visible{outline:3px solid #ffe4a8;outline-offset:2px}
+.fair20 button.fair20-primary{background:#e4bd7d;color:#3a2b42;border-color:#f4d798;font-weight:700;box-shadow:0 3px 0 #8b6659}
+.fair20 button.fair20-primary:not(:disabled):hover{background:#ffe0a6}
+.fair20-top{display:flex;align-items:center;gap:8px;margin-bottom:11px}
+.fair20-ticket,.fair20-visit,.fair20-bag{display:flex;align-items:center;gap:5px;padding:8px 12px;border:1px solid #a68a7b66;border-radius:10px;background:#242940}
+.fair20-ticket>span{color:#f1bc6b;font-size:20px}
+.fair20-ticket strong,.fair20-visit strong{color:#ffe6ae;font:700 19px/1 Arial,sans-serif;font-variant-numeric:tabular-nums}
+.fair20-ticket small,.fair20-visit small{color:#d6c1b5;font-size:11px}
+.fair20-bag{margin-left:auto;padding:9px 13px!important}
+.fair20-bag b{background:#e6bd7e;color:#382b40;padding:2px 6px;border-radius:9px;font-size:11px}
+.fair20-grid{display:grid;grid-template-columns:minmax(0,1fr) 205px;gap:10px;align-items:start}
+.fair20-map-wrap{position:relative;border:1px solid #ba958271;border-radius:12px;overflow:hidden;box-shadow:0 8px 20px #17122155;background:#233d42}
+.fair20-map{display:block;width:100%;aspect-ratio:860 / 540;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair;image-rendering:auto}
+.fair20-map-label{position:absolute;top:9px;left:9px;display:flex;align-items:center;gap:6px;background:#20283ded;color:#ffe6be;border:1px solid #b79a7a77;padding:6px 10px;border-radius:6px;pointer-events:none;font:italic 14px Georgia,serif}
+.fair20-map-label>span{width:7px;height:7px;background:#ffca7a;border-radius:50%;box-shadow:0 0 9px #ffcf8a}
+.fair20-map-key{position:absolute;bottom:8px;left:8px;background:#1d263ce0;border:1px solid #b89d8166;border-radius:6px;padding:5px 7px;font-size:10px;color:#ffe8cf;display:flex;align-items:center;gap:4px;pointer-events:none}
+.fair20-map-key>i{width:7px;height:7px;border-radius:50%;background:#fff3cc}
+.fair20-map-key>i:nth-child(2){background:#df87a2;margin-left:5px}
+.fair20-sidebar{background:#222a3f;border:1px solid #8d7b8155;border-radius:12px;padding:8px;color:#f4dfc4}
+.fair20-radar>span{font:600 11px/1.4 Arial,sans-serif;color:#cfbdba;display:block;margin:1px 0 6px}
+.fair20-radar canvas{width:100%;height:auto;display:block;border-radius:5px;border:1px solid #e5c39988;cursor:crosshair;touch-action:none}
+.fair20-stop-list{display:grid;gap:4px;margin-top:8px}
+.fair20-stop-list .fair20-stop{display:flex;align-items:center;gap:6px;width:100%;text-align:left;padding:5px 6px;min-height:31px;background:#34354a;font-size:11px;border-color:#8d7b814c}
+.fair20-stop i{display:grid;place-items:center;width:22px;height:22px;border-radius:5px;color:#362b42;font-size:14px;font-style:normal;flex:0 0 22px}
+.fair20-stop span{flex:1}
+.fair20-stop small{font-size:9px;color:#e2cba5;white-space:nowrap}
+.fair20-stop.visited{border-color:#7fae9699}
+.fair20-stop.visited:not([data-stop="wheel"])::after{content:"✓";color:#aff2cd;font-size:14px}
+.fair20-map-footer{display:flex;align-items:center;gap:12px;background:#24293e;border:1px solid #ab8d8355;border-radius:11px;margin-top:10px;padding:10px}
+.fair20-cross{display:grid;grid-template-columns:repeat(3,30px);grid-template-rows:repeat(2,30px);gap:3px;flex:0 0 auto}
+.fair20-cross button{padding:0;border-radius:6px;min-height:0;width:30px;height:30px;touch-action:none;user-select:none;color:#ffebcc}
+.fair20-cross button[data-move="up"]{grid-column:2}
+.fair20-cross button[data-move="left"]{grid-column:1;grid-row:2}
+.fair20-cross button[data-move="down"]{grid-column:2;grid-row:2}
+.fair20-cross button[data-move="right"]{grid-column:3;grid-row:2}
+.fair20-guide{flex:1;min-width:0;display:grid;gap:3px}
+.fair20-guide strong{font:italic 600 17px Georgia,serif;color:#ffe8b7}
+.fair20-guide span{font-size:12px;color:#d0bec5}
+.fair20-enter{min-width:118px}
+.fair20-storage{font-size:11px;text-align:center;color:#c9b8bf;margin:8px 0 0;min-height:14px}
+.fair20-mini{padding:0 0 4px}
+.fair20-mini-head{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:12px}
+.fair20-mini-head button{padding:8px 12px;background:#33364b}
+.fair20-mini-head strong{font:italic 600 clamp(17px,3vw,24px) Georgia,serif;color:#ffe8b9;text-align:right}
+.fair20-mini-body{background:#20293e;border:1px solid #ab8d8366;border-radius:14px;padding:11px;min-height:270px}
+.fair20-game-intro,.fair20-game-result{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:25px 14px;min-height:300px}
+.fair20-game-icon,.fair20-win-icon{display:grid;place-items:center;width:76px;height:76px;border-radius:22px;background:var(--booth,#e9bf7a);font-size:42px;color:#4c3448;border:2px solid #ffe7b1;box-shadow:0 0 30px #f5c47f3b}
+.fair20-win-icon{border-radius:50%;color:#d9809c;animation:fair20-pop .45s both}
+@keyframes fair20-pop{from{transform:scale(.6);opacity:.2}to{transform:scale(1);opacity:1}}
+.fair20-game-intro h3,.fair20-game-result h3{font:italic 600 clamp(22px,3vw,30px)/1.15 Georgia,serif;color:#ffe7b7;margin:2px 0;max-width:28ch}
+.fair20-game-intro p,.fair20-game-result p{margin:2px 0;color:#e1d2ce;max-width:46ch;font-size:15px}
+.fair20-game-intro small{color:#e1c196}
+.fair20-game-intro button,.fair20-game-result button{width:min(100%,270px);margin-top:4px}
+.fair20-earned{font:700 24px Georgia,serif;letter-spacing:.025em;padding:9px 15px;color:#ffe1a3;border:1px dashed #d8ae72;background:#b6875733;border-radius:9px}
+.fair20-game-status{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#eadabf;padding:4px 4px 10px}
+.fair20-game-status strong{color:#ffe2ac;font-size:15px}
+.fair20-game-status span{font-variant-numeric:tabular-nums;font-size:13px;color:#e5cdb7;text-align:right}
+.fair20-game-stage{width:min(100%,750px);margin:0 auto;overflow:hidden;border-radius:10px;background:#2a354b}
+.fair20-play-canvas{display:block;width:100%;height:auto;touch-action:none;cursor:pointer;image-rendering:auto}
+.fair20-game-controls{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:12px 0 1px}
+.fair20-game-controls button{min-width:54px}
+.fair20-game-controls input[type="range"]{width:min(41%,260px);accent-color:#d9aa7e}
+.fair20-game-controls .next{background:#ffe2aa!important;box-shadow:0 0 0 2px #ffecd3,0 0 20px #e3b47d55!important}
+.fair20-game-controls .fair20-hit{width:min(100%,350px);min-height:60px;font-size:19px;touch-action:manipulation}
+.fair20-memory{width:min(100%,460px);margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;padding:11px}
+.fair20 .fair20-card{aspect-ratio:1/1.02;padding:0;border:2px solid #b89487;background:repeating-linear-gradient(45deg,#765570 0 6px,#876781 7px 9px);font:clamp(23px,5vw,39px) Georgia,serif;color:#f9e0b1;border-radius:8px}
+.fair20 .fair20-card.flipped{background:#f7e8ce;color:#9b5276;border-color:#ffe0ab}
+.fair20 .fair20-card.matched{background:#a7d2ba;color:#64425a;opacity:.88;border-color:#b7e6cf}
+.fair20-light-board{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px;width:min(100%,520px);margin:auto}
+.fair20 .fair20-light{background:#44445a;background:color-mix(in srgb,var(--pad) 45%,#1d2842);color:#fff7e3;border:3px solid var(--pad);border-radius:22px;aspect-ratio:1.22;font-size:clamp(16px,4vw,23px);opacity:1;box-shadow:inset 0 3px 10px #0003;transition:background .12s,box-shadow .12s}
+.fair20 .fair20-light.flash{background:var(--pad);color:#393048;box-shadow:0 0 30px var(--pad),inset 0 0 30px #fff6}
+.fair20-shop-note{text-align:center;color:#e3d1c6;margin:5px auto 14px;font-size:14px}
+.fair20-shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:9px}
+.fair20-prize{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:#3c3d53;border:1px solid #b0958b66;border-radius:10px;padding:12px 9px}
+.fair20-prize>span{display:grid;place-items:center;width:62px;height:62px;border-radius:16px;background:#f3ddb1;font-size:34px;box-shadow:inset 0 0 0 2px #ffe7c2}
+.fair20-prize>strong{font:600 17px Georgia,serif;color:#ffe5af}
+.fair20-prize p{flex:1;font-size:12px;color:#e0cbd0;line-height:1.4;margin:2px 0 5px}
+.fair20-prize button{width:100%;font-size:12px}
+.fair20-shop-empty{grid-column:1/-1;text-align:center;padding:20px;color:#e9d3c6}
+.fair20-shop-back{display:block;margin:15px auto 3px;min-width:160px}
+.fair20-wheel-note{font:italic 18px/1.5 Georgia,serif;color:#ffe1b5;text-align:center;margin:12px auto;max-width:48ch}
+@media(max-width:760px){
+  dialog.fair20-dialog{width:97vw;max-height:96dvh;padding:10px 8px;border-radius:13px}
+  .fair20-dialog h2{font-size:25px;margin-bottom:8px}
+  .fair20-top{gap:5px;margin-bottom:7px}
+  .fair20-ticket,.fair20-visit,.fair20-bag{padding:7px 6px;gap:4px}
+  .fair20-ticket strong,.fair20-visit strong{font-size:16px}
+  .fair20-ticket small,.fair20-visit small{font-size:9px}
+  .fair20-bag{font-size:11px!important;min-height:36px!important;padding:6px 7px!important}
+  .fair20-map-view{display:flex;flex-direction:column;gap:7px}
+  .fair20-grid{display:contents}
+  .fair20-map-wrap{width:100%;order:0}
+  .fair20-map{aspect-ratio:460 / 550}
+  .fair20-sidebar{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:start;gap:7px;padding:6px;width:100%;order:2}
+  .fair20-stop-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin:0;max-height:100px;overflow:auto;overscroll-behavior:contain}
+  .fair20-stop-list .fair20-stop{font-size:9px;padding:4px;gap:3px;min-height:31px}
+  .fair20-stop i{width:18px;height:18px;flex-basis:18px;font-size:10px}
+  .fair20-stop small{display:none}
+  .fair20-stop.visited:not([data-stop="wheel"])::after{font-size:10px}
+  .fair20-radar>span{font-size:9px}
+  .fair20-map-footer{gap:7px;padding:7px;margin-top:0;order:1}
+  .fair20-cross{grid-template-columns:repeat(3,32px);grid-template-rows:repeat(2,32px)}
+  .fair20-cross button{width:32px;height:32px}
+  .fair20-guide strong{font-size:14px}
+  .fair20-guide span{font-size:10px}
+  .fair20-enter{min-width:75px;padding:9px 8px!important;font-size:11px!important}
+  .fair20-map-label{font-size:12px;top:6px;left:6px;padding:5px 7px}
+  .fair20-mini-head{gap:6px;margin-bottom:7px}
+  .fair20-mini-head button{min-height:38px;font-size:11px;padding:7px}
+  .fair20-mini-head strong{font-size:17px}
+  .fair20-mini-body{padding:7px}
+  .fair20-game-status{gap:6px;padding:4px 2px 7px}
+  .fair20-game-status strong{font-size:13px}
+  .fair20-game-status span{font-size:11px}
+  .fair20-memory{gap:5px;padding:7px}
+  .fair20-light-board{gap:9px;padding:9px}
+  .fair20-game-controls{gap:6px}
+  .fair20-shop{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .fair20-prize{padding:9px 5px}
+  .fair20-prize>strong{font-size:15px}
+  .fair20-wheel-note{font-size:16px;margin:9px 4px}
+}
+.gift.gift-fair20{background:radial-gradient(ellipse at 50% 120%,#c46d77,transparent 68%),linear-gradient(165deg,#152e4c,#55375a);border-color:#efc88e}
+.gift.gift-fair20 .seal{width:104px;height:48px;border-radius:9px;font:italic 29px Georgia,serif;transform:rotate(-3deg)}
+.gift.gift-fair20::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,#fff7b5 0 2px,#ffc2654d 3px,transparent 7px) 0 0/23px 19px repeat-x;opacity:.87}
+.gift.gift-fair20 .name{font:italic 600 15px Georgia,serif}
+dialog.fair20-dialog{background:radial-gradient(ellipse at 50% -50%,#68446b,transparent 65%),linear-gradient(145deg,#1a2641,#33253e);border:2px solid #e6ba84;box-shadow:inset 0 0 0 4px #f0c28417,0 25px 90px #120f20cc}
+.fair20-dialog h2::before,.fair20-dialog h2::after{content:" ✦ ";font-size:.55em;vertical-align:middle;color:#f3bf78}
+.fair20-top{justify-content:center}
+.fair20-top .fair20-album{margin-left:auto;color:#ffced5}
+.fair20-top .fair20-bag{margin-left:0}
+.fair20-map-wrap{border:3px double #cfab80}
+.fair20-map-wrap::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 28px #14132c60}
+.fair20-map-key{left:auto;right:6px}
+.fair20-sidebar{max-height:min(64vh,586px);overflow:auto;scrollbar-color:#b88e76 #262943;scrollbar-width:thin}
+.fair20-stop-list .fair20-stop{font-size:12px;min-height:36px}
+.fair20-stop-list .fair20-stop:has(i){border-radius:6px}
+.fair20-mini-body,.fair20-game-stage,.fair20-post{animation:fair20-in .32s ease-out both}
+@keyframes fair20-in{from{opacity:.2;transform:translateY(7px)}to{opacity:1;transform:none}}
+.fair20 .fair20-card.flipped{animation:fair20-flip .23s ease-out both;overflow:hidden}
+@keyframes fair20-flip{from{transform:perspective(400px) rotateY(75deg)}to{transform:perspective(400px) rotateY(0)}}
+.fair20 .fair20-card img{display:block;object-fit:cover;width:100%;height:100%;pointer-events:none}
+.fair20 .fair20-card.matched{box-shadow:0 0 0 2px #79cca5}
+.fair20-post{text-align:center;padding:14px 6px}
+.fair20-post img{display:block;margin:3px auto 22px;max-width:92%;max-height:43dvh;border:8px solid #fff0d9;border-bottom-width:22px;transform:rotate(-2deg);box-shadow:0 10px 18px #120e21a1}
+.fair20-post p{margin:12px auto 18px;font:italic 20px/1.4 Georgia,serif;max-width:40ch;color:#ffe6c2}
+.fair20-post button{margin:5px}
+.fair20-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:600px;margin:10px auto}
+.fair20-photos button{background:#382f4b;border:1px dashed #b48f81;min-height:110px}
+.fair20-photos img{width:100%;height:clamp(96px,20vh,200px);object-fit:cover;border:5px solid #ffeeda;display:block;margin-bottom:10px}
+.fair20-photos span{font:italic 17px Georgia,serif}
+.fair20-game-controls button{touch-action:manipulation;min-height:46px}
+.fair20 .fair20-light.flash{outline:3px solid white;outline-offset:-6px}
+@media(max-width:760px){
+  .fair20-top{justify-content:space-between;gap:3px}
+  .fair20-top .fair20-album,.fair20-top .fair20-bag{margin:0;font-size:11px;padding:6px 5px!important;min-height:38px!important}
+  .fair20-ticket,.fair20-visit{flex-direction:column;gap:1px;padding:4px 6px}
+  .fair20-ticket>span{display:none}
+  .fair20-ticket small,.fair20-visit small{font-size:9px}
+  .fair20-map-wrap{width:min(100%,44dvh);margin:auto}
+  .fair20-grid .fair20-sidebar{grid-template-columns:1fr;overflow:visible;max-height:none}
+  .fair20-radar{display:none}
+  .fair20-stop-list{display:flex;overflow-x:auto;max-height:none;gap:6px;scroll-snap-type:x proximity;padding:2px 1px 5px}
+  .fair20-stop-list .fair20-stop{flex:0 0 123px;font-size:11px;min-height:43px;scroll-snap-align:start}
+  .fair20-cross{grid-template-columns:repeat(3,35px);grid-template-rows:repeat(2,35px)}
+  .fair20-cross button{width:35px;height:35px}
+  .fair20-guide span{font-size:11px}
+  .fair20-map-footer{flex-wrap:wrap}
+  .fair20-enter:disabled{display:none}
+  .fair20-game-controls button{flex-grow:1}
+  .fair20-post p{font-size:17px}
+}
+@media(max-width:760px) and (orientation:landscape){.fair20-map-wrap{width:min(100%,112dvh)}}
+@media(prefers-reduced-motion:reduce){.fair20 *{animation:none!important;transition:none!important}}
