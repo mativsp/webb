@@ -16,7 +16,7 @@ function createFairGift20() {
   const memories=[
     ['puente',306,270,'El puente','recuerdo-puente','C + M','¿Se acuerda del corazoncito del puente, mi amor? Volvería a dibujarlo con usted mil veces.'],
     ['sillas',944,270,'Las sillitas','recuerdo-sillas','Una pausa','Yia, mi vida, descansemos un ratito en las sillas vibradoras como esa vez.'],
-    ['oso',446,620,'El peluchito','04','Un abracito','Por muchos ositos que gane en la feria, mi abrazo favorito siempre va a ser el suyo.'],
+    ['oso',446,620,'El peluchito','04','Un abracito','mi abrazo favorito siempre va a ser el suyo mi amor.'],
     ['juntos',795,620,'Una fotito','02','Usted y yo','Hagámonos otra fotito así, mi amor. Quiero llenar un álbum entero de paseítos con usted.']
   ].map(([id,x,y,name,file,sign,note])=>({id,x,y,name,file,sign,note,color:'#f7bdba',symbol:'♡'}));
   const all=[...booths,prizeBooth,wheelBooth,...memories];
