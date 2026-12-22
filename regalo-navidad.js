@@ -50,7 +50,7 @@ function createChristmasCabin() {
     zoom.onclick=()=>{
       hideNote();
       origin=zoom;
-      viewer.classList.remove('cabin-art-viewer19');
+      viewer.classList.remove('cabin-art-viewer19','cabin-plush-viewer22');
       viewer.setAttribute('aria-label','Cerrar fotografía');
       viewer.replaceChildren(photo.cloneNode());
       viewer.hidden=false;
@@ -105,12 +105,13 @@ function createChristmasCabin() {
         if(painting19.signature){const author=document.createElement('small');author.textContent=painting19.signature;label.append(author)}
         figure.append(image.cloneNode(),label);
         viewer.setAttribute('aria-label','Cerrar cuadro');
-        viewer.classList.add('cabin-art-viewer19');viewer.replaceChildren(figure);
+        viewer.classList.remove('cabin-plush-viewer22');viewer.classList.add('cabin-art-viewer19');viewer.replaceChildren(figure);
         viewer.hidden=false;viewer.focus();
       };
       image.src=painting19.image;
     }
   }
+  if(typeof attachCabinPlush22==='function') attachCabinPlush22(room,viewer,button=>{hideNote();origin=button;});
   const note = cabin.querySelector('.cabin-note');
   let selectedGift = null;
   let lastButton;
