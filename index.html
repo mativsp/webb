@@ -492,6 +492,21 @@ dialog.is-ready[open] .dialog-ornament {animation:heart-pop .65s .15s ease both}
   @keyframes cinema-curtain-left {from {width:50%} to {width:11%}}
   @keyframes cinema-curtain-right {from {width:50%} to {width:11%}}
 }
+
+/* Aniversario de seis meses */
+dialog.anniversary23-dialog{width:min(94vw,720px);max-height:94dvh;overflow:auto;padding:clamp(14px,4vw,30px);background:radial-gradient(ellipse at 50% 0%,#6b3447,#341923 70%);color:#fff0d5;border:1px solid #dcb777;border-radius:22px;box-shadow:0 18px 80px #20101ad0;text-align:center}
+.anniversary23-dialog h2{font:italic 600 clamp(30px,7vw,43px)/1.1 Georgia,serif;margin:6px 0 18px;color:#ffe4b2}
+.anniversary23-dialog .dialog-ornament{color:#eac689}
+#anniversary23[hidden],#anniversary23-error[hidden]{display:none!important}
+.anniversary23-header span{font:600 11px/1.4 Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#e8c28e}
+.anniversary23-heart{font-size:44px;color:#f5bdba;line-height:1.3;text-shadow:0 0 17px #d4758c99}
+.anniversary23-header p,.anniversary23-dedication{font:italic clamp(16px,4vw,21px)/1.5 Georgia,serif;color:#ffead2;margin:4px 0 16px}
+.anniversary23-frame{padding:5px;border:2px solid #d5a76e;background:#24121a;border-radius:12px;box-shadow:0 4px 20px #160b13aa}
+#anniversary23-video{width:100%;height:auto;max-height:62dvh;display:block;background:#170d14;border-radius:7px;object-fit:contain}
+.anniversary23-dedication{margin:20px 0 0}
+#anniversary23-error{font-size:14px;color:#ffd2be}
+.anniversary23-dialog form{margin-top:18px}
+@media(prefers-reduced-motion:no-preference){.anniversary23-dialog[open] .anniversary23-heart{animation:anniversary23beat 1.8s ease-in-out infinite}@keyframes anniversary23beat{50%{transform:scale(1.13)}}}
 </style>
 <div class="snow" aria-hidden="true"><span style="--x:11%;--size:9px;--time:11s;--delay:-0s">✧</span><span style="--x:54%;--size:10px;--time:12s;--delay:-7s">•</span><span style="--x:97%;--size:11px;--time:13s;--delay:-14s">•</span><span style="--x:40%;--size:12px;--time:14s;--delay:-2s">•</span><span style="--x:83%;--size:13px;--time:15s;--delay:-9s">✧</span><span style="--x:26%;--size:14px;--time:16s;--delay:-16s">•</span><span style="--x:69%;--size:15px;--time:17s;--delay:-4s">•</span><span style="--x:12%;--size:9px;--time:18s;--delay:-11s">•</span><span style="--x:55%;--size:10px;--time:11s;--delay:-18s">✧</span><span style="--x:98%;--size:11px;--time:12s;--delay:-6s">•</span><span style="--x:41%;--size:12px;--time:13s;--delay:-13s">•</span><span style="--x:84%;--size:13px;--time:14s;--delay:-1s">•</span><span style="--x:27%;--size:14px;--time:15s;--delay:-8s">✧</span><span style="--x:70%;--size:15px;--time:16s;--delay:-15s">•</span><span style="--x:13%;--size:9px;--time:17s;--delay:-3s">•</span><span style="--x:56%;--size:10px;--time:18s;--delay:-10s">•</span><span style="--x:99%;--size:11px;--time:11s;--delay:-17s">✧</span></div>
 <main><div class="mast"><span>Calendario de adviento</span><span>Diciembre · 2026</span></div>
@@ -548,6 +563,18 @@ dialog.is-ready[open] .dialog-ornament {animation:heart-pop .65s .15s ease both}
   <span class="dialog-ornament" aria-hidden="true">✧ ♥ ✧</span><h2 id="title"></h2><p id="status"></p>
   <section id="cinema-gift" hidden>
     <video id="cinema-video" controls playsinline preload="none" aria-label="Así nos conocimos, mi amor" style="width:100%;max-height:65vh;background:#171018;border-radius:6px" src="fotos/dia-13/asi-nos-conocimos.mp4"></video>
+  </section>
+  <section id="anniversary23" hidden>
+    <div class="anniversary23-header">
+      <span>23 de diciembre de 2026</span>
+      <div class="anniversary23-heart" aria-hidden="true">♡</div>
+      <p>Felices seis meses, mi vida preciosa.</p>
+    </div>
+    <div class="anniversary23-frame">
+      <video id="anniversary23-video" controls playsinline preload="none" aria-label="Nuestro video de los seis meses" src="fotos/dia-23/seis-meses.mp4"></video>
+    </div>
+    <p id="anniversary23-error" hidden role="alert">El video todavía no está disponible.</p>
+    <p class="anniversary23-dedication">Gracias por estos seis meses juntitos, mi amor. La amo muchísimo. ♡</p>
   </section>
   <section id="record-gift" class="record-gift" aria-label="Discos para Catalina" hidden>
     <div class="record-collection">
@@ -967,6 +994,10 @@ function update(){
     const walk = modal.querySelector('.snow-walk');
     if (showSnow && !walk) giftStatus.after(createSnowWalk());
     if (!showSnow) walk?.remove();
+    const showAnniversary = selected.day === 23 && ready;
+    modal.classList.toggle('anniversary23-dialog', showAnniversary);
+    modal.querySelector('#anniversary23').hidden = !showAnniversary;
+    if (!showAnniversary) modal.querySelector('#anniversary23-video').pause();
     const showCinema = selected.day === 13 && ready;
     modal.classList.toggle('cinema-dialog', selected.day === 13);
     modal.querySelector('#cinema-gift').hidden = !showCinema;
@@ -1015,7 +1046,7 @@ function update(){
       showSnow ? 'Un paseíto por la nieve' : showCinema ? 'Así nos conocimos, mi amor' :
       selected.day === 21 ? 'Una cita en la feria · 20 y 21' : selected.day === 23 ? '6 meses juntos' : selected.day + ' de diciembre';
     if (giftTitle.textContent !== title) giftTitle.textContent = title;
-    giftStatus.hidden = showLetter || showMemory || showQuiz || showSky || showPuzzle || showTree || showEnvelope || showRecords || showCassettes || showCinema || showSnow || showCall || showTulip || showCabin || showJar || showKitchen || showPainting || showFair || showPlush;
+    giftStatus.hidden = showLetter || showMemory || showQuiz || showSky || showPuzzle || showTree || showEnvelope || showRecords || showCassettes || showCinema || showSnow || showCall || showTulip || showCabin || showJar || showKitchen || showPainting || showFair || showPlush || showAnniversary;
     if (showLetter) {
       if (!letter) giftStatus.after(firstGiftLetter.content.cloneNode(true));
     } else {
@@ -1057,6 +1088,7 @@ modal.addEventListener('close',()=>{
   goodnightCall?.stopCall();
   modal.querySelector('.snow-walk')?.remove();
   document.querySelector("#cinema-video").pause();
+  document.querySelector("#anniversary23-video").pause();
   setRecordGiftOpen(false);
   modal.querySelector('.envelope-gift')?.remove();
   modal.querySelector('.tree-gift')?.remove();
@@ -1319,6 +1351,12 @@ function removeMusicGestureListeners() {
   document.removeEventListener('keydown', startMusicOnGesture);
 }
 const cinemaVideo = document.querySelector('#cinema-video');
+const anniversary23Video = document.querySelector('#anniversary23-video');
+let resumeAfterAnniversary23 = false;
+anniversary23Video.addEventListener('play', () => { resumeAfterAnniversary23 = !song.paused; song.pause(); });
+anniversary23Video.addEventListener('pause', () => { if (resumeAfterAnniversary23) playMusic(); resumeAfterAnniversary23 = false; });
+anniversary23Video.addEventListener('error', () => { document.querySelector('#anniversary23-error').hidden = false; });
+anniversary23Video.addEventListener('loadeddata', () => { document.querySelector('#anniversary23-error').hidden = true; });
 let resumeAfterCinema = false;
 cinemaVideo.addEventListener('play', () => {
   resumeAfterCinema = !song.paused;
@@ -1330,7 +1368,7 @@ cinemaVideo.addEventListener('pause', () => {
 });
 async function playMusic() {
   if (modal.querySelector('.goodnight-call')) return;
-  if (!cinemaVideo.paused) return;
+  if (!cinemaVideo.paused || !anniversary23Video.paused) return;
   if (!recordGift.hidden) return;
   try {
     await song.play();
@@ -1349,6 +1387,7 @@ function startMusicOnGesture(event) {
   playMusic();
 }
 song.addEventListener('playing', () => {
+  if (!anniversary23Video.paused) { song.pause(); return; }
   if (modal.querySelector('.goodnight-call')) {
     song.pause();
     return;
