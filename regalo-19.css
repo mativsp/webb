@@ -144,3 +144,7 @@ dialog.paint19-dialog{
 @media(max-width:380px){.paint19-size-label{font-size:9px}.paint19-studio button{font-size:12px}.paint19-inspiration p{font-size:12px}.paint19-board{padding:8px}}
 @media(max-width:560px){.cabin-art19 img{max-height:13vh}}
 @media(prefers-reduced-motion:reduce){.paint19-studio *{transition:none!important;animation:none!important}}
+
+/* El aviso queda junto al botón de guardar, fuera de la zona del lienzo. */
+dialog.paint19-dialog{overflow-anchor:none}
+.paint19-finish .paint19-save{display:block;max-width:none;width:100%;min-height:40px;padding:8px 10px;text-align:center;line-height:1.4;font-size:12px;border-radius:9px}
