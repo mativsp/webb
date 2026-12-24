@@ -1,0 +1,177 @@
+/* Una noche cálida en la cabañita. */
+.eve24-experience{position:absolute;inset:0;z-index:20;overflow:auto;overscroll-behavior:contain;background:radial-gradient(ellipse at 50% 0%,#774735,#30231f 65%);color:#fff0d0;padding:clamp(14px,3.2vw,40px);font-family:system-ui,Arial,sans-serif;text-align:left;isolation:isolate}
+.eve24-experience *{box-sizing:border-box}
+.eve24-experience button{font:600 13px/1.25 system-ui,sans-serif;cursor:pointer;touch-action:manipulation;min-height:42px;border:1px solid #cfa77b;border-radius:11px;background:#fff0d7;color:#795137;padding:10px 13px;box-shadow:none}
+.eve24-experience button:disabled{opacity:.5;cursor:default}
+.eve24-experience button:focus-visible{outline:3px solid #f9cc7b;outline-offset:3px}
+.eve24-header,.eve24-steps,.eve24-board,.eve24-bottom,.eve24-finale{width:min(100%,1000px);margin-inline:auto}
+.eve24-header{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:22px}
+.eve24-header span{font:700 10px/1.4 system-ui,sans-serif;letter-spacing:.18em;color:#f5d39d}
+.eve24-experience .eve24-header h2{display:block;font:italic 600 clamp(25px,4.5vw,42px)/1.15 Georgia,serif;color:#ffe5bb;margin:5px 0 0;text-align:left}
+.eve24-experience .eve24-close{flex-shrink:0;background:#362820;color:#ffe7c0;border-color:#c49b6f;border-radius:99px;font-size:12px}
+.eve24-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:20px}
+.eve24-steps button{display:flex;gap:9px;align-items:center;justify-content:center;background:#432c26;color:#f1d6b1;border-color:#9b7754;min-width:0;padding:.75rem .4rem}
+.eve24-steps button i{width:23px;height:23px;display:grid;place-items:center;border:1px solid #e2bd88;border-radius:50%;font-style:normal;flex-shrink:0}
+.eve24-steps button[aria-current=step]{background:#d9b77f;color:#3c2c23;border-color:#f4dcaa}
+.eve24-steps button[aria-current=step] i{border-color:#704c35}
+.eve24-board{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.eve24-kitchen-scene,.eve24-decor-scene{min-height:350px;position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:20px 20px 17px;border:1px solid #c9a376;border-radius:21px;background:radial-gradient(ellipse at 50% 35%,#ce946a70,transparent 75%),repeating-linear-gradient(0deg,#835435 0 31px,#69422d 32px 34px,#9c6a47 35px 36px);box-shadow:0 10px 24px #180b144d}
+.eve24-kitchen-scene::before{content:'';z-index:-1;position:absolute;bottom:0;left:0;right:0;height:42%;background:repeating-linear-gradient(90deg,#bc8756 0 65px,#a06a42 66px 68px);border-top:8px solid #e2bd89;box-shadow:inset 0 8px 15px #59402c66}
+.eve24-window-mini{position:absolute;top:7%;left:50%;transform:translateX(-50%);border:6px solid #b58c62;outline:2px solid #5c3728;border-radius:70px 70px 5px 5px;width:125px;height:116px;display:flex;align-items:center;justify-content:space-around;background:linear-gradient(#223650,#7491a1);box-shadow:0 5px 10px #2a1c1b70;overflow:hidden;color:#e8f5f9}
+.eve24-window-mini:before{position:absolute;content:'';height:100%;width:5px;left:48%;background:#b58c62}
+.eve24-window-mini:after{position:absolute;content:'';width:100%;height:5px;top:48%;background:#b58c62}
+.eve24-window-mini span{animation:eve24Snow 2.7s infinite alternate}
+.eve24-window-mini span:nth-child(2){animation-delay:-1s}
+.eve24-window-mini span:nth-child(3){animation-delay:-2s}
+@keyframes eve24Snow{to{transform:translateY(28px);opacity:.3}}
+.eve24-tray{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:linear-gradient(145deg,#e6c9a4,#ba9370);padding:10px;border:5px solid #8e715a;border-radius:17px;box-shadow:0 9px 12px #472d285e;margin-top:130px;z-index:2;transform:rotate(-1deg)}
+.eve24-tray button{display:grid;place-items:center;aspect-ratio:1/1.2;background:#f4dfbf;border:1px dashed #ac805a;padding:4px;min-width:0}
+.eve24-empty-cookie{font-size:28px;color:#b18b64;font-weight:400}
+.eve24-cookie{display:inline-grid;place-items:center;position:relative;aspect-ratio:1;width:min(100%,86px);background:linear-gradient(145deg,#e2c297,#b8814d);filter:drop-shadow(2px 4px 2px #4c2a2d45);isolation:isolate;flex-shrink:0}
+.eve24-cookie.baked{background:radial-gradient(circle at 31% 27%,#eec48a,#bd7740 68%,#9e572b)}
+.eve24-cookie.heart{clip-path:polygon(50% 93%,12% 59%,3% 41%,5% 22%,19% 8%,35% 6%,50% 20%,65% 6%,81% 8%,95% 22%,97% 41%,88% 59%)}
+.eve24-cookie.star{clip-path:polygon(50% 0,63% 33%,99% 38%,72% 63%,81% 98%,50% 78%,19% 98%,28% 63%,1% 38%,37% 33%)}
+.eve24-cookie.tree{clip-path:polygon(50% 0,76% 29%,64% 29%,91% 54%,76% 54%,99% 83%,59% 83%,59% 99%,41% 99%,41% 83%,1% 83%,24% 54%,9% 54%,36% 29%,24% 29%)}
+.eve24-cookie.person{clip-path:polygon(41% 0,59% 0,72% 13%,71% 29%,94% 35%,100% 50%,72% 60%,68% 65%,84% 94%,66% 100%,50% 79%,34% 100%,16% 94%,32% 65%,28% 60%,0 50%,6% 35%,29% 29%,28% 13%)}
+.eve24-cookie i{position:absolute;inset:12%;background:var(--icing,transparent);clip-path:inherit;border-radius:20%;opacity:.96}
+.eve24-cookie[style] i::after{content:'';position:absolute;inset:0;background:radial-gradient(circle,#fff9dd 0 1.5px,transparent 2.5px) 0 0/13px 14px}
+.eve24-board-label{margin-top:15px;background:#3c271fe0;border:1px solid #d3ad79;border-radius:5px;color:#ffe8c3;padding:7px 11px;font:italic 15px Georgia,serif;z-index:2}
+.eve24-controls{background:#fcf1dc;border:1px solid #d8b88f;color:#583d32;border-radius:21px;padding:clamp(14px,2.6vw,26px);box-shadow:0 10px 24px #180b144d;display:flex;flex-direction:column;gap:8px;min-width:0}
+.eve24-controls h3{font:italic 600 clamp(21px,3vw,30px)/1.15 Georgia,serif;color:#79533d;margin:0 0 5px}
+.eve24-controls p{font-size:14px;line-height:1.5;color:#7d5a48;margin:0 0 8px}
+.eve24-controls h4{font:600 12px system-ui,sans-serif;color:#936c51;margin:7px 0 2px}
+.eve24-options,.eve24-ingredients{display:flex;flex-wrap:wrap;gap:7px}
+.eve24-options button,.eve24-ingredients button{background:#fff9ec;border-color:#ddc4a3;font-size:13px;padding:11px;flex:1 1 auto}
+.eve24-options button[aria-pressed=true]{background:#ead3ac;border-color:#a17349;box-shadow:inset 0 0 0 1px #a17349}
+.eve24-options.swatches button{min-height:38px;width:38px;flex:0 0 38px;border-radius:50%;padding:0;background:var(--chip);border:3px solid #fff9ec;outline:1px solid #c5a17f}
+.eve24-options.swatches button[aria-pressed=true]{background:var(--chip);outline:2px solid #795137;box-shadow:none}
+.eve24-experience .eve24-primary{background:#44664f;color:#fff4d8;border-color:#44664f}
+.eve24-wide{width:100%;margin-top:7px}
+.eve24-controls .eve24-progress{font-size:12px;color:#89684e;margin-top:9px}
+.eve24-bottom{display:flex;justify-content:space-between;gap:10px;margin-top:17px}
+.eve24-bottom button{min-width:110px}
+.eve24-meter{height:13px;border-radius:99px;background:#ead7ba;overflow:hidden;margin-top:8px}
+.eve24-meter i{display:block;height:100%;background:repeating-linear-gradient(135deg,#9a633e 0 8px,#b47b53 8px 16px);border-radius:99px;transition:width .2s}
+.eve24-mugs{display:flex;justify-content:center;align-items:end;gap:24px;z-index:2;margin:90px 0 7px}
+.eve24-cup{position:relative;width:90px;height:110px;flex-shrink:0;isolation:isolate;filter:drop-shadow(2px 5px 3px #462c3166)}
+.eve24-cup-body{position:absolute;left:0;right:13px;top:27%;bottom:0;border-radius:8px 8px 23px 23px;background:linear-gradient(90deg,#b34453,#dc7884 40%,#a53b4b);border:1px solid #9f4653;display:grid;place-items:center;color:#f9efcf;font:25px Georgia}
+.eve24-cup:nth-child(even) .eve24-cup-body{background:linear-gradient(90deg,#365c4c,#82ab8e 45%,#3a6654);border-color:#456c60}
+.eve24-cup-body:after{content:'';position:absolute;left:96%;top:15%;width:24%;height:52%;border:7px solid #bd6a76;border-left:0;border-radius:0 60% 60% 0;z-index:-1}
+.eve24-cup:nth-child(even) .eve24-cup-body:after{border-color:#729685}
+.eve24-cup-top{position:absolute;top:20%;left:0;right:13px;height:23%;border:4px solid #efc0a3;border-radius:50%;background:#8d6250;z-index:2;display:grid;place-items:center}
+.eve24-cup.full .eve24-cup-top{background:radial-gradient(#bb8a62,#6b3c27)}
+.eve24-cup-top b{font:900 10px Georgia;color:#fff1d8;letter-spacing:1px}
+.eve24-cup .steam{display:none;position:absolute;bottom:78%;height:34px;width:12px;border-left:3px solid #fff5e0a0;border-radius:50%;left:29%;animation:eve24Steam 2s infinite ease-in-out}
+.eve24-cup.full .steam{display:block}.eve24-cup .steam.two{left:49%;animation-delay:-1s}
+@keyframes eve24Steam{from{transform:translateY(7px);opacity:0}50%{opacity:.9}to{transform:translateY(-11px) translateX(5px);opacity:0}}
+.eve24-decor-scene{background:radial-gradient(ellipse at 50% 60%,#d3a06b66,transparent 70%),repeating-linear-gradient(0deg,#855438 0 36px,#633b2a 37px 39px)}
+.eve24-mini-garland{position:absolute;top:0;left:0;right:0;height:30px;border-bottom:9px dotted #27563e;border-radius:0 0 50% 50%;opacity:.25}
+.eve24-mini-garland.on{opacity:1;background:radial-gradient(circle,var(--light) 0 3px,transparent 4px) 0 10px/34px 19px}
+.eve24-mini-tree{position:relative;width:min(92%,260px);height:265px;filter:drop-shadow(4px 8px 3px #2c191566);margin-top:10px}
+.eve24-mini-tree:before{content:'';position:absolute;bottom:0;left:44%;width:12%;height:38px;background:#7d4e30;border-radius:5px}
+.eve24-tier{position:absolute;background:repeating-linear-gradient(145deg,transparent 0 8px,#71a47633 9px 12px),linear-gradient(110deg,#194833,#6b9b63 48%,#25533b);clip-path:polygon(50% 0,100% 100%,0% 100%);filter:drop-shadow(0 5px 2px #142b1c)}
+.eve24-tier.a{bottom:25px;left:0;right:0;height:56%}.eve24-tier.b{bottom:79px;left:11%;right:11%;height:50%}.eve24-tier.c{bottom:130px;left:23%;right:23%;height:42%}
+.eve24-tree-star{position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:35px;color:#e8ba68;filter:grayscale(1);opacity:.35}
+.eve24-tree-star.on{filter:none;opacity:1;text-shadow:0 0 15px #ffe089}
+.eve24-experience .eve24-ornament{position:absolute;z-index:5;width:43px;height:43px;min-height:0;border-radius:50%;background:#b24857;color:#ffeed0;border:2px solid var(--light);padding:0;font:23px Georgia,serif;box-shadow:0 0 12px var(--light);display:grid;place-items:center}
+.eve24-ornament.p0{left:42%;top:26%}.eve24-ornament.p1{left:24%;top:45%}.eve24-ornament.p2{right:24%;top:45%}.eve24-ornament.p3{left:12%;top:69%}.eve24-ornament.p4{right:12%;top:69%}
+.eve24-ornament.p1,.eve24-ornament.p4{background:#ad8b54;color:#fff8df}.eve24-ornament.p2{background:#8b5074}
+.eve24-bake-pop,.eve24-stir-pop{animation:eve24Pop .45s ease-out}
+@keyframes eve24Pop{50%{transform:rotate(2deg) scale(1.03)}}
+.eve24-finale{height:min(76dvh,650px);min-height:350px;position:relative;overflow:hidden;isolation:isolate;border:2px solid #b68d61;border-radius:20px;background:radial-gradient(ellipse at 56% 65%,#e29d5d70,transparent 55%),repeating-linear-gradient(0deg,#70492f 0 38px,#4b2d24 39px 41px,#8e5d3d 42px 43px);box-shadow:0 15px 50px #170b13a0}
+.eve24-finale:before{content:'';position:absolute;inset:68% 0 0;background:repeating-linear-gradient(100deg,#8d5b3e 0 60px,#64422f 61px 64px);z-index:-1;border-top:5px solid #533629}
+.eve24-final-window{position:absolute;top:13%;left:10%;width:24%;height:29%;border:7px ridge #b08052;background:linear-gradient(#1b2b4e,#65849e);border-radius:60px 60px 3px 3px;overflow:hidden;box-shadow:0 5px 13px #211c24}
+.eve24-final-window:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 48%,#926644 49% 53%,transparent 54%),linear-gradient(0deg,transparent 48%,#926644 49% 53%,transparent 54%)}
+.eve24-final-window span{position:absolute;right:16%;top:7%;font-size:28px;color:#ffebbc}
+.eve24-final-snow{position:absolute;inset:-40px 0 0;background:radial-gradient(circle,#fff9e3 1.4px,transparent 2px) 0 0/22px 30px;animation:eve24Fall 6s linear infinite}
+@keyframes eve24Fall{to{transform:translateY(30px)}}
+.eve24-final-garland{position:absolute;top:0;left:0;right:0;height:35px;border-bottom:15px dotted #345a3c;background:radial-gradient(circle,#ffe19c 0 3px,transparent 4px) 0 14px/38px 20px}
+.eve24-final-fireplace{position:absolute;top:22%;left:41%;width:48%;height:46%;border:4px solid #574131;border-radius:8px 8px 0 0;background:repeating-linear-gradient(90deg,transparent 0 43px,#513c34 44px 47px),repeating-linear-gradient(0deg,#a78568 0 20px,#795d4c 21px 25px);box-shadow:0 9px 0 #53382b,0 0 65px #ffb15b44}
+.eve24-final-fireplace:before{position:absolute;content:'';top:-10px;left:-4%;right:-4%;height:16px;border-radius:3px;background:linear-gradient(#d5aa78,#826045);box-shadow:0 4px 4px #38221a}
+.eve24-final-fire{position:absolute;inset:24% 18% 0;border-radius:70% 70% 0 0;background:radial-gradient(ellipse at 50% 90%,#ffba53,#603322 45%,#2a1b21 72%);overflow:hidden;box-shadow:0 0 25px #f6a14d88}
+.eve24-final-fire i{position:absolute;bottom:7%;left:35%;width:30%;height:67%;border-radius:80% 20% 55% 45%;background:linear-gradient(#ffd67d,#f48d41 65%,#c14f3b);box-shadow:0 0 15px #ffb45288;transform:rotate(-10deg);animation:eve24Flame 1.4s ease-in-out infinite alternate}
+.eve24-final-fire i:nth-child(2){left:17%;height:44%;animation-delay:-.5s}.eve24-final-fire i:nth-child(3){left:61%;height:49%;animation-delay:-1s}
+@keyframes eve24Flame{to{transform:rotate(11deg) scaleY(.84)}}
+.eve24-final-rug{position:absolute;bottom:4%;left:12%;width:76%;height:34%;border-radius:50%;background:repeating-radial-gradient(ellipse,#a64f55 0 10px,#d49c7c 11px 13px,#8b414a 14px 19px);box-shadow:0 5px 9px #37221c66}
+.eve24-couple{position:absolute;z-index:4;bottom:13%;left:50%;transform:translateX(-50%);width:min(72%,440px);height:auto;image-rendering:pixelated;filter:drop-shadow(3px 4px 2px #2c19208f)}
+.eve24-final-hearts{position:absolute;z-index:5;left:50%;bottom:59%;color:#ffd9cf;font:32px Georgia;animation:eve24Heart 2.3s infinite alternate;pointer-events:none;text-shadow:0 0 16px #ffaad3}
+.eve24-final-hearts i{position:absolute;font-style:normal;font-size:16px;top:-14px;left:30px}
+@keyframes eve24Heart{to{transform:translateY(-14px);opacity:.55}}
+.eve24-final-treats{position:absolute;z-index:5;bottom:7%;right:5%;display:flex;align-items:end;gap:5px;filter:drop-shadow(3px 3px 2px #3a231c99)}
+.eve24-final-plate{display:flex;align-items:center;background:#e1c29c;border-radius:50%;padding:4px;gap:2px}
+.eve24-final-plate .eve24-cookie{width:24px}
+.eve24-final-treats .eve24-cup{width:35px;height:44px}
+.eve24-final-treats .eve24-cup-body span{font-size:11px}.eve24-final-treats .eve24-cup-body:after{border-width:3px}.eve24-final-treats .eve24-cup-top{border-width:2px}.eve24-final-treats .eve24-cup-top b{font-size:5px}.eve24-final-treats .steam{height:17px}
+.eve24-save-error{color:#ffdfae;text-align:center;font-size:12px}
+.cabin-room.eve24-decorated .cabin-baubles span{background:var(--eve24-light);box-shadow:0 0 6px 3px var(--eve24-light)}
+.cabin-room.eve24-garland-on .cabin-garland{background:repeating-linear-gradient(35deg,#1f563d 0 6px,#56865b 7px 12px);box-shadow:0 5px 16px var(--eve24-light)}
+.cabin-tree.eve24-star-on .cabin-star{color:#fff3b0;text-shadow:0 0 12px #ffcf63,0 0 32px #fff1ad}
+.eve24-cabin-ornaments{position:absolute;inset:0;z-index:6;pointer-events:none}
+.eve24-cabin-ornaments span{position:absolute;left:35%;top:calc(40% + var(--pos)*7%);font-size:clamp(15px,2.2vw,25px);color:#ffdf9e;text-shadow:0 0 9px #e7b46d}
+.eve24-cabin-ornaments span:nth-child(odd){left:35%}.eve24-cabin-ornaments span:nth-child(even){left:65%}
+.eve24-cabin-treats{position:absolute;z-index:7;display:flex;align-items:end;gap:2px;left:30%;bottom:2%;background:#aa8058;border-radius:20px;padding:4px;box-shadow:0 3px 5px #311c1d75;pointer-events:none}
+.eve24-cabin-treats .eve24-cookie{width:clamp(13px,2.7vw,32px)}
+.eve24-cabin-treats .eve24-cup{width:clamp(20px,3vw,38px);height:clamp(23px,4vw,45px)}
+.eve24-cabin-treats .eve24-cup-body{right:4px;border-radius:3px 3px 7px 7px}.eve24-cabin-treats .eve24-cup-body span{font-size:10px}.eve24-cabin-treats .eve24-cup-top{right:4px;border-width:2px}.eve24-cabin-treats .eve24-cup-top b{font-size:5px;letter-spacing:0}.eve24-cabin-treats .eve24-cup-body:after{border-width:3px}
+.cabin-note .eve24-open-present{position:static;margin:12px auto 0;color:#fff1d3;background:#46644f;border:1px solid #46644f;border-radius:9px;font:600 13px system-ui,sans-serif;padding:10px 14px}
+.cabin-note .eve24-open-present[hidden]{display:none}
+@media(max-width:650px){
+.eve24-experience{padding:14px 11px max(18px,env(safe-area-inset-bottom))}
+.eve24-header{margin-bottom:12px;gap:7px}.eve24-header span{font-size:9px}.eve24-experience .eve24-header h2{font-size:23px}.eve24-experience .eve24-close{font-size:10px;padding:8px;min-height:36px;max-width:35%}
+.eve24-steps{gap:4px;margin-bottom:11px}.eve24-steps button{flex-direction:column;font-size:10px;padding:5px 2px;gap:3px}.eve24-steps button i{width:21px;height:21px}
+.eve24-board{grid-template-columns:1fr;gap:10px}.eve24-kitchen-scene,.eve24-decor-scene{min-height:205px;padding:12px;border-radius:15px}
+.eve24-window-mini{width:77px;height:72px;top:6%;border-width:4px}.eve24-tray{margin-top:62px;width:min(100%,340px);padding:6px;gap:5px;border-width:4px}.eve24-tray button{max-height:90px;aspect-ratio:1.2}.eve24-cookie{width:min(100%,67px)}
+.eve24-board-label{font-size:12px;margin-top:7px;padding:5px 9px}.eve24-controls{padding:12px;border-radius:15px;gap:5px}.eve24-controls h3{font-size:20px}.eve24-controls p{font-size:13px;margin:0 0 5px}.eve24-options button,.eve24-ingredients button{font-size:12px;padding:7px;min-height:36px}
+.eve24-mugs{margin:58px 0 0;gap:15px}.eve24-mugs .eve24-cup{width:70px;height:88px}.eve24-mini-tree{height:200px;width:205px;margin-top:3px}.eve24-tier.a{bottom:14px}.eve24-tier.b{bottom:57px}.eve24-tier.c{bottom:95px}.eve24-experience .eve24-ornament{height:35px;width:35px;font-size:20px}.eve24-tree-star{font-size:27px}
+.eve24-bottom{margin-top:12px}.eve24-bottom button{min-width:90px}
+.eve24-finale{height:min(76dvh,570px);min-height:300px}.eve24-final-fireplace{left:33%;width:60%;top:24%;height:40%}.eve24-final-window{left:5%;width:26%;height:25%}.eve24-couple{width:95%;bottom:17%}.eve24-final-hearts{bottom:49%}.eve24-final-treats{bottom:8%;right:8%}
+}
+@media(prefers-reduced-motion:reduce){.eve24-experience *{animation:none!important;transition:none!important}}
+/* Taller de invierno */
+.eve24-experience{background:radial-gradient(ellipse at 50% -20%,#446455,#1b3832 55%,#102a26);padding-top:max(20px,env(safe-area-inset-top))}
+.eve24-header{border-bottom:1px solid #e8be7750;padding-bottom:16px}
+.eve24-experience .eve24-close,.eve24-steps button{background:#17342e;color:#ffe4b8;border-color:#c6a57170}
+.eve24-steps button[aria-current=step]{background:#f7dfaf;color:#443723}
+.eve24-board,.eve24-finale{animation:arrival24 .38s ease-out}
+@keyframes arrival24{from{opacity:.4;translate:0 6px}}
+.eve24-controls{background:radial-gradient(circle at 10% 5%,#fffdf3,#f8ead2);outline:1px dashed #ae805753;outline-offset:-7px;justify-content:center;gap:13px}
+.eve24-controls h3{color:#843e40}
+.eve24-experience button{transition:box-shadow .2s,scale .16s}
+.eve24-experience button:active:not(:disabled){scale:.95}
+.eve24-experience .eve24-primary{background:#963f47;border-color:#ba6269;box-shadow:0 3px 0 #652e35}
+.eve24-options button[aria-pressed=true]:not([style]){background:#376451;color:#fff9e7;border-color:#305340;box-shadow:none}
+.eve24-kitchen-scene:after,.eve24-decor-scene:after,.eve24-final-garland{content:'';position:absolute;top:0;left:0;right:0;height:25px;background:radial-gradient(ellipse 4px 6px at 50% 60%,var(--light,#ffe59c) 65%,#ffba6022 100%,transparent) 0 0/31px 24px,linear-gradient(#234435 0 7px,transparent 8px);filter:drop-shadow(0 0 5px #ffbc60);pointer-events:none}
+.eve24-window-mini{background:radial-gradient(circle at 72% 23%,#ffedc1 0 8%,transparent 9%),linear-gradient(#142845,#7995ae)}
+.eve24-tray{background:linear-gradient(140deg,#a29181,#65554c);border-color:#c6a780;box-shadow:0 8px 0 #493931,0 14px 20px #33231e66}
+.eve24-tray button{background:#fff0d3;touch-action:none;user-select:none}
+.frost24{position:absolute;display:block;width:9%;aspect-ratio:1;border-radius:50%;translate:-50% -50%;pointer-events:none}
+.eve24-cookie:has(.frost24) i{display:none}
+.mix24,[data-eve^="ornament:"]{touch-action:none;user-select:none;-webkit-user-select:none}
+.mix24{position:relative;width:135px;aspect-ratio:1;flex-shrink:0;z-index:3;margin:55px auto 0;border-radius:50%;border:8px solid #ffdfb5;background:repeating-radial-gradient(ellipse at 48% 50%,#673927 0 9px,#884929 11px,#714027 15px);box-shadow:0 7px 0 #b87451,0 12px 15px #371a1455,inset 0 0 18px #351814;cursor:grab}
+.mix24 i{position:absolute;inset:0;transform:rotate(var(--turn))}
+.mix24 i:before{content:'';position:absolute;left:44%;top:-16%;width:12%;height:70%;background:linear-gradient(90deg,#cb8b53,#ffe0ac,#be8049);border-radius:20px;box-shadow:3px 4px 4px #38190870}
+.mix24 i:after{content:'';position:absolute;left:37%;top:39%;width:26%;height:31%;border-radius:50%;background:#d19459;box-shadow:inset 1px 2px 8px #7f4a2b}
+.mix24+.eve24-mugs{margin:0;height:74px;transform:scale(.6);transform-origin:bottom}
+.drag24{position:fixed;z-index:40;transform:translate(-50%,-50%);color:#ffebbb;background:#a34249;border:2px solid #ffda83;pointer-events:none;width:45px;height:45px;border-radius:50%;display:grid;place-items:center;font-size:25px;box-shadow:0 0 17px #ffce84}
+.eve24-experience .hover24{scale:1.3;outline:3px solid white}
+.eve24-experience .placed24{background:radial-gradient(circle at 30% 22%,#f59c83,#b83849 56%,#641b2c);text-shadow:0 1px 2px #662324}
+.eve24-experience[data-phase="3"] .eve24-header{padding:0;border:0;margin-bottom:10px}
+.eve24-experience .eve24-again{border-radius:50%;background:transparent;color:#ffe6bf;font-size:23px;padding:5px;width:43px}
+.eve24-finale .eve24-final-garland{border:none}
+.eve24-finale .eve24-couple{animation:snuggle24 4s ease-in-out infinite;transform-origin:bottom}
+@keyframes snuggle24{50%{scale:1 1.018}}
+.eve24-finale .eve24-final-hearts{bottom:calc(13% + min(38vw,230px))}
+@media(max-width:650px){
+.eve24-controls{gap:7px;padding:16px}
+.eve24-experience .eve24-header h2{font-size:clamp(19px,5.8vw,25px)}
+.eve24-tray button{width:100%;aspect-ratio:1}
+.eve24-tray .eve24-cookie{width:100%}
+.eve24-options button,.eve24-ingredients button{min-height:41px}
+.eve24-experience .eve24-ornament{width:40px;height:40px}
+.mix24{margin-top:30px;width:115px}
+.mix24+.eve24-mugs{height:54px}
+.eve24-finale .eve24-final-hearts{bottom:calc(17% + 47vw)}
+.eve24-finale .eve24-couple{max-width:440px}
+.eve24-finale{height:calc(100dvh - 106px)}
+}
+@media(prefers-reduced-motion:reduce){.eve24-experience *{animation:none!important}}
