@@ -113,6 +113,19 @@ function createChristmasCabin() {
   }
   if(typeof attachCabinPlush22==='function') attachCabinPlush22(room,viewer,button=>{hideNote();origin=button;});
   const note = cabin.querySelector('.cabin-note');
+  const openEve=document.createElement('button');
+  openEve.type='button';openEve.className='eve24-open-present';openEve.textContent='Abrir nuestra Nochebuena';openEve.hidden=true;note.append(openEve);
+  if(typeof applyEve24Decor==='function'&&typeof readEve24==='function')applyEve24Decor(room,readEve24());
+  function startEve(){
+    if(Date.now()<presents[0].opens||typeof createEve24Experience!=='function')return;
+    hideNote();
+    viewer.hidden=true;
+    if(cabin.querySelector('.eve24-experience'))return;
+    const experience=createEve24Experience(room,()=>{experience.remove();lastButton?.focus()});
+    cabin.append(experience);
+    experience.querySelector('.eve24-close')?.focus();
+  }
+  openEve.onclick=startEve;
   let selectedGift = null;
   let lastButton;
   function hideNote() {
@@ -147,6 +160,7 @@ function createChristmasCabin() {
     gift.querySelector('em').textContent = present.name;
     gift.onclick = () => {
       lastButton = gift;
+      if(index===0 && Date.now()>=present.opens && typeof createEve24Experience==='function'){ startEve();return; }
       selectedGift = present;
       note.querySelector('strong').textContent = present.name;
       note.querySelector('small').textContent = present.date;
@@ -159,7 +173,8 @@ function createChristmasCabin() {
   cabin.refresh = now => {
     if (!selectedGift) return;
     const wait = selectedGift.opens - now;
-    note.querySelector('output').textContent = wait > 0 ? 'Faltan ' + remaining(wait) : 'El contenido de este regalito está en preparación ♡';
+    note.querySelector('output').textContent = wait > 0 ? 'Faltan ' + remaining(wait) : selectedGift===presents[0] ? '¡Ya puede abrir su Nochebuena!' : 'El contenido de este regalito está en preparación 🎁';
+    openEve.hidden=!(selectedGift===presents[0] && wait<=0 && typeof createEve24Experience==='function');
   };
   return cabin;
 }
