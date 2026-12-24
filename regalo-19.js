@@ -1,4 +1,4 @@
-/* El taller del 19: los borradores y los cuadros colgados se guardan en este navegador. */
+/* Taller del 19: solo se guarda al colgar el cuadro terminado. */
 const PAINT19_DRAFT = 'catalina-calendario-2026-pintura19-borrador-v1';
 const PAINT19_CABIN = 'catalina-calendario-2026-pintura19-cuadro-v1';
 function readPaint19(key) {
@@ -15,8 +15,7 @@ function createPaintingGift() {
   const studio = document.createElement('section');
   studio.className = 'paint19-studio';
   studio.innerHTML = `
-    <div class="paint19-intro"><p>Hoy pintamos juntitos, mi amor. Haga un cuadrito como a usted le guste; lo guardaremos en nuestra cabañita. ♡</p>
-      <span class="paint19-save" role="status">Su lienzo</span></div>
+    <div class="paint19-intro"><p>Hoy pintamos juntitos, mi amor. El cuadrito se guardará cuando termine y lo cuelgue en nuestra cabañita. ♡</p></div>
     <div class="paint19-layout">
       <div class="paint19-workbench">
         <div class="paint19-board">
@@ -106,6 +105,7 @@ function createPaintingGift() {
         <div class="paint19-finish">
           <button type="button" data-action="hang" class="paint19-primary">Colgar en nuestra cabañita ♥</button>
           <button type="button" data-action="download" class="paint19-download">Descargar PNG ↓</button>
+          <span class="paint19-save" role="status">Guarde su cuadrito antes de salir.</span>
         </div>
       </div>
     </div>
@@ -138,7 +138,7 @@ function createPaintingGift() {
   let tool='brush', color=palettes[0][0], size=18, stampSize=78, mirror=false;
   let bg=papers[0][0], frameName='none', accent='none', hasMarks=false;
   let history=[], future=[], active=null, hue=0, idea=0, clearArmed=false, clearTimer=0;
-  let loading=false, closed=false, dirty=false, timer=0, savedImage=null, keyboard={x:W/2,y:H/2,down:false};
+  let loading=false, closed=false, keyboard={x:W/2,y:H/2,down:false};
   const draft=readPaint19(PAINT19_DRAFT);
   function snapshot() { return {image:ctx.getImageData(0,0,W,H), marks:hasMarks, bg}; }
   function remember() {
@@ -149,7 +149,7 @@ function createPaintingGift() {
   }
   function restore(item) {
     ctx.putImageData(item.image,0,0); hasMarks=item.marks; bg=item.bg;
-    savedImage=null; updateLook(); updateHistory(); saveDraft();
+    updateLook(); updateHistory();
   }
   function updateHistory() {
     $('[data-action="undo"]').disabled=loading||!history.length;
@@ -157,20 +157,14 @@ function createPaintingGift() {
     $('[data-action="clear"]').disabled=loading||!hasMarks;
   }
   function showSaved(message, error=false) { saveLabel.textContent=message; saveLabel.classList.toggle('failed',error); }
-  function saveDraft() {
-    if (loading||closed) return false;
-    clearTimeout(timer); dirty=false;
+  // Copia editable opcional: se escribe exclusivamente al finalizar.
+  function saveFinishedEditable() {
     try {
-      if(!savedImage) savedImage=canvas.toDataURL('image/png');
-      localStorage.setItem(PAINT19_DRAFT,JSON.stringify({drawing:savedImage,bg,frame:frameName,accent,title:titleInput.value,signature:signInput.value,marks:hasMarks,color,tool,size,stampSize,mirror}));
-      showSaved('✓ Borrador guardado'); return true;
-    } catch {showSaved('No se pudo guardar aquí. Descargue su PNG.',true);return false;}
+      localStorage.setItem(PAINT19_DRAFT,JSON.stringify({drawing:canvas.toDataURL('image/png'),bg,frame:frameName,accent,title:titleInput.value,signature:signInput.value,marks:hasMarks,color,tool,size,stampSize,mirror}));
+      return true;
+    } catch {return false;}
   }
-  function laterSave() {
-    dirty=true; showSaved('Guardando…'); clearTimeout(timer);
-    timer=setTimeout(saveDraft,250);
-  }
-  function markChanged() { savedImage=null; hasMarks=true; updateHistory(); laterSave(); }
+  function markChanged() {if(!hasMarks){hasMarks=true;updateHistory()}}
   function updateLook() {
     paper.style.backgroundColor=bg; frame.dataset.frame=frameName; frame.dataset.accent=accent;
     $('.paint19-signature').textContent=signInput.value;
@@ -188,13 +182,13 @@ function createPaintingGift() {
     $('.paint19-stamp-size').value=stampSize; $('.paint19-size-output').textContent=size;
     $('.paint19-stamp-output').textContent=stampSize; $('.paint19-mirror').checked=mirror;
   }
-  function selectTool(name) {tool=name;updateTool();laterSave()}
-  function selectColor(value) {color=value;if(tool==='eraser')tool='brush';updateTool();laterSave()}
+  function selectTool(name) {tool=name;updateTool()}
+  function selectColor(value) {color=value;if(tool==='eraser')tool='brush';updateTool()}
   function makeSwatches(container, list, isPaper=false) {
     list.forEach(([value,name])=>{
       const b=document.createElement('button'); b.type='button'; b.style.setProperty('--swatch',value);
       b.title=name;b.setAttribute('aria-label',name);b.dataset[isPaper?'paper':'color']=value;
-      b.onclick=()=>{if(isPaper){if(bg===value)return;remember();bg=value;updateLook();saveDraft()}else selectColor(value)};
+      b.onclick=()=>{if(isPaper){if(bg===value)return;remember();bg=value;updateLook()}else selectColor(value)};
       container.append(b);
     });
   }
@@ -210,9 +204,9 @@ function createPaintingGift() {
   $$('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
   $$('[data-tool]').forEach(b=>b.onclick=()=>selectTool(b.dataset.tool));
   $('.paint19-custom input').oninput=e=>selectColor(e.target.value);
-  $('.paint19-size').oninput=e=>{size=Number(e.target.value);updateTool();laterSave()};
-  $('.paint19-stamp-size').oninput=e=>{stampSize=Number(e.target.value);updateTool();laterSave()};
-  $('.paint19-mirror').onchange=e=>{mirror=e.target.checked;laterSave()};
+  $('.paint19-size').oninput=e=>{size=Number(e.target.value);updateTool()};
+  $('.paint19-stamp-size').oninput=e=>{stampSize=Number(e.target.value);updateTool()};
+  $('.paint19-mirror').onchange=e=>{mirror=e.target.checked};
   function mixColor() {
     const a=$('.paint19-mix-a').value,b=$('.paint19-mix-b').value,t=Number($('.paint19-ratio').value)/100;
     const rgb=[1,3,5].map(i=>{
@@ -226,11 +220,11 @@ function createPaintingGift() {
     selectColor(mixColor());
     const result=$('.paint19-mix-result');
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches) result.animate([{transform:'scale(.8)'},{transform:'scale(1.15)'},{transform:'scale(1)'}],{duration:300});
-    showSaved('¡Mezcla lista para pintar!');
+
   };
-  $$('[data-frame-choice]').forEach(b=>b.onclick=()=>{frameName=b.dataset.frameChoice;updateLook();laterSave()});
-  $$('[data-accent-choice]').forEach(b=>b.onclick=()=>{accent=b.dataset.accentChoice;if(accent!=='none'&&frameName==='none')frameName='gold';updateLook();laterSave()});
-  for(const input of [titleInput,signInput]) input.oninput=()=>{updateLook();laterSave()};
+  $$('[data-frame-choice]').forEach(b=>b.onclick=()=>{frameName=b.dataset.frameChoice;updateLook()});
+  $$('[data-accent-choice]').forEach(b=>b.onclick=()=>{accent=b.dataset.accentChoice;if(accent!=='none'&&frameName==='none')frameName='gold';updateLook()});
+  for(const input of [titleInput,signInput]) input.oninput=()=>{updateLook()};
   function spark(c,x,y,r,fill) {
     c.beginPath(); c.moveTo(x,y-r);c.quadraticCurveTo(x+r*.15,y-r*.15,x+r,y);c.quadraticCurveTo(x+r*.15,y+r*.15,x,y+r);c.quadraticCurveTo(x-r*.15,y+r*.15,x-r,y);c.quadraticCurveTo(x-r*.15,y-r*.15,x,y-r);c.fillStyle=fill;c.fill();
   }
@@ -308,7 +302,7 @@ function createPaintingGift() {
     }else{if(dist<.3)return;drawLine(a,p);active.last=p}
     markChanged();
   }
-  function endStroke() {if(!active)return;active=null;saveDraft();}
+  function endStroke() {if(!active)return;active=null;}
   canvas.onpointerdown=e=>{
     if(loading||active||e.button!==0)return;
     e.preventDefault();canvas.setPointerCapture(e.pointerId);startStroke(point(e),e.pointerId);
@@ -336,7 +330,7 @@ function createPaintingGift() {
   $('[data-action="redo"]').onclick=()=>{if(!future.length||loading)return;endStroke();history.push(snapshot());restore(future.pop())};
   $('[data-action="clear"]').onclick=()=>{
     if(!clearArmed){clearArmed=true;$('[data-action="clear"]').textContent='¿Borrar? Toque otra vez';clearTimer=setTimeout(disarmClear,3000);return}
-    disarmClear();endStroke();remember();ctx.clearRect(0,0,W,H);hasMarks=false;savedImage=null;updateHistory();saveDraft();
+    disarmClear();endStroke();remember();ctx.clearRect(0,0,W,H);hasMarks=false;updateHistory();
   };
   function disarmClear(){clearArmed=false;clearTimeout(clearTimer);$('[data-action="clear"]').textContent='Limpiar'}
   function inspire(){ $('.paint19-inspiration p').textContent=ideas[idea];idea=(idea+1)%ideas.length; }
@@ -363,32 +357,30 @@ function createPaintingGift() {
     return out;
   }
   $('[data-action="download"]').onclick=()=>{
-    if(loading)return;endStroke();saveDraft();
+    if(loading)return;endStroke();
     const a=document.createElement('a');a.download=(titleInput.value.trim()||'Nuestro-cuadrito').replace(/[<>:"/\\|?*]/g,'-')+'.png';
     a.href=renderArtwork().toDataURL('image/png');studio.append(a);a.click();a.remove();
   };
   $('[data-action="hang"]').onclick=()=>{
-    if(loading)return;endStroke();saveDraft();
+    if(loading)return;endStroke();
     if(!hasMarks&&!signInput.value.trim()){showSaved('Pinte algo primero, mi amor. ♡',true);tab('paint');return}
-    if(frameName==='none'){frameName='gold';updateLook();saveDraft()}
+    if(frameName==='none'){frameName='gold';updateLook()}
     try {
       // El cuadro final es opaco: JPEG de alta calidad resulta compatible con Safari
-      // y utiliza menos espacio que un PNG complejo. El borrador sigue siendo PNG.
+      // y utiliza menos espacio que un PNG complejo.
       const out=renderArtwork(), artwork={image:out.toDataURL('image/jpeg',.96),title:titleInput.value.trim()||'Mi cuadrito',signature:signInput.value.trim(),time:Date.now()};
       localStorage.setItem(PAINT19_CABIN,JSON.stringify(artwork));
       if(!getCabinPainting19())throw new Error('No se pudo verificar el cuadro guardado');
-      showSaved('✓ Cuadro en nuestra cabaña');const celebration=$('.paint19-celebration');celebration.hidden=false;
+      const editableSaved=saveFinishedEditable();
+      showSaved(editableSaved?'✓ Cuadro guardado en nuestra cabañita':'✓ Cuadro colgado. No se pudo guardar la copia editable.');const celebration=$('.paint19-celebration');celebration.hidden=false;
       if(!matchMedia('(prefers-reduced-motion: reduce)').matches)celebration.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'translateY(0)'}],{duration:400});
       celebration.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
     } catch {showSaved('No se pudo colgar. Descargue su PNG para conservarlo.',true)}
   };
   $('[data-action="cabin"]').onclick=()=>document.querySelector('[data-day="24"]')?.click();
-  function onPageHide(){if(dirty||active)saveDraft()}
-  document.addEventListener('visibilitychange',onPageHide);window.addEventListener('pagehide',onPageHide);
   studio.stopPainting=()=>{
     if(closed)return;
-    endStroke();if(dirty)saveDraft();closed=true;clearTimeout(timer);clearTimeout(clearTimer);
-    document.removeEventListener('visibilitychange',onPageHide);window.removeEventListener('pagehide',onPageHide);
+    endStroke();closed=true;clearTimeout(clearTimer);
   };
   if(draft){
     if(/^#[0-9a-f]{6}$/i.test(draft.bg))bg=draft.bg;
@@ -400,7 +392,7 @@ function createPaintingGift() {
     size=Math.max(3,Math.min(90,Number(draft.size)||18));stampSize=Math.max(20,Math.min(160,Number(draft.stampSize)||78));mirror=!!draft.mirror;
     if(/^data:image\/png;base64,/.test(draft.drawing||'')){
       loading=true;showSaved('Recuperando su pintura…');const img=new Image();
-      img.onload=()=>{if(closed)return;ctx.drawImage(img,0,0,W,H);hasMarks=!!draft.marks;savedImage=draft.drawing;loading=false;updateHistory();showSaved('✓ Borrador recuperado')};
+      img.onload=()=>{if(closed)return;ctx.drawImage(img,0,0,W,H);hasMarks=!!draft.marks;loading=false;updateHistory();showSaved('Pintura anterior recuperada. Guárdela al terminar.')};
       img.onerror=()=>{loading=false;updateHistory();showSaved('No se pudo recuperar el dibujo.',true)};
       img.src=draft.drawing;
     }
